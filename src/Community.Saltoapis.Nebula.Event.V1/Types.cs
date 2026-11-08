@@ -31,48 +31,56 @@ namespace Saltoapis.Nebula.Event.V1 {
             "cm90bxolc2FsdG8vbmVidWxhL2Jvb2tpbmcvdjEvYm9va2luZy5wcm90bxor",
             "c2FsdG8vbmVidWxhL2NvbnRyb2xsZXIvdjEvY29udHJvbGxlci5wcm90bxow",
             "c2FsdG8vbmVidWxhL2VtZXJnZW5jeWtleS92MS9lbWVyZ2VuY3lfa2V5LnBy",
-            "b3RvGh9zYWx0by9uZWJ1bGEvdW5pdC92MS91bml0LnByb3RvGh9zYWx0by9u",
-            "ZWJ1bGEvdXNlci92MS91c2VyLnByb3RvIj8KCVByaW5jaXBhbBIqCgR1c2Vy",
-            "GAEgASgLMhouc2FsdG8ubmVidWxhLnVzZXIudjEuVXNlckgAQgYKBHR5cGUi",
-            "mgEKDlByZXZpb3VzVmFsdWVzEkEKBnZhbHVlcxgBIAMoCzIxLnNhbHRvLm5l",
-            "YnVsYS5ldmVudC52MS5QcmV2aW91c1ZhbHVlcy5WYWx1ZXNFbnRyeRpFCgtW",
-            "YWx1ZXNFbnRyeRILCgNrZXkYASABKAkSJQoFdmFsdWUYAiABKAsyFi5nb29n",
-            "bGUucHJvdG9idWYuVmFsdWU6AjgBIoUBChJBY2Nlc3NQb2ludENyZWF0ZWQS",
-            "PgoMYWNjZXNzX3BvaW50GAEgASgLMiguc2FsdG8ubmVidWxhLmFjY2Vzc3Bv",
-            "aW50LnYxLkFjY2Vzc1BvaW50Ei8KBWFjdG9yGAIgASgLMiAuc2FsdG8ubmVi",
-            "dWxhLmV2ZW50LnYxLlByaW5jaXBhbCLFAQoSQWNjZXNzUG9pbnRVcGRhdGVk",
-            "Ej4KDGFjY2Vzc19wb2ludBgBIAEoCzIoLnNhbHRvLm5lYnVsYS5hY2Nlc3Nw",
-            "b2ludC52MS5BY2Nlc3NQb2ludBIvCgVhY3RvchgCIAEoCzIgLnNhbHRvLm5l",
-            "YnVsYS5ldmVudC52MS5QcmluY2lwYWwSPgoPcHJldmlvdXNfdmFsdWVzGAMg",
-            "ASgLMiUuc2FsdG8ubmVidWxhLmV2ZW50LnYxLlByZXZpb3VzVmFsdWVzIoUB",
-            "ChJBY2Nlc3NQb2ludERlbGV0ZWQSPgoMYWNjZXNzX3BvaW50GAEgASgLMigu",
-            "c2FsdG8ubmVidWxhLmFjY2Vzc3BvaW50LnYxLkFjY2Vzc1BvaW50Ei8KBWFj",
-            "dG9yGAIgASgLMiAuc2FsdG8ubmVidWxhLmV2ZW50LnYxLlByaW5jaXBhbCLm",
-            "BAoTQWNjZXNzUG9pbnRVbmxvY2tlZBI+CgxhY2Nlc3NfcG9pbnQYASABKAsy",
-            "KC5zYWx0by5uZWJ1bGEuYWNjZXNzcG9pbnQudjEuQWNjZXNzUG9pbnQSKAoE",
-            "dXNlchgCIAEoCzIaLnNhbHRvLm5lYnVsYS51c2VyLnYxLlVzZXISQwoNZW1l",
-            "cmdlbmN5X2tleRgDIAEoCzIqLnNhbHRvLm5lYnVsYS5lbWVyZ2VuY3lrZXku",
-            "djEuRW1lcmdlbmN5S2V5SAASMQoIY2FyZF9rZXkYBCABKAsyHS5zYWx0by5u",
-            "ZWJ1bGEudXNlci52MS5DYXJkS2V5SAASLwoHYXBwX2tleRgFIAEoCzIcLnNh",
-            "bHRvLm5lYnVsYS51c2VyLnYxLkFwcEtleUgAEjUKCndhbGxldF9rZXkYBiAB",
-            "KAsyHy5zYWx0by5uZWJ1bGEudXNlci52MS5XYWxsZXRLZXlIABIyCghwYXNz",
-            "Y29kZRgHIAEoCzIeLnNhbHRvLm5lYnVsYS51c2VyLnYxLlBhc3Njb2RlSAAS",
-            "PQoOZWxlY3Ryb25pY19rZXkYCSABKAsyIy5zYWx0by5uZWJ1bGEudXNlci52",
-            "MS5FbGVjdHJvbmljS2V5SAASRwoJZGlyZWN0aW9uGAggASgOMjQuc2FsdG8u",
-            "bmVidWxhLmV2ZW50LnYxLkFjY2Vzc1BvaW50VW5sb2NrZWQuRGlyZWN0aW9u",
-            "IjsKCURpcmVjdGlvbhIZChVESVJFQ1RJT05fVU5TUEVDSUZJRUQQABIJCgVF",
-            "TlRSWRABEggKBEVYSVQQAkIMCgpjcmVkZW50aWFsIt4DChFBY2Nlc3NQb2lu",
-            "dExvY2tlZBI+CgxhY2Nlc3NfcG9pbnQYASABKAsyKC5zYWx0by5uZWJ1bGEu",
-            "YWNjZXNzcG9pbnQudjEuQWNjZXNzUG9pbnQSKAoEdXNlchgCIAEoCzIaLnNh",
-            "bHRvLm5lYnVsYS51c2VyLnYxLlVzZXISQwoNZW1lcmdlbmN5X2tleRgDIAEo",
-            "CzIqLnNhbHRvLm5lYnVsYS5lbWVyZ2VuY3lrZXkudjEuRW1lcmdlbmN5S2V5",
-            "SAASMQoIY2FyZF9rZXkYBCABKAsyHS5zYWx0by5uZWJ1bGEudXNlci52MS5D",
-            "YXJkS2V5SAASLwoHYXBwX2tleRgFIAEoCzIcLnNhbHRvLm5lYnVsYS51c2Vy",
-            "LnYxLkFwcEtleUgAEjUKCndhbGxldF9rZXkYBiABKAsyHy5zYWx0by5uZWJ1",
-            "bGEudXNlci52MS5XYWxsZXRLZXlIABIyCghwYXNzY29kZRgHIAEoCzIeLnNh",
-            "bHRvLm5lYnVsYS51c2VyLnYxLlBhc3Njb2RlSAASPQoOZWxlY3Ryb25pY19r",
-            "ZXkYCCABKAsyIy5zYWx0by5uZWJ1bGEudXNlci52MS5FbGVjdHJvbmljS2V5",
-            "SABCDAoKY3JlZGVudGlhbCJXChVBY2Nlc3NQb2ludEZvcmNlZE9wZW4SPgoM",
+            "b3RvGjRzYWx0by9uZWJ1bGEvc2VydmljZWFjY291bnQvdjEvc2VydmljZV9h",
+            "Y2NvdW50LnByb3RvGh9zYWx0by9uZWJ1bGEvdW5pdC92MS91bml0LnByb3Rv",
+            "Gh9zYWx0by9uZWJ1bGEvdXNlci92MS91c2VyLnByb3RvIooBCglQcmluY2lw",
+            "YWwSKgoEdXNlchgBIAEoCzIaLnNhbHRvLm5lYnVsYS51c2VyLnYxLlVzZXJI",
+            "ABJJCg9zZXJ2aWNlX2FjY291bnQYAiABKAsyLi5zYWx0by5uZWJ1bGEuc2Vy",
+            "dmljZWFjY291bnQudjEuU2VydmljZUFjY291bnRIAEIGCgR0eXBlIpoBCg5Q",
+            "cmV2aW91c1ZhbHVlcxJBCgZ2YWx1ZXMYASADKAsyMS5zYWx0by5uZWJ1bGEu",
+            "ZXZlbnQudjEuUHJldmlvdXNWYWx1ZXMuVmFsdWVzRW50cnkaRQoLVmFsdWVz",
+            "RW50cnkSCwoDa2V5GAEgASgJEiUKBXZhbHVlGAIgASgLMhYuZ29vZ2xlLnBy",
+            "b3RvYnVmLlZhbHVlOgI4ASKFAQoSQWNjZXNzUG9pbnRDcmVhdGVkEj4KDGFj",
+            "Y2Vzc19wb2ludBgBIAEoCzIoLnNhbHRvLm5lYnVsYS5hY2Nlc3Nwb2ludC52",
+            "MS5BY2Nlc3NQb2ludBIvCgVhY3RvchgCIAEoCzIgLnNhbHRvLm5lYnVsYS5l",
+            "dmVudC52MS5QcmluY2lwYWwixQEKEkFjY2Vzc1BvaW50VXBkYXRlZBI+Cgxh",
+            "Y2Nlc3NfcG9pbnQYASABKAsyKC5zYWx0by5uZWJ1bGEuYWNjZXNzcG9pbnQu",
+            "djEuQWNjZXNzUG9pbnQSLwoFYWN0b3IYAiABKAsyIC5zYWx0by5uZWJ1bGEu",
+            "ZXZlbnQudjEuUHJpbmNpcGFsEj4KD3ByZXZpb3VzX3ZhbHVlcxgDIAEoCzIl",
+            "LnNhbHRvLm5lYnVsYS5ldmVudC52MS5QcmV2aW91c1ZhbHVlcyKFAQoSQWNj",
+            "ZXNzUG9pbnREZWxldGVkEj4KDGFjY2Vzc19wb2ludBgBIAEoCzIoLnNhbHRv",
+            "Lm5lYnVsYS5hY2Nlc3Nwb2ludC52MS5BY2Nlc3NQb2ludBIvCgVhY3RvchgC",
+            "IAEoCzIgLnNhbHRvLm5lYnVsYS5ldmVudC52MS5QcmluY2lwYWwilwUKE0Fj",
+            "Y2Vzc1BvaW50VW5sb2NrZWQSPgoMYWNjZXNzX3BvaW50GAEgASgLMiguc2Fs",
+            "dG8ubmVidWxhLmFjY2Vzc3BvaW50LnYxLkFjY2Vzc1BvaW50EigKBHVzZXIY",
+            "AiABKAsyGi5zYWx0by5uZWJ1bGEudXNlci52MS5Vc2VyEi8KBWFjdG9yGAog",
+            "ASgLMiAuc2FsdG8ubmVidWxhLmV2ZW50LnYxLlByaW5jaXBhbBJDCg1lbWVy",
+            "Z2VuY3lfa2V5GAMgASgLMiouc2FsdG8ubmVidWxhLmVtZXJnZW5jeWtleS52",
+            "MS5FbWVyZ2VuY3lLZXlIABIxCghjYXJkX2tleRgEIAEoCzIdLnNhbHRvLm5l",
+            "YnVsYS51c2VyLnYxLkNhcmRLZXlIABIvCgdhcHBfa2V5GAUgASgLMhwuc2Fs",
+            "dG8ubmVidWxhLnVzZXIudjEuQXBwS2V5SAASNQoKd2FsbGV0X2tleRgGIAEo",
+            "CzIfLnNhbHRvLm5lYnVsYS51c2VyLnYxLldhbGxldEtleUgAEjIKCHBhc3Nj",
+            "b2RlGAcgASgLMh4uc2FsdG8ubmVidWxhLnVzZXIudjEuUGFzc2NvZGVIABI9",
+            "Cg5lbGVjdHJvbmljX2tleRgJIAEoCzIjLnNhbHRvLm5lYnVsYS51c2VyLnYx",
+            "LkVsZWN0cm9uaWNLZXlIABJHCglkaXJlY3Rpb24YCCABKA4yNC5zYWx0by5u",
+            "ZWJ1bGEuZXZlbnQudjEuQWNjZXNzUG9pbnRVbmxvY2tlZC5EaXJlY3Rpb24i",
+            "OwoJRGlyZWN0aW9uEhkKFURJUkVDVElPTl9VTlNQRUNJRklFRBAAEgkKBUVO",
+            "VFJZEAESCAoERVhJVBACQgwKCmNyZWRlbnRpYWwikwUKEUFjY2Vzc1BvaW50",
+            "TG9ja2VkEj4KDGFjY2Vzc19wb2ludBgBIAEoCzIoLnNhbHRvLm5lYnVsYS5h",
+            "Y2Nlc3Nwb2ludC52MS5BY2Nlc3NQb2ludBIoCgR1c2VyGAIgASgLMhouc2Fs",
+            "dG8ubmVidWxhLnVzZXIudjEuVXNlchIvCgVhY3RvchgKIAEoCzIgLnNhbHRv",
+            "Lm5lYnVsYS5ldmVudC52MS5QcmluY2lwYWwSQwoNZW1lcmdlbmN5X2tleRgD",
+            "IAEoCzIqLnNhbHRvLm5lYnVsYS5lbWVyZ2VuY3lrZXkudjEuRW1lcmdlbmN5",
+            "S2V5SAASMQoIY2FyZF9rZXkYBCABKAsyHS5zYWx0by5uZWJ1bGEudXNlci52",
+            "MS5DYXJkS2V5SAASLwoHYXBwX2tleRgFIAEoCzIcLnNhbHRvLm5lYnVsYS51",
+            "c2VyLnYxLkFwcEtleUgAEjUKCndhbGxldF9rZXkYBiABKAsyHy5zYWx0by5u",
+            "ZWJ1bGEudXNlci52MS5XYWxsZXRLZXlIABIyCghwYXNzY29kZRgHIAEoCzIe",
+            "LnNhbHRvLm5lYnVsYS51c2VyLnYxLlBhc3Njb2RlSAASPQoOZWxlY3Ryb25p",
+            "Y19rZXkYCCABKAsyIy5zYWx0by5uZWJ1bGEudXNlci52MS5FbGVjdHJvbmlj",
+            "S2V5SAASRQoJZGlyZWN0aW9uGAkgASgOMjIuc2FsdG8ubmVidWxhLmV2ZW50",
+            "LnYxLkFjY2Vzc1BvaW50TG9ja2VkLkRpcmVjdGlvbiI7CglEaXJlY3Rpb24S",
+            "GQoVRElSRUNUSU9OX1VOU1BFQ0lGSUVEEAASCQoFRU5UUlkQARIICgRFWElU",
+            "EAJCDAoKY3JlZGVudGlhbCJXChVBY2Nlc3NQb2ludEZvcmNlZE9wZW4SPgoM",
             "YWNjZXNzX3BvaW50GAEgASgLMiguc2FsdG8ubmVidWxhLmFjY2Vzc3BvaW50",
             "LnYxLkFjY2Vzc1BvaW50IlMKEUFjY2Vzc1BvaW50Q2xvc2VkEj4KDGFjY2Vz",
             "c19wb2ludBgBIAEoCzIoLnNhbHRvLm5lYnVsYS5hY2Nlc3Nwb2ludC52MS5B",
@@ -230,15 +238,15 @@ namespace Saltoapis.Nebula.Event.V1 {
             "cGlzXE5lYnVsYVxFdmVudFxWMeICJUdQQk1ldGFkYXRhXFNhbHRvYXBpc1xO",
             "ZWJ1bGFcRXZlbnRcVjFiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.StructReflection.Descriptor, global::Saltoapis.Nebula.AccessPoint.V1.AccessPointReflection.Descriptor, global::Saltoapis.Nebula.AccessRight.V1.AccessRightReflection.Descriptor, global::Saltoapis.Nebula.Booking.V1.BookingReflection.Descriptor, global::Saltoapis.Nebula.Controller.V1.ControllerReflection.Descriptor, global::Salto.Nebula.EmergencyKey.V1.EmergencyKeyReflection.Descriptor, global::Saltoapis.Nebula.Unit.V1.UnitReflection.Descriptor, global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor, },
+          new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.StructReflection.Descriptor, global::Saltoapis.Nebula.AccessPoint.V1.AccessPointReflection.Descriptor, global::Saltoapis.Nebula.AccessRight.V1.AccessRightReflection.Descriptor, global::Saltoapis.Nebula.Booking.V1.BookingReflection.Descriptor, global::Saltoapis.Nebula.Controller.V1.ControllerReflection.Descriptor, global::Salto.Nebula.EmergencyKey.V1.EmergencyKeyReflection.Descriptor, global::Saltoapis.Nebula.ServiceAccount.V1.ServiceAccountReflection.Descriptor, global::Saltoapis.Nebula.Unit.V1.UnitReflection.Descriptor, global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.Principal), global::Saltoapis.Nebula.Event.V1.Principal.Parser, new[]{ "User" }, new[]{ "Type" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.Principal), global::Saltoapis.Nebula.Event.V1.Principal.Parser, new[]{ "User", "ServiceAccount" }, new[]{ "Type" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.PreviousValues), global::Saltoapis.Nebula.Event.V1.PreviousValues.Parser, new[]{ "Values" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.AccessPointCreated), global::Saltoapis.Nebula.Event.V1.AccessPointCreated.Parser, new[]{ "AccessPoint", "Actor" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.AccessPointUpdated), global::Saltoapis.Nebula.Event.V1.AccessPointUpdated.Parser, new[]{ "AccessPoint", "Actor", "PreviousValues" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.AccessPointDeleted), global::Saltoapis.Nebula.Event.V1.AccessPointDeleted.Parser, new[]{ "AccessPoint", "Actor" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.AccessPointUnlocked), global::Saltoapis.Nebula.Event.V1.AccessPointUnlocked.Parser, new[]{ "AccessPoint", "User", "EmergencyKey", "CardKey", "AppKey", "WalletKey", "Passcode", "ElectronicKey", "Direction" }, new[]{ "Credential" }, new[]{ typeof(global::Saltoapis.Nebula.Event.V1.AccessPointUnlocked.Types.Direction) }, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.AccessPointLocked), global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Parser, new[]{ "AccessPoint", "User", "EmergencyKey", "CardKey", "AppKey", "WalletKey", "Passcode", "ElectronicKey" }, new[]{ "Credential" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.AccessPointUnlocked), global::Saltoapis.Nebula.Event.V1.AccessPointUnlocked.Parser, new[]{ "AccessPoint", "User", "Actor", "EmergencyKey", "CardKey", "AppKey", "WalletKey", "Passcode", "ElectronicKey", "Direction" }, new[]{ "Credential" }, new[]{ typeof(global::Saltoapis.Nebula.Event.V1.AccessPointUnlocked.Types.Direction) }, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.AccessPointLocked), global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Parser, new[]{ "AccessPoint", "User", "Actor", "EmergencyKey", "CardKey", "AppKey", "WalletKey", "Passcode", "ElectronicKey", "Direction" }, new[]{ "Credential" }, new[]{ typeof(global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Types.Direction) }, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.AccessPointForcedOpen), global::Saltoapis.Nebula.Event.V1.AccessPointForcedOpen.Parser, new[]{ "AccessPoint" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.AccessPointClosed), global::Saltoapis.Nebula.Event.V1.AccessPointClosed.Parser, new[]{ "AccessPoint" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.Event.V1.AccessDenied), global::Saltoapis.Nebula.Event.V1.AccessDenied.Parser, new[]{ "AccessPoint", "Controller", "User", "Reason", "EmergencyKey", "CardKey", "AppKey", "WalletKey", "Passcode", "ElectronicKey" }, new[]{ "Source", "Credential" }, new[]{ typeof(global::Saltoapis.Nebula.Event.V1.AccessDenied.Types.Reason) }, null, null),
@@ -331,6 +339,9 @@ namespace Saltoapis.Nebula.Event.V1 {
         case TypeOneofCase.User:
           User = other.User.Clone();
           break;
+        case TypeOneofCase.ServiceAccount:
+          ServiceAccount = other.ServiceAccount.Clone();
+          break;
       }
 
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
@@ -357,11 +368,28 @@ namespace Saltoapis.Nebula.Event.V1 {
       }
     }
 
+    /// <summary>Field number for the "service_account" field.</summary>
+    public const int ServiceAccountFieldNumber = 2;
+    /// <summary>
+    /// A service account represents a non-human actor within the system,
+    /// such as an application, an integration or an automated process.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Saltoapis.Nebula.ServiceAccount.V1.ServiceAccount ServiceAccount {
+      get { return typeCase_ == TypeOneofCase.ServiceAccount ? (global::Saltoapis.Nebula.ServiceAccount.V1.ServiceAccount) type_ : null; }
+      set {
+        type_ = value;
+        typeCase_ = value == null ? TypeOneofCase.None : TypeOneofCase.ServiceAccount;
+      }
+    }
+
     private object type_;
     /// <summary>Enum of possible cases for the "type" oneof.</summary>
     public enum TypeOneofCase {
       None = 0,
       User = 1,
+      ServiceAccount = 2,
     }
     private TypeOneofCase typeCase_ = TypeOneofCase.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -393,6 +421,7 @@ namespace Saltoapis.Nebula.Event.V1 {
         return true;
       }
       if (!object.Equals(User, other.User)) return false;
+      if (!object.Equals(ServiceAccount, other.ServiceAccount)) return false;
       if (TypeCase != other.TypeCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -402,6 +431,7 @@ namespace Saltoapis.Nebula.Event.V1 {
     public override int GetHashCode() {
       int hash = 1;
       if (typeCase_ == TypeOneofCase.User) hash ^= User.GetHashCode();
+      if (typeCase_ == TypeOneofCase.ServiceAccount) hash ^= ServiceAccount.GetHashCode();
       hash ^= (int) typeCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -425,6 +455,10 @@ namespace Saltoapis.Nebula.Event.V1 {
         output.WriteRawTag(10);
         output.WriteMessage(User);
       }
+      if (typeCase_ == TypeOneofCase.ServiceAccount) {
+        output.WriteRawTag(18);
+        output.WriteMessage(ServiceAccount);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -439,6 +473,10 @@ namespace Saltoapis.Nebula.Event.V1 {
         output.WriteRawTag(10);
         output.WriteMessage(User);
       }
+      if (typeCase_ == TypeOneofCase.ServiceAccount) {
+        output.WriteRawTag(18);
+        output.WriteMessage(ServiceAccount);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -451,6 +489,9 @@ namespace Saltoapis.Nebula.Event.V1 {
       int size = 0;
       if (typeCase_ == TypeOneofCase.User) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(User);
+      }
+      if (typeCase_ == TypeOneofCase.ServiceAccount) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(ServiceAccount);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -470,6 +511,12 @@ namespace Saltoapis.Nebula.Event.V1 {
             User = new global::Saltoapis.Nebula.User.V1.User();
           }
           User.MergeFrom(other.User);
+          break;
+        case TypeOneofCase.ServiceAccount:
+          if (ServiceAccount == null) {
+            ServiceAccount = new global::Saltoapis.Nebula.ServiceAccount.V1.ServiceAccount();
+          }
+          ServiceAccount.MergeFrom(other.ServiceAccount);
           break;
       }
 
@@ -501,6 +548,15 @@ namespace Saltoapis.Nebula.Event.V1 {
             User = subBuilder;
             break;
           }
+          case 18: {
+            global::Saltoapis.Nebula.ServiceAccount.V1.ServiceAccount subBuilder = new global::Saltoapis.Nebula.ServiceAccount.V1.ServiceAccount();
+            if (typeCase_ == TypeOneofCase.ServiceAccount) {
+              subBuilder.MergeFrom(ServiceAccount);
+            }
+            input.ReadMessage(subBuilder);
+            ServiceAccount = subBuilder;
+            break;
+          }
         }
       }
     #endif
@@ -527,6 +583,15 @@ namespace Saltoapis.Nebula.Event.V1 {
             }
             input.ReadMessage(subBuilder);
             User = subBuilder;
+            break;
+          }
+          case 18: {
+            global::Saltoapis.Nebula.ServiceAccount.V1.ServiceAccount subBuilder = new global::Saltoapis.Nebula.ServiceAccount.V1.ServiceAccount();
+            if (typeCase_ == TypeOneofCase.ServiceAccount) {
+              subBuilder.MergeFrom(ServiceAccount);
+            }
+            input.ReadMessage(subBuilder);
+            ServiceAccount = subBuilder;
             break;
           }
         }
@@ -1611,6 +1676,7 @@ namespace Saltoapis.Nebula.Event.V1 {
     public AccessPointUnlocked(AccessPointUnlocked other) : this() {
       accessPoint_ = other.accessPoint_ != null ? other.accessPoint_.Clone() : null;
       user_ = other.user_ != null ? other.user_.Clone() : null;
+      actor_ = other.actor_ != null ? other.actor_.Clone() : null;
       direction_ = other.direction_;
       switch (other.CredentialCase) {
         case CredentialOneofCase.EmergencyKey:
@@ -1669,6 +1735,24 @@ namespace Saltoapis.Nebula.Event.V1 {
       get { return user_; }
       set {
         user_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "actor" field.</summary>
+    public const int ActorFieldNumber = 10;
+    private global::Saltoapis.Nebula.Event.V1.Principal actor_;
+    /// <summary>
+    /// The actor that unlocked the access point through the API, for example a
+    /// user or service account sending an unlock request. Unset when the access
+    /// point was unlocked on site, in which case `user` and `credential` identify
+    /// who unlocked it.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Saltoapis.Nebula.Event.V1.Principal Actor {
+      get { return actor_; }
+      set {
+        actor_ = value;
       }
     }
 
@@ -1819,6 +1903,7 @@ namespace Saltoapis.Nebula.Event.V1 {
       }
       if (!object.Equals(AccessPoint, other.AccessPoint)) return false;
       if (!object.Equals(User, other.User)) return false;
+      if (!object.Equals(Actor, other.Actor)) return false;
       if (!object.Equals(EmergencyKey, other.EmergencyKey)) return false;
       if (!object.Equals(CardKey, other.CardKey)) return false;
       if (!object.Equals(AppKey, other.AppKey)) return false;
@@ -1836,6 +1921,7 @@ namespace Saltoapis.Nebula.Event.V1 {
       int hash = 1;
       if (accessPoint_ != null) hash ^= AccessPoint.GetHashCode();
       if (user_ != null) hash ^= User.GetHashCode();
+      if (actor_ != null) hash ^= Actor.GetHashCode();
       if (credentialCase_ == CredentialOneofCase.EmergencyKey) hash ^= EmergencyKey.GetHashCode();
       if (credentialCase_ == CredentialOneofCase.CardKey) hash ^= CardKey.GetHashCode();
       if (credentialCase_ == CredentialOneofCase.AppKey) hash ^= AppKey.GetHashCode();
@@ -1898,6 +1984,10 @@ namespace Saltoapis.Nebula.Event.V1 {
         output.WriteRawTag(74);
         output.WriteMessage(ElectronicKey);
       }
+      if (actor_ != null) {
+        output.WriteRawTag(82);
+        output.WriteMessage(Actor);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1944,6 +2034,10 @@ namespace Saltoapis.Nebula.Event.V1 {
         output.WriteRawTag(74);
         output.WriteMessage(ElectronicKey);
       }
+      if (actor_ != null) {
+        output.WriteRawTag(82);
+        output.WriteMessage(Actor);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1959,6 +2053,9 @@ namespace Saltoapis.Nebula.Event.V1 {
       }
       if (user_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(User);
+      }
+      if (actor_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Actor);
       }
       if (credentialCase_ == CredentialOneofCase.EmergencyKey) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(EmergencyKey);
@@ -2004,6 +2101,12 @@ namespace Saltoapis.Nebula.Event.V1 {
           User = new global::Saltoapis.Nebula.User.V1.User();
         }
         User.MergeFrom(other.User);
+      }
+      if (other.actor_ != null) {
+        if (actor_ == null) {
+          Actor = new global::Saltoapis.Nebula.Event.V1.Principal();
+        }
+        Actor.MergeFrom(other.Actor);
       }
       if (other.Direction != global::Saltoapis.Nebula.Event.V1.AccessPointUnlocked.Types.Direction.Unspecified) {
         Direction = other.Direction;
@@ -2138,6 +2241,13 @@ namespace Saltoapis.Nebula.Event.V1 {
             ElectronicKey = subBuilder;
             break;
           }
+          case 82: {
+            if (actor_ == null) {
+              Actor = new global::Saltoapis.Nebula.Event.V1.Principal();
+            }
+            input.ReadMessage(Actor);
+            break;
+          }
         }
       }
     #endif
@@ -2229,6 +2339,13 @@ namespace Saltoapis.Nebula.Event.V1 {
             ElectronicKey = subBuilder;
             break;
           }
+          case 82: {
+            if (actor_ == null) {
+              Actor = new global::Saltoapis.Nebula.Event.V1.Principal();
+            }
+            input.ReadMessage(Actor);
+            break;
+          }
         }
       }
     }
@@ -2302,6 +2419,8 @@ namespace Saltoapis.Nebula.Event.V1 {
     public AccessPointLocked(AccessPointLocked other) : this() {
       accessPoint_ = other.accessPoint_ != null ? other.accessPoint_.Clone() : null;
       user_ = other.user_ != null ? other.user_.Clone() : null;
+      actor_ = other.actor_ != null ? other.actor_.Clone() : null;
+      direction_ = other.direction_;
       switch (other.CredentialCase) {
         case CredentialOneofCase.EmergencyKey:
           EmergencyKey = other.EmergencyKey.Clone();
@@ -2359,6 +2478,24 @@ namespace Saltoapis.Nebula.Event.V1 {
       get { return user_; }
       set {
         user_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "actor" field.</summary>
+    public const int ActorFieldNumber = 10;
+    private global::Saltoapis.Nebula.Event.V1.Principal actor_;
+    /// <summary>
+    /// The actor that locked the access point through the API, for example a
+    /// user or service account sending a lock request. Unset when the access
+    /// point was locked on site, in which case `user` and `credential` identify
+    /// who locked it.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Saltoapis.Nebula.Event.V1.Principal Actor {
+      get { return actor_; }
+      set {
+        actor_ = value;
       }
     }
 
@@ -2452,6 +2589,21 @@ namespace Saltoapis.Nebula.Event.V1 {
       }
     }
 
+    /// <summary>Field number for the "direction" field.</summary>
+    public const int DirectionFieldNumber = 9;
+    private global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Types.Direction direction_ = global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Types.Direction.Unspecified;
+    /// <summary>
+    /// Indicates the direction of passage for this lock event.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Types.Direction Direction {
+      get { return direction_; }
+      set {
+        direction_ = value;
+      }
+    }
+
     private object credential_;
     /// <summary>Enum of possible cases for the "credential" oneof.</summary>
     public enum CredentialOneofCase {
@@ -2494,12 +2646,14 @@ namespace Saltoapis.Nebula.Event.V1 {
       }
       if (!object.Equals(AccessPoint, other.AccessPoint)) return false;
       if (!object.Equals(User, other.User)) return false;
+      if (!object.Equals(Actor, other.Actor)) return false;
       if (!object.Equals(EmergencyKey, other.EmergencyKey)) return false;
       if (!object.Equals(CardKey, other.CardKey)) return false;
       if (!object.Equals(AppKey, other.AppKey)) return false;
       if (!object.Equals(WalletKey, other.WalletKey)) return false;
       if (!object.Equals(Passcode, other.Passcode)) return false;
       if (!object.Equals(ElectronicKey, other.ElectronicKey)) return false;
+      if (Direction != other.Direction) return false;
       if (CredentialCase != other.CredentialCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -2510,12 +2664,14 @@ namespace Saltoapis.Nebula.Event.V1 {
       int hash = 1;
       if (accessPoint_ != null) hash ^= AccessPoint.GetHashCode();
       if (user_ != null) hash ^= User.GetHashCode();
+      if (actor_ != null) hash ^= Actor.GetHashCode();
       if (credentialCase_ == CredentialOneofCase.EmergencyKey) hash ^= EmergencyKey.GetHashCode();
       if (credentialCase_ == CredentialOneofCase.CardKey) hash ^= CardKey.GetHashCode();
       if (credentialCase_ == CredentialOneofCase.AppKey) hash ^= AppKey.GetHashCode();
       if (credentialCase_ == CredentialOneofCase.WalletKey) hash ^= WalletKey.GetHashCode();
       if (credentialCase_ == CredentialOneofCase.Passcode) hash ^= Passcode.GetHashCode();
       if (credentialCase_ == CredentialOneofCase.ElectronicKey) hash ^= ElectronicKey.GetHashCode();
+      if (Direction != global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Types.Direction.Unspecified) hash ^= Direction.GetHashCode();
       hash ^= (int) credentialCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -2567,6 +2723,14 @@ namespace Saltoapis.Nebula.Event.V1 {
         output.WriteRawTag(66);
         output.WriteMessage(ElectronicKey);
       }
+      if (Direction != global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Types.Direction.Unspecified) {
+        output.WriteRawTag(72);
+        output.WriteEnum((int) Direction);
+      }
+      if (actor_ != null) {
+        output.WriteRawTag(82);
+        output.WriteMessage(Actor);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2609,6 +2773,14 @@ namespace Saltoapis.Nebula.Event.V1 {
         output.WriteRawTag(66);
         output.WriteMessage(ElectronicKey);
       }
+      if (Direction != global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Types.Direction.Unspecified) {
+        output.WriteRawTag(72);
+        output.WriteEnum((int) Direction);
+      }
+      if (actor_ != null) {
+        output.WriteRawTag(82);
+        output.WriteMessage(Actor);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2624,6 +2796,9 @@ namespace Saltoapis.Nebula.Event.V1 {
       }
       if (user_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(User);
+      }
+      if (actor_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Actor);
       }
       if (credentialCase_ == CredentialOneofCase.EmergencyKey) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(EmergencyKey);
@@ -2642,6 +2817,9 @@ namespace Saltoapis.Nebula.Event.V1 {
       }
       if (credentialCase_ == CredentialOneofCase.ElectronicKey) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(ElectronicKey);
+      }
+      if (Direction != global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Types.Direction.Unspecified) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Direction);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2666,6 +2844,15 @@ namespace Saltoapis.Nebula.Event.V1 {
           User = new global::Saltoapis.Nebula.User.V1.User();
         }
         User.MergeFrom(other.User);
+      }
+      if (other.actor_ != null) {
+        if (actor_ == null) {
+          Actor = new global::Saltoapis.Nebula.Event.V1.Principal();
+        }
+        Actor.MergeFrom(other.Actor);
+      }
+      if (other.Direction != global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Types.Direction.Unspecified) {
+        Direction = other.Direction;
       }
       switch (other.CredentialCase) {
         case CredentialOneofCase.EmergencyKey:
@@ -2793,6 +2980,17 @@ namespace Saltoapis.Nebula.Event.V1 {
             ElectronicKey = subBuilder;
             break;
           }
+          case 72: {
+            Direction = (global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Types.Direction) input.ReadEnum();
+            break;
+          }
+          case 82: {
+            if (actor_ == null) {
+              Actor = new global::Saltoapis.Nebula.Event.V1.Principal();
+            }
+            input.ReadMessage(Actor);
+            break;
+          }
         }
       }
     #endif
@@ -2880,10 +3078,47 @@ namespace Saltoapis.Nebula.Event.V1 {
             ElectronicKey = subBuilder;
             break;
           }
+          case 72: {
+            Direction = (global::Saltoapis.Nebula.Event.V1.AccessPointLocked.Types.Direction) input.ReadEnum();
+            break;
+          }
+          case 82: {
+            if (actor_ == null) {
+              Actor = new global::Saltoapis.Nebula.Event.V1.Principal();
+            }
+            input.ReadMessage(Actor);
+            break;
+          }
         }
       }
     }
     #endif
+
+    #region Nested types
+    /// <summary>Container for nested types declared in the AccessPointLocked message type.</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static partial class Types {
+      /// <summary>
+      /// Direction of passage through an access point.
+      /// </summary>
+      public enum Direction {
+        /// <summary>
+        /// Direction is not specified.
+        /// </summary>
+        [pbr::OriginalName("DIRECTION_UNSPECIFIED")] Unspecified = 0,
+        /// <summary>
+        /// Credential used when locking from outside to inside.
+        /// </summary>
+        [pbr::OriginalName("ENTRY")] Entry = 1,
+        /// <summary>
+        /// Credential used when locking from inside to outside.
+        /// </summary>
+        [pbr::OriginalName("EXIT")] Exit = 2,
+      }
+
+    }
+    #endregion
 
   }
 

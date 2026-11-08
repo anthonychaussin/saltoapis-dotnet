@@ -15,18 +15,21 @@ These packages are **not official** SALTO packages.
 
 ## Authentication Example
 
-The SDK provides a simple gRPC interceptor that will automatically get and refresh valid access tokens and include them in all gRPC requests:
-```c#
-// create a gRPC channel
-GrpcChannel channel = GrpcChannel.ForAddress("https://nebula.saltoapis.com");
+```csharp
+var credential = SaltoCredential
+  .FromClientSecret(clientId, clientSecret)
+  .CreateScoped("https://saltoapis.com/auth/nebula");
 
-// Create a new SaltoapisAuthInterceptor with your user credentials
-var authInterceptor = new SaltoapisAuthInterceptor(clientID, clientSecret);
+var callCredentials = SaltoapisCallCredentials.FromTokenProvider(credential);
 
-// And add the interceptor to your channel
-var invoker = ChannelExtensions.Intercept(channel, authInterceptor);
+var channel = GrpcChannel.ForAddress(
+  "https://nebula.saltoapis.com",
+  new GrpcChannelOptions
+  {
+    Credentials = ChannelCredentials.Create(new SslCredentials(), callCredentials)
+  });
 
-// Now you can use the resulting invoker to instantiate gRPC services
+var invoker = channel.CreateCallInvoker();
 var service = new UserService.UserServiceClient(invoker);
 ```
 

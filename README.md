@@ -14,16 +14,48 @@ These packages are **not official** SALTO packages.
 
 ## Authentication Example
 
-The SDK provides a simple gRPC interceptor that will automatically get and refresh valid access tokens and include them in all gRPC requests:
-```c#
-// create a gRPC channel
-GrpcChannel channel = GrpcChannel.ForAddress("https://nebula.saltoapis.com");
+The SDK provides a simple mechanism to automatically get and refresh valid access tokens and include them in all gRPC requests:
 
-// Create a new SaltoapisAuthInterceptor with your user credentials
-var authInterceptor = new SaltoapisAuthInterceptor(clientID, clientSecret);
+### Create SaltoCredential
 
-// And add the interceptor to your channel
-var invoker = ChannelExtensions.Intercept(channel, authInterceptor);
+#### Using a key file (available in .NET 5.0+)
+
+```csharp
+// Create from a service account key file path
+var credential = SaltoCredential
+  .FromBytes(File.ReadAllBytes("<your-key-file-path>.json"))
+  .CreateScoped("https://saltoapis.com/auth/nebula");
+```
+
+`SaltoCredential.FromBytes` accepts an optional `HttpClient`.
+
+#### Using a client ID and client secret
+
+Alternatively, you can use a client ID and client secret.
+
+```csharp
+// Create from a client ID and client secret
+var credential = SaltoCredential
+  .FromClientSecret(clientId, clientSecret)
+  .CreateScoped("https://saltoapis.com/auth/nebula");
+```
+
+`SaltoCredential.FromClientSecret` accepts an optional custom OpenID Connect discovery URI and `HttpClient`.
+
+### Use the credentials to create the gRPC invoker
+
+```csharp
+// Use the credentials when creating the gRPC Channel
+var callCredentials = SaltoapisCallCredentials.FromTokenProvider(credential);
+
+var channel = GrpcChannel.ForAddress(
+  "https://nebula.saltoapis.com",
+  new GrpcChannelOptions
+  {
+    Credentials = ChannelCredentials.Create(new SslCredentials(), callCredentials)
+  });
+
+var invoker = channel.CreateCallInvoker();
 
 // Now you can use the resulting invoker to instantiate gRPC services
 var service = new UserService.UserServiceClient(invoker);

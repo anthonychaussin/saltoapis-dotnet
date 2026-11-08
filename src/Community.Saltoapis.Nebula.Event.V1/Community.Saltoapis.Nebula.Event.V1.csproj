@@ -16,6 +16,7 @@
     <ProjectReference Include="..\\Community.Saltoapis.Nebula.Booking.V1\\Community.Saltoapis.Nebula.Booking.V1.csproj" />
     <ProjectReference Include="..\\Community.Saltoapis.Nebula.Controller.V1\\Community.Saltoapis.Nebula.Controller.V1.csproj" />
     <ProjectReference Include="..\Community.Salto.Nebula.EmergencyKey.V1\Community.Salto.Nebula.EmergencyKey.V1.csproj" />
+    <ProjectReference Include="..\\Community.Saltoapis.Nebula.ServiceAccount.V1\\Community.Saltoapis.Nebula.ServiceAccount.V1.csproj" />
     <ProjectReference Include="..\\Community.Saltoapis.Nebula.Unit.V1\\Community.Saltoapis.Nebula.Unit.V1.csproj" />
     <ProjectReference Include="..\\Community.Saltoapis.Nebula.User.V1\\Community.Saltoapis.Nebula.User.V1.csproj" />
   </ItemGroup>

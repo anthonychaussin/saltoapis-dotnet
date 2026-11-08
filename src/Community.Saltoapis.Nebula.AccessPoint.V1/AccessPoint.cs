@@ -29,62 +29,66 @@ namespace Saltoapis.Nebula.AccessPoint.V1 {
             "b2J1Zi9kdXJhdGlvbi5wcm90bxobZ29vZ2xlL3Byb3RvYnVmL2VtcHR5LnBy",
             "b3RvGiBnb29nbGUvcHJvdG9idWYvZmllbGRfbWFzay5wcm90bxokc2FsdG8v",
             "bG9uZ3J1bm5pbmcvdjEvb3BlcmF0aW9uLnByb3RvGiRzYWx0by9uZWJ1bGEv",
-            "dHlwZS9vcGVuaW5nX21vZGUucHJvdG8ilQMKC0FjY2Vzc1BvaW50EgwKBG5h",
-            "bWUYASABKAkSFAoMZGlzcGxheV9uYW1lGAIgASgJEi8KBWZpeGVkGAMgASgO",
-            "Mh4uc2FsdG8ubmVidWxhLnR5cGUuT3BlbmluZ01vZGVIABISCghzY2hlZHVs",
-            "ZRgEIAEoCUgAEhUKCGNhbGVuZGFyGAUgASgJSAKIAQESHQoQY2FyZF9rZXlf",
-            "dXBkYXRlchgGIAEoCEgDiAEBEjcKD3VubG9ja19kdXJhdGlvbhgHIAEoCzIZ",
-            "Lmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvbkgEiAEBEhEKCWxlZnRfb3BlbhgI",
-            "IAEoCBIZCg9lbGVjdHJvbmljX2xvY2sYCSABKAlIARIUCgpjb250cm9sbGVy",
-            "GAogASgJSAESGgoQaW50ZXJjb21fYWRhcHRvchgLIAEoCUgBQg4KDG9wZW5p",
-            "bmdfbW9kZUIICgZzb3VyY2VCCwoJX2NhbGVuZGFyQhMKEV9jYXJkX2tleV91",
-            "cGRhdGVyQhIKEF91bmxvY2tfZHVyYXRpb24inAEKGENyZWF0ZUFjY2Vzc1Bv",
-            "aW50UmVxdWVzdBIOCgZwYXJlbnQYASABKAkSHAoPYWNjZXNzX3BvaW50X2lk",
-            "GAIgASgJSACIAQESPgoMYWNjZXNzX3BvaW50GAMgASgLMiguc2FsdG8ubmVi",
-            "dWxhLmFjY2Vzc3BvaW50LnYxLkFjY2Vzc1BvaW50QhIKEF9hY2Nlc3NfcG9p",
-            "bnRfaWQiJQoVR2V0QWNjZXNzUG9pbnRSZXF1ZXN0EgwKBG5hbWUYASABKAki",
-            "cgoXTGlzdEFjY2Vzc1BvaW50c1JlcXVlc3QSDgoGcGFyZW50GAEgASgJEhEK",
-            "CXBhZ2Vfc2l6ZRgCIAEoBRISCgpwYWdlX3Rva2VuGAMgASgJEg4KBmZpbHRl",
-            "chgEIAEoCRIQCghvcmRlcl9ieRgFIAEoCSKIAQoYTGlzdEFjY2Vzc1BvaW50",
-            "c1Jlc3BvbnNlEj8KDWFjY2Vzc19wb2ludHMYASADKAsyKC5zYWx0by5uZWJ1",
-            "bGEuYWNjZXNzcG9pbnQudjEuQWNjZXNzUG9pbnQSFwoPbmV4dF9wYWdlX3Rv",
-            "a2VuGAIgASgJEhIKCnRvdGFsX3NpemUYAyABKAUiiwEKGFVwZGF0ZUFjY2Vz",
-            "c1BvaW50UmVxdWVzdBI+CgxhY2Nlc3NfcG9pbnQYASABKAsyKC5zYWx0by5u",
-            "ZWJ1bGEuYWNjZXNzcG9pbnQudjEuQWNjZXNzUG9pbnQSLwoLdXBkYXRlX21h",
-            "c2sYAiABKAsyGi5nb29nbGUucHJvdG9idWYuRmllbGRNYXNrIigKGERlbGV0",
-            "ZUFjY2Vzc1BvaW50UmVxdWVzdBIMCgRuYW1lGAEgASgJIigKGFVubG9ja0Fj",
-            "Y2Vzc1BvaW50UmVxdWVzdBIMCgRuYW1lGAEgASgJIhsKGVVubG9ja0FjY2Vz",
-            "c1BvaW50UmVzcG9uc2UiGwoZVW5sb2NrQWNjZXNzUG9pbnRNZXRhZGF0YSIm",
-            "ChZMb2NrQWNjZXNzUG9pbnRSZXF1ZXN0EgwKBG5hbWUYASABKAkiGQoXTG9j",
-            "a0FjY2Vzc1BvaW50UmVzcG9uc2UiGQoXTG9ja0FjY2Vzc1BvaW50TWV0YWRh",
-            "dGEyqwYKEkFjY2Vzc1BvaW50U2VydmljZRJ0ChFDcmVhdGVBY2Nlc3NQb2lu",
-            "dBI1LnNhbHRvLm5lYnVsYS5hY2Nlc3Nwb2ludC52MS5DcmVhdGVBY2Nlc3NQ",
-            "b2ludFJlcXVlc3QaKC5zYWx0by5uZWJ1bGEuYWNjZXNzcG9pbnQudjEuQWNj",
-            "ZXNzUG9pbnQSbgoOR2V0QWNjZXNzUG9pbnQSMi5zYWx0by5uZWJ1bGEuYWNj",
-            "ZXNzcG9pbnQudjEuR2V0QWNjZXNzUG9pbnRSZXF1ZXN0Giguc2FsdG8ubmVi",
-            "dWxhLmFjY2Vzc3BvaW50LnYxLkFjY2Vzc1BvaW50En8KEExpc3RBY2Nlc3NQ",
-            "b2ludHMSNC5zYWx0by5uZWJ1bGEuYWNjZXNzcG9pbnQudjEuTGlzdEFjY2Vz",
-            "c1BvaW50c1JlcXVlc3QaNS5zYWx0by5uZWJ1bGEuYWNjZXNzcG9pbnQudjEu",
-            "TGlzdEFjY2Vzc1BvaW50c1Jlc3BvbnNlEnQKEVVwZGF0ZUFjY2Vzc1BvaW50",
-            "EjUuc2FsdG8ubmVidWxhLmFjY2Vzc3BvaW50LnYxLlVwZGF0ZUFjY2Vzc1Bv",
-            "aW50UmVxdWVzdBooLnNhbHRvLm5lYnVsYS5hY2Nlc3Nwb2ludC52MS5BY2Nl",
-            "c3NQb2ludBJiChFEZWxldGVBY2Nlc3NQb2ludBI1LnNhbHRvLm5lYnVsYS5h",
-            "Y2Nlc3Nwb2ludC52MS5EZWxldGVBY2Nlc3NQb2ludFJlcXVlc3QaFi5nb29n",
-            "bGUucHJvdG9idWYuRW1wdHkSawoRVW5sb2NrQWNjZXNzUG9pbnQSNS5zYWx0",
-            "by5uZWJ1bGEuYWNjZXNzcG9pbnQudjEuVW5sb2NrQWNjZXNzUG9pbnRSZXF1",
-            "ZXN0Gh8uc2FsdG8ubG9uZ3J1bm5pbmcudjEuT3BlcmF0aW9uEmcKD0xvY2tB",
-            "Y2Nlc3NQb2ludBIzLnNhbHRvLm5lYnVsYS5hY2Nlc3Nwb2ludC52MS5Mb2Nr",
-            "QWNjZXNzUG9pbnRSZXF1ZXN0Gh8uc2FsdG8ubG9uZ3J1bm5pbmcudjEuT3Bl",
-            "cmF0aW9uQvkBCiNjb20uc2FsdG9hcGlzLm5lYnVsYS5hY2Nlc3Nwb2ludC52",
-            "MUIQQWNjZXNzUG9pbnRQcm90b1ABWkxnaXRodWIuY29tL3NhbHRvYXBpcy1p",
-            "bnRlcm5hbC9zYWx0b2FwaXMtZ28vbmVidWxhL2FjY2Vzc3BvaW50L3YxO2Fj",
-            "Y2Vzc3BvaW50qgIfU2FsdG9hcGlzLk5lYnVsYS5BY2Nlc3NQb2ludC5WMcoC",
-            "H1NhbHRvYXBpc1xOZWJ1bGFcQWNjZXNzUG9pbnRcVjHiAitHUEJNZXRhZGF0",
-            "YVxTYWx0b2FwaXNcTmVidWxhXEFjY2Vzc1BvaW50XFYxYgZwcm90bzM="));
+            "dHlwZS9vcGVuaW5nX21vZGUucHJvdG8aKHNhbHRvL25lYnVsYS90eXBlL3Jl",
+            "bW90ZV9vcGVyYXRpb24ucHJvdG8ihQQKC0FjY2Vzc1BvaW50EgwKBG5hbWUY",
+            "ASABKAkSFAoMZGlzcGxheV9uYW1lGAIgASgJEi8KBWZpeGVkGAMgASgOMh4u",
+            "c2FsdG8ubmVidWxhLnR5cGUuT3BlbmluZ01vZGVIABISCghzY2hlZHVsZRgE",
+            "IAEoCUgAEhUKCGNhbGVuZGFyGAUgASgJSAKIAQESHQoQY2FyZF9rZXlfdXBk",
+            "YXRlchgGIAEoCEgDiAEBEjcKD3VubG9ja19kdXJhdGlvbhgHIAEoCzIZLmdv",
+            "b2dsZS5wcm90b2J1Zi5EdXJhdGlvbkgEiAEBEhEKCWxlZnRfb3BlbhgIIAEo",
+            "CBIZCg9lbGVjdHJvbmljX2xvY2sYCSABKAlIARIUCgpjb250cm9sbGVyGAog",
+            "ASgJSAESGgoQaW50ZXJjb21fYWRhcHRvchgLIAEoCUgBEkgKFnVzZXJfcmVt",
+            "b3RlX29wZXJhdGlvbnMYDCADKA4yKC5zYWx0by5uZWJ1bGEudHlwZS5BcHBL",
+            "ZXlSZW1vdGVPcGVyYXRpb24SFgoJdGltZV96b25lGA0gASgJSAWIAQFCDgoM",
+            "b3BlbmluZ19tb2RlQggKBnNvdXJjZUILCglfY2FsZW5kYXJCEwoRX2NhcmRf",
+            "a2V5X3VwZGF0ZXJCEgoQX3VubG9ja19kdXJhdGlvbkIMCgpfdGltZV96b25l",
+            "IpwBChhDcmVhdGVBY2Nlc3NQb2ludFJlcXVlc3QSDgoGcGFyZW50GAEgASgJ",
+            "EhwKD2FjY2Vzc19wb2ludF9pZBgCIAEoCUgAiAEBEj4KDGFjY2Vzc19wb2lu",
+            "dBgDIAEoCzIoLnNhbHRvLm5lYnVsYS5hY2Nlc3Nwb2ludC52MS5BY2Nlc3NQ",
+            "b2ludEISChBfYWNjZXNzX3BvaW50X2lkIiUKFUdldEFjY2Vzc1BvaW50UmVx",
+            "dWVzdBIMCgRuYW1lGAEgASgJInIKF0xpc3RBY2Nlc3NQb2ludHNSZXF1ZXN0",
+            "Eg4KBnBhcmVudBgBIAEoCRIRCglwYWdlX3NpemUYAiABKAUSEgoKcGFnZV90",
+            "b2tlbhgDIAEoCRIOCgZmaWx0ZXIYBCABKAkSEAoIb3JkZXJfYnkYBSABKAki",
+            "iAEKGExpc3RBY2Nlc3NQb2ludHNSZXNwb25zZRI/Cg1hY2Nlc3NfcG9pbnRz",
+            "GAEgAygLMiguc2FsdG8ubmVidWxhLmFjY2Vzc3BvaW50LnYxLkFjY2Vzc1Bv",
+            "aW50EhcKD25leHRfcGFnZV90b2tlbhgCIAEoCRISCgp0b3RhbF9zaXplGAMg",
+            "ASgFIosBChhVcGRhdGVBY2Nlc3NQb2ludFJlcXVlc3QSPgoMYWNjZXNzX3Bv",
+            "aW50GAEgASgLMiguc2FsdG8ubmVidWxhLmFjY2Vzc3BvaW50LnYxLkFjY2Vz",
+            "c1BvaW50Ei8KC3VwZGF0ZV9tYXNrGAIgASgLMhouZ29vZ2xlLnByb3RvYnVm",
+            "LkZpZWxkTWFzayIoChhEZWxldGVBY2Nlc3NQb2ludFJlcXVlc3QSDAoEbmFt",
+            "ZRgBIAEoCSIoChhVbmxvY2tBY2Nlc3NQb2ludFJlcXVlc3QSDAoEbmFtZRgB",
+            "IAEoCSIbChlVbmxvY2tBY2Nlc3NQb2ludFJlc3BvbnNlIhsKGVVubG9ja0Fj",
+            "Y2Vzc1BvaW50TWV0YWRhdGEiJgoWTG9ja0FjY2Vzc1BvaW50UmVxdWVzdBIM",
+            "CgRuYW1lGAEgASgJIhkKF0xvY2tBY2Nlc3NQb2ludFJlc3BvbnNlIhkKF0xv",
+            "Y2tBY2Nlc3NQb2ludE1ldGFkYXRhMqsGChJBY2Nlc3NQb2ludFNlcnZpY2US",
+            "dAoRQ3JlYXRlQWNjZXNzUG9pbnQSNS5zYWx0by5uZWJ1bGEuYWNjZXNzcG9p",
+            "bnQudjEuQ3JlYXRlQWNjZXNzUG9pbnRSZXF1ZXN0Giguc2FsdG8ubmVidWxh",
+            "LmFjY2Vzc3BvaW50LnYxLkFjY2Vzc1BvaW50Em4KDkdldEFjY2Vzc1BvaW50",
+            "EjIuc2FsdG8ubmVidWxhLmFjY2Vzc3BvaW50LnYxLkdldEFjY2Vzc1BvaW50",
+            "UmVxdWVzdBooLnNhbHRvLm5lYnVsYS5hY2Nlc3Nwb2ludC52MS5BY2Nlc3NQ",
+            "b2ludBJ/ChBMaXN0QWNjZXNzUG9pbnRzEjQuc2FsdG8ubmVidWxhLmFjY2Vz",
+            "c3BvaW50LnYxLkxpc3RBY2Nlc3NQb2ludHNSZXF1ZXN0GjUuc2FsdG8ubmVi",
+            "dWxhLmFjY2Vzc3BvaW50LnYxLkxpc3RBY2Nlc3NQb2ludHNSZXNwb25zZRJ0",
+            "ChFVcGRhdGVBY2Nlc3NQb2ludBI1LnNhbHRvLm5lYnVsYS5hY2Nlc3Nwb2lu",
+            "dC52MS5VcGRhdGVBY2Nlc3NQb2ludFJlcXVlc3QaKC5zYWx0by5uZWJ1bGEu",
+            "YWNjZXNzcG9pbnQudjEuQWNjZXNzUG9pbnQSYgoRRGVsZXRlQWNjZXNzUG9p",
+            "bnQSNS5zYWx0by5uZWJ1bGEuYWNjZXNzcG9pbnQudjEuRGVsZXRlQWNjZXNz",
+            "UG9pbnRSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5EmsKEVVubG9j",
+            "a0FjY2Vzc1BvaW50EjUuc2FsdG8ubmVidWxhLmFjY2Vzc3BvaW50LnYxLlVu",
+            "bG9ja0FjY2Vzc1BvaW50UmVxdWVzdBofLnNhbHRvLmxvbmdydW5uaW5nLnYx",
+            "Lk9wZXJhdGlvbhJnCg9Mb2NrQWNjZXNzUG9pbnQSMy5zYWx0by5uZWJ1bGEu",
+            "YWNjZXNzcG9pbnQudjEuTG9ja0FjY2Vzc1BvaW50UmVxdWVzdBofLnNhbHRv",
+            "LmxvbmdydW5uaW5nLnYxLk9wZXJhdGlvbkL5AQojY29tLnNhbHRvYXBpcy5u",
+            "ZWJ1bGEuYWNjZXNzcG9pbnQudjFCEEFjY2Vzc1BvaW50UHJvdG9QAVpMZ2l0",
+            "aHViLmNvbS9zYWx0b2FwaXMtaW50ZXJuYWwvc2FsdG9hcGlzLWdvL25lYnVs",
+            "YS9hY2Nlc3Nwb2ludC92MTthY2Nlc3Nwb2ludKoCH1NhbHRvYXBpcy5OZWJ1",
+            "bGEuQWNjZXNzUG9pbnQuVjHKAh9TYWx0b2FwaXNcTmVidWxhXEFjY2Vzc1Bv",
+            "aW50XFYx4gIrR1BCTWV0YWRhdGFcU2FsdG9hcGlzXE5lYnVsYVxBY2Nlc3NQ",
+            "b2ludFxWMWIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.DurationReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.EmptyReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.FieldMaskReflection.Descriptor, global::Saltoapis.Longrunning.V1.OperationReflection.Descriptor, global::Saltoapis.Nebula.Type.OpeningModeReflection.Descriptor, },
+          new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.DurationReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.EmptyReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.FieldMaskReflection.Descriptor, global::Saltoapis.Longrunning.V1.OperationReflection.Descriptor, global::Saltoapis.Nebula.Type.OpeningModeReflection.Descriptor, global::Saltoapis.Nebula.Type.RemoteOperationReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.AccessPoint.V1.AccessPoint), global::Saltoapis.Nebula.AccessPoint.V1.AccessPoint.Parser, new[]{ "Name", "DisplayName", "Fixed", "Schedule", "Calendar", "CardKeyUpdater", "UnlockDuration", "LeftOpen", "ElectronicLock", "Controller", "IntercomAdaptor" }, new[]{ "OpeningMode", "Source", "Calendar", "CardKeyUpdater", "UnlockDuration" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.AccessPoint.V1.AccessPoint), global::Saltoapis.Nebula.AccessPoint.V1.AccessPoint.Parser, new[]{ "Name", "DisplayName", "Fixed", "Schedule", "Calendar", "CardKeyUpdater", "UnlockDuration", "LeftOpen", "ElectronicLock", "Controller", "IntercomAdaptor", "UserRemoteOperations", "TimeZone" }, new[]{ "OpeningMode", "Source", "Calendar", "CardKeyUpdater", "UnlockDuration", "TimeZone" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.AccessPoint.V1.CreateAccessPointRequest), global::Saltoapis.Nebula.AccessPoint.V1.CreateAccessPointRequest.Parser, new[]{ "Parent", "AccessPointId", "AccessPoint" }, new[]{ "AccessPointId" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.AccessPoint.V1.GetAccessPointRequest), global::Saltoapis.Nebula.AccessPoint.V1.GetAccessPointRequest.Parser, new[]{ "Name" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.AccessPoint.V1.ListAccessPointsRequest), global::Saltoapis.Nebula.AccessPoint.V1.ListAccessPointsRequest.Parser, new[]{ "Parent", "PageSize", "PageToken", "Filter", "OrderBy" }, null, null, null, null),
@@ -149,6 +153,8 @@ namespace Saltoapis.Nebula.AccessPoint.V1 {
       cardKeyUpdater_ = other.cardKeyUpdater_;
       unlockDuration_ = other.unlockDuration_ != null ? other.unlockDuration_.Clone() : null;
       leftOpen_ = other.leftOpen_;
+      userRemoteOperations_ = other.userRemoteOperations_.Clone();
+      timeZone_ = other.timeZone_;
       switch (other.OpeningModeCase) {
         case OpeningModeOneofCase.Fixed:
           Fixed = other.Fixed;
@@ -341,6 +347,7 @@ namespace Saltoapis.Nebula.AccessPoint.V1 {
     /// <summary>
     /// The duration the access point remains unlocked. This field is optional
     /// for the server to check for its presence and assign a default value if it's missing.
+    /// Allowed values are between 0 s and 30 m when set.
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -453,6 +460,53 @@ namespace Saltoapis.Nebula.AccessPoint.V1 {
       }
     }
 
+    /// <summary>Field number for the "user_remote_operations" field.</summary>
+    public const int UserRemoteOperationsFieldNumber = 12;
+    private static readonly pb::FieldCodec<global::Saltoapis.Nebula.Type.AppKeyRemoteOperation> _repeated_userRemoteOperations_codec
+        = pb::FieldCodec.ForEnum(98, x => (int) x, x => (global::Saltoapis.Nebula.Type.AppKeyRemoteOperation) x);
+    private readonly pbc::RepeatedField<global::Saltoapis.Nebula.Type.AppKeyRemoteOperation> userRemoteOperations_ = new pbc::RepeatedField<global::Saltoapis.Nebula.Type.AppKeyRemoteOperation>();
+    /// <summary>
+    /// Remote operations (for example: lock, unlock) that end users can perform on this
+    /// access point via an app key.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::Saltoapis.Nebula.Type.AppKeyRemoteOperation> UserRemoteOperations {
+      get { return userRemoteOperations_; }
+    }
+
+    /// <summary>Field number for the "time_zone" field.</summary>
+    public const int TimeZoneFieldNumber = 13;
+    private readonly static string TimeZoneDefaultValue = "";
+
+    private string timeZone_;
+    /// <summary>
+    /// Time zone where the access point is located. It must follow the IANA Time
+    /// Zone Database format. For example, "America/New_York." If not set, it falls
+    /// back to the installation's time zone.
+    /// This field is only usable on allowlisted installations.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string TimeZone {
+      get { return timeZone_ ?? TimeZoneDefaultValue; }
+      set {
+        timeZone_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "time_zone" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasTimeZone {
+      get { return timeZone_ != null; }
+    }
+    /// <summary>Clears the value of the "time_zone" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearTimeZone() {
+      timeZone_ = null;
+    }
+
     private object openingMode_;
     /// <summary>Enum of possible cases for the "opening_mode" oneof.</summary>
     public enum OpeningModeOneofCase {
@@ -522,6 +576,8 @@ namespace Saltoapis.Nebula.AccessPoint.V1 {
       if (ElectronicLock != other.ElectronicLock) return false;
       if (Controller != other.Controller) return false;
       if (IntercomAdaptor != other.IntercomAdaptor) return false;
+      if(!userRemoteOperations_.Equals(other.userRemoteOperations_)) return false;
+      if (TimeZone != other.TimeZone) return false;
       if (OpeningModeCase != other.OpeningModeCase) return false;
       if (SourceCase != other.SourceCase) return false;
       return Equals(_unknownFields, other._unknownFields);
@@ -542,6 +598,8 @@ namespace Saltoapis.Nebula.AccessPoint.V1 {
       if (HasElectronicLock) hash ^= ElectronicLock.GetHashCode();
       if (HasController) hash ^= Controller.GetHashCode();
       if (HasIntercomAdaptor) hash ^= IntercomAdaptor.GetHashCode();
+      hash ^= userRemoteOperations_.GetHashCode();
+      if (HasTimeZone) hash ^= TimeZone.GetHashCode();
       hash ^= (int) openingModeCase_;
       hash ^= (int) sourceCase_;
       if (_unknownFields != null) {
@@ -606,6 +664,11 @@ namespace Saltoapis.Nebula.AccessPoint.V1 {
         output.WriteRawTag(90);
         output.WriteString(IntercomAdaptor);
       }
+      userRemoteOperations_.WriteTo(output, _repeated_userRemoteOperations_codec);
+      if (HasTimeZone) {
+        output.WriteRawTag(106);
+        output.WriteString(TimeZone);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -660,6 +723,11 @@ namespace Saltoapis.Nebula.AccessPoint.V1 {
         output.WriteRawTag(90);
         output.WriteString(IntercomAdaptor);
       }
+      userRemoteOperations_.WriteTo(ref output, _repeated_userRemoteOperations_codec);
+      if (HasTimeZone) {
+        output.WriteRawTag(106);
+        output.WriteString(TimeZone);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -703,6 +771,10 @@ namespace Saltoapis.Nebula.AccessPoint.V1 {
       if (HasIntercomAdaptor) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(IntercomAdaptor);
       }
+      size += userRemoteOperations_.CalculateSize(_repeated_userRemoteOperations_codec);
+      if (HasTimeZone) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(TimeZone);
+      }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -735,6 +807,10 @@ namespace Saltoapis.Nebula.AccessPoint.V1 {
       }
       if (other.LeftOpen != false) {
         LeftOpen = other.LeftOpen;
+      }
+      userRemoteOperations_.Add(other.userRemoteOperations_);
+      if (other.HasTimeZone) {
+        TimeZone = other.TimeZone;
       }
       switch (other.OpeningModeCase) {
         case OpeningModeOneofCase.Fixed:
@@ -824,6 +900,15 @@ namespace Saltoapis.Nebula.AccessPoint.V1 {
             IntercomAdaptor = input.ReadString();
             break;
           }
+          case 98:
+          case 96: {
+            userRemoteOperations_.AddEntriesFrom(input, _repeated_userRemoteOperations_codec);
+            break;
+          }
+          case 106: {
+            TimeZone = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -889,6 +974,15 @@ namespace Saltoapis.Nebula.AccessPoint.V1 {
           }
           case 90: {
             IntercomAdaptor = input.ReadString();
+            break;
+          }
+          case 98:
+          case 96: {
+            userRemoteOperations_.AddEntriesFrom(ref input, _repeated_userRemoteOperations_codec);
+            break;
+          }
+          case 106: {
+            TimeZone = input.ReadString();
             break;
           }
         }

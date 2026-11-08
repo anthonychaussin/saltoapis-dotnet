@@ -28,184 +28,205 @@ namespace Saltoapis.Nebula.User.V1 {
             "bGEudXNlci52MRobZ29vZ2xlL3Byb3RvYnVmL2VtcHR5LnByb3RvGiBnb29n",
             "bGUvcHJvdG9idWYvZmllbGRfbWFzay5wcm90bxofZ29vZ2xlL3Byb3RvYnVm",
             "L3RpbWVzdGFtcC5wcm90bxokc2FsdG8vbG9uZ3J1bm5pbmcvdjEvb3BlcmF0",
-            "aW9uLnByb3RvGiBzYWx0by9uZWJ1bGEvdHlwZS9zY2hlZHVsZS5wcm90byLy",
-            "BAoEVXNlchIMCgRuYW1lGAEgASgJEhMKBnBhcmVudBgCIAEoCUgAiAEBEhIK",
-            "CmdpdmVuX25hbWUYAyABKAkSGAoLZmFtaWx5X25hbWUYBCABKAlIAYgBARIU",
-            "CgxkaXNwbGF5X25hbWUYBSABKAkSEgoFZW1haWwYBiABKAlIAogBARIxCg1h",
-            "Y3RpdmF0ZV90aW1lGAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFt",
-            "cBIvCgtleHBpcmVfdGltZRgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1l",
-            "c3RhbXASEgoFcGhvdG8YCSABKAlIA4gBARIRCglwaG90b191cmkYCiABKAkS",
-            "LwoIY2FyZF9rZXkYCyABKAsyHS5zYWx0by5uZWJ1bGEudXNlci52MS5DYXJk",
-            "S2V5EjsKDmVsZWN0cm9uaWNfa2V5GBAgASgLMiMuc2FsdG8ubmVidWxhLnVz",
-            "ZXIudjEuRWxlY3Ryb25pY0tleRItCgdhcHBfa2V5GAwgASgLMhwuc2FsdG8u",
-            "bmVidWxhLnVzZXIudjEuQXBwS2V5EjMKCndhbGxldF9rZXkYDSABKAsyHy5z",
-            "YWx0by5uZWJ1bGEudXNlci52MS5XYWxsZXRLZXkSMAoIcGFzc2NvZGUYDyAB",
-            "KAsyHi5zYWx0by5uZWJ1bGEudXNlci52MS5QYXNzY29kZRIPCgdibG9ja2Vk",
-            "GA4gASgIEhQKB21hbmFnZXIYESABKAlIBIgBAUIJCgdfcGFyZW50Qg4KDF9m",
-            "YW1pbHlfbmFtZUIICgZfZW1haWxCCAoGX3Bob3RvQgoKCF9tYW5hZ2VyIucC",
-            "Cg9Vc2VyQWNjZXNzUmlnaHQSDAoEbmFtZRgBIAEoCRIUCgxhY2Nlc3Nfcmln",
-            "aHQYAiABKAkSFAoMZGlzcGxheV9uYW1lGAMgASgJEi4KCXNjaGVkdWxlcxgE",
-            "IAMoCzIbLnNhbHRvLm5lYnVsYS50eXBlLlNjaGVkdWxlEjgKE2VmZmVjdGl2",
-            "ZV9zY2hlZHVsZXMYBSADKAsyGy5zYWx0by5uZWJ1bGEudHlwZS5TY2hlZHVs",
-            "ZRI2Cg1hY3RpdmF0ZV90aW1lGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRp",
-            "bWVzdGFtcEgAiAEBEjQKC2V4cGlyZV90aW1lGAcgASgLMhouZ29vZ2xlLnBy",
-            "b3RvYnVmLlRpbWVzdGFtcEgBiAEBEhQKB21hbmFnZXIYCCABKAlIAogBAUIQ",
-            "Cg5fYWN0aXZhdGVfdGltZUIOCgxfZXhwaXJlX3RpbWVCCgoIX21hbmFnZXIi",
-            "tQEKB0NhcmRLZXkSDAoEbmFtZRgBIAEoCRILCgN1aWQYAiABKAkSMgoFc3Rh",
-            "dGUYAyABKA4yIy5zYWx0by5uZWJ1bGEudXNlci52MS5DYXJkS2V5LlN0YXRl",
-            "EhAKCG91dGRhdGVkGAQgASgIIkkKBVN0YXRlEhUKEVNUQVRFX1VOU1BFQ0lG",
-            "SUVEEAASEAoMTk9UX0FTU0lHTkVEEAESCwoHUEVORElORxACEgoKBkFDVElW",
-            "RRADIqYBCgZBcHBLZXkSDAoEbmFtZRgBIAEoCRIxCgVzdGF0ZRgCIAEoDjIi",
-            "LnNhbHRvLm5lYnVsYS51c2VyLnYxLkFwcEtleS5TdGF0ZRIQCghvdXRkYXRl",
-            "ZBgDIAEoCCJJCgVTdGF0ZRIVChFTVEFURV9VTlNQRUNJRklFRBAAEhAKDE5P",
-            "VF9BU1NJR05FRBABEgsKB1BFTkRJTkcQAhIKCgZBQ1RJVkUQAyKsAQoJV2Fs",
-            "bGV0S2V5EgwKBG5hbWUYASABKAkSNAoFc3RhdGUYAiABKA4yJS5zYWx0by5u",
-            "ZWJ1bGEudXNlci52MS5XYWxsZXRLZXkuU3RhdGUSEAoIb3V0ZGF0ZWQYAyAB",
-            "KAgiSQoFU3RhdGUSFQoRU1RBVEVfVU5TUEVDSUZJRUQQABIQCgxOT1RfQVNT",
-            "SUdORUQQARILCgdQRU5ESU5HEAISCgoGQUNUSVZFEAMiiwEKCFBhc3Njb2Rl",
-            "EgwKBG5hbWUYASABKAkSMwoFc3RhdGUYAiABKA4yJC5zYWx0by5uZWJ1bGEu",
-            "dXNlci52MS5QYXNzY29kZS5TdGF0ZSI8CgVTdGF0ZRIVChFTVEFURV9VTlNQ",
-            "RUNJRklFRBAAEhAKDE5PVF9BU1NJR05FRBABEgoKBkFDVElWRRACIscBCg1F",
-            "bGVjdHJvbmljS2V5EgwKBG5hbWUYASABKAkSEQoJZGV2aWNlX2lkGAIgASgJ",
-            "EjgKBXN0YXRlGAMgASgOMikuc2FsdG8ubmVidWxhLnVzZXIudjEuRWxlY3Ry",
-            "b25pY0tleS5TdGF0ZRIQCghvdXRkYXRlZBgEIAEoCCJJCgVTdGF0ZRIVChFT",
-            "VEFURV9VTlNQRUNJRklFRBAAEhAKDE5PVF9BU1NJR05FRBABEgsKB1BFTkRJ",
-            "TkcQAhIKCgZBQ1RJVkUQAyJvChFDcmVhdGVVc2VyUmVxdWVzdBIOCgZwYXJl",
-            "bnQYASABKAkSFAoHdXNlcl9pZBgCIAEoCUgAiAEBEigKBHVzZXIYAyABKAsy",
-            "Gi5zYWx0by5uZWJ1bGEudXNlci52MS5Vc2VyQgoKCF91c2VyX2lkIh4KDkdl",
-            "dFVzZXJSZXF1ZXN0EgwKBG5hbWUYASABKAkiNQoUQmF0Y2hHZXRVc2Vyc1Jl",
-            "cXVlc3QSDgoGcGFyZW50GAEgASgJEg0KBW5hbWVzGAIgAygJIkIKFUJhdGNo",
-            "R2V0VXNlcnNSZXNwb25zZRIpCgV1c2VycxgBIAMoCzIaLnNhbHRvLm5lYnVs",
-            "YS51c2VyLnYxLlVzZXIiawoQTGlzdFVzZXJzUmVxdWVzdBIOCgZwYXJlbnQY",
-            "ASABKAkSEQoJcGFnZV9zaXplGAIgASgFEhIKCnBhZ2VfdG9rZW4YAyABKAkS",
-            "DgoGZmlsdGVyGAQgASgJEhAKCG9yZGVyX2J5GAUgASgJImsKEUxpc3RVc2Vy",
-            "c1Jlc3BvbnNlEikKBXVzZXJzGAEgAygLMhouc2FsdG8ubmVidWxhLnVzZXIu",
-            "djEuVXNlchIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkSEgoKdG90YWxfc2l6",
-            "ZRgDIAEoBSJuChFVcGRhdGVVc2VyUmVxdWVzdBIoCgR1c2VyGAEgASgLMhou",
-            "c2FsdG8ubmVidWxhLnVzZXIudjEuVXNlchIvCgt1cGRhdGVfbWFzaxgCIAEo",
-            "CzIaLmdvb2dsZS5wcm90b2J1Zi5GaWVsZE1hc2siIQoRRGVsZXRlVXNlclJl",
-            "cXVlc3QSDAoEbmFtZRgBIAEoCSIgChBCbG9ja1VzZXJSZXF1ZXN0EgwKBG5h",
-            "bWUYASABKAkiEwoRQmxvY2tVc2VyUmVzcG9uc2UiIgoSVW5ibG9ja1VzZXJS",
-            "ZXF1ZXN0EgwKBG5hbWUYASABKAkiFQoTVW5ibG9ja1VzZXJSZXNwb25zZSJw",
-            "ChxDcmVhdGVVc2VyQWNjZXNzUmlnaHRSZXF1ZXN0Eg4KBnBhcmVudBgBIAEo",
-            "CRJAChF1c2VyX2FjY2Vzc19yaWdodBgCIAEoCzIlLnNhbHRvLm5lYnVsYS51",
-            "c2VyLnYxLlVzZXJBY2Nlc3NSaWdodCIpChlHZXRVc2VyQWNjZXNzUmlnaHRS",
-            "ZXF1ZXN0EgwKBG5hbWUYASABKAkidgobTGlzdFVzZXJBY2Nlc3NSaWdodHNS",
-            "ZXF1ZXN0Eg4KBnBhcmVudBgBIAEoCRIRCglwYWdlX3NpemUYAiABKAUSEgoK",
-            "cGFnZV90b2tlbhgDIAEoCRIOCgZmaWx0ZXIYBCABKAkSEAoIb3JkZXJfYnkY",
-            "BSABKAkiegocTGlzdFVzZXJBY2Nlc3NSaWdodHNSZXNwb25zZRJBChJ1c2Vy",
-            "X2FjY2Vzc19yaWdodHMYASADKAsyJS5zYWx0by5uZWJ1bGEudXNlci52MS5V",
-            "c2VyQWNjZXNzUmlnaHQSFwoPbmV4dF9wYWdlX3Rva2VuGAIgASgJIpEBChxV",
-            "cGRhdGVVc2VyQWNjZXNzUmlnaHRSZXF1ZXN0EkAKEXVzZXJfYWNjZXNzX3Jp",
-            "Z2h0GAEgASgLMiUuc2FsdG8ubmVidWxhLnVzZXIudjEuVXNlckFjY2Vzc1Jp",
-            "Z2h0Ei8KC3VwZGF0ZV9tYXNrGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLkZp",
-            "ZWxkTWFzayIsChxEZWxldGVVc2VyQWNjZXNzUmlnaHRSZXF1ZXN0EgwKBG5h",
-            "bWUYASABKAkiMQoUQXNzaWduQ2FyZEtleVJlcXVlc3QSDAoEbmFtZRgBIAEo",
-            "CRILCgN1aWQYAiABKAkiJAoUQ2FuY2VsQ2FyZEtleVJlcXVlc3QSDAoEbmFt",
-            "ZRgBIAEoCSJyChRFbmNvZGVDYXJkS2V5UmVxdWVzdBIMCgRuYW1lGAEgASgJ",
-            "EhEKB2VuY29kZXIYAiABKAlIABIZCg9lbGVjdHJvbmljX2xvY2sYAyABKAlI",
-            "ABIUCgpjb250cm9sbGVyGAQgASgJSABCCAoGZGV2aWNlIhcKFUVuY29kZUNh",
-            "cmRLZXlSZXNwb25zZSIXChVFbmNvZGVDYXJkS2V5TWV0YWRhdGEiIwoTQXNz",
-            "aWduQXBwS2V5UmVxdWVzdBIMCgRuYW1lGAEgASgJIiMKE0NhbmNlbEFwcEtl",
-            "eVJlcXVlc3QSDAoEbmFtZRgBIAEoCSIoChhDb21wdXRlQXBwS2V5RGF0YVJl",
-            "cXVlc3QSDAoEbmFtZRgBIAEoCSIpChlDb21wdXRlQXBwS2V5RGF0YVJlc3Bv",
-            "bnNlEgwKBGRhdGEYASABKAwiJgoWQXNzaWduV2FsbGV0S2V5UmVxdWVzdBIM",
-            "CgRuYW1lGAEgASgJImIKF0Fzc2lnbldhbGxldEtleVJlc3BvbnNlEjMKCndh",
-            "bGxldF9rZXkYASABKAsyHy5zYWx0by5uZWJ1bGEudXNlci52MS5XYWxsZXRL",
-            "ZXkSEgoKYWNjZXNzX3VyaRgCIAEoCSImChZDYW5jZWxXYWxsZXRLZXlSZXF1",
-            "ZXN0EgwKBG5hbWUYASABKAkiTgoXQ2FuY2VsV2FsbGV0S2V5UmVzcG9uc2US",
-            "MwoKd2FsbGV0X2tleRgBIAEoCzIfLnNhbHRvLm5lYnVsYS51c2VyLnYxLldh",
-            "bGxldEtleSIlChVBc3NpZ25QYXNzY29kZVJlcXVlc3QSDAoEbmFtZRgBIAEo",
-            "CSJZChZBc3NpZ25QYXNzY29kZVJlc3BvbnNlEjAKCHBhc3Njb2RlGAEgASgL",
-            "Mh4uc2FsdG8ubmVidWxhLnVzZXIudjEuUGFzc2NvZGUSDQoFdmFsdWUYAiAB",
-            "KAkiJQoVQ2FuY2VsUGFzc2NvZGVSZXF1ZXN0EgwKBG5hbWUYASABKAkiSgoW",
-            "Q2FuY2VsUGFzc2NvZGVSZXNwb25zZRIwCghwYXNzY29kZRgBIAEoCzIeLnNh",
-            "bHRvLm5lYnVsYS51c2VyLnYxLlBhc3Njb2RlIj0KGkFzc2lnbkVsZWN0cm9u",
-            "aWNLZXlSZXF1ZXN0EgwKBG5hbWUYASABKAkSEQoJZGV2aWNlX2lkGAIgASgJ",
-            "IloKG0Fzc2lnbkVsZWN0cm9uaWNLZXlSZXNwb25zZRI7Cg5lbGVjdHJvbmlj",
-            "X2tleRgBIAEoCzIjLnNhbHRvLm5lYnVsYS51c2VyLnYxLkVsZWN0cm9uaWNL",
-            "ZXkiKgoaQ2FuY2VsRWxlY3Ryb25pY0tleVJlcXVlc3QSDAoEbmFtZRgBIAEo",
-            "CSJaChtDYW5jZWxFbGVjdHJvbmljS2V5UmVzcG9uc2USOwoOZWxlY3Ryb25p",
-            "Y19rZXkYASABKAsyIy5zYWx0by5uZWJ1bGEudXNlci52MS5FbGVjdHJvbmlj",
-            "S2V5IngKGkVuY29kZUVsZWN0cm9uaWNLZXlSZXF1ZXN0EgwKBG5hbWUYASAB",
-            "KAkSEQoHZW5jb2RlchgCIAEoCUgAEhkKD2VsZWN0cm9uaWNfbG9jaxgDIAEo",
-            "CUgAEhQKCmNvbnRyb2xsZXIYBCABKAlIAEIICgZkZXZpY2UiHQobRW5jb2Rl",
-            "RWxlY3Ryb25pY0tleVJlc3BvbnNlIh0KG0VuY29kZUVsZWN0cm9uaWNLZXlN",
-            "ZXRhZGF0YTLtFAoLVXNlclNlcnZpY2USUQoKQ3JlYXRlVXNlchInLnNhbHRv",
-            "Lm5lYnVsYS51c2VyLnYxLkNyZWF0ZVVzZXJSZXF1ZXN0Ghouc2FsdG8ubmVi",
-            "dWxhLnVzZXIudjEuVXNlchJLCgdHZXRVc2VyEiQuc2FsdG8ubmVidWxhLnVz",
-            "ZXIudjEuR2V0VXNlclJlcXVlc3QaGi5zYWx0by5uZWJ1bGEudXNlci52MS5V",
-            "c2VyEmgKDUJhdGNoR2V0VXNlcnMSKi5zYWx0by5uZWJ1bGEudXNlci52MS5C",
-            "YXRjaEdldFVzZXJzUmVxdWVzdBorLnNhbHRvLm5lYnVsYS51c2VyLnYxLkJh",
-            "dGNoR2V0VXNlcnNSZXNwb25zZRJcCglMaXN0VXNlcnMSJi5zYWx0by5uZWJ1",
-            "bGEudXNlci52MS5MaXN0VXNlcnNSZXF1ZXN0Gicuc2FsdG8ubmVidWxhLnVz",
-            "ZXIudjEuTGlzdFVzZXJzUmVzcG9uc2USUQoKVXBkYXRlVXNlchInLnNhbHRv",
-            "Lm5lYnVsYS51c2VyLnYxLlVwZGF0ZVVzZXJSZXF1ZXN0Ghouc2FsdG8ubmVi",
-            "dWxhLnVzZXIudjEuVXNlchJNCgpEZWxldGVVc2VyEicuc2FsdG8ubmVidWxh",
-            "LnVzZXIudjEuRGVsZXRlVXNlclJlcXVlc3QaFi5nb29nbGUucHJvdG9idWYu",
-            "RW1wdHkSXAoJQmxvY2tVc2VyEiYuc2FsdG8ubmVidWxhLnVzZXIudjEuQmxv",
-            "Y2tVc2VyUmVxdWVzdBonLnNhbHRvLm5lYnVsYS51c2VyLnYxLkJsb2NrVXNl",
-            "clJlc3BvbnNlEmIKC1VuYmxvY2tVc2VyEiguc2FsdG8ubmVidWxhLnVzZXIu",
-            "djEuVW5ibG9ja1VzZXJSZXF1ZXN0Gikuc2FsdG8ubmVidWxhLnVzZXIudjEu",
-            "VW5ibG9ja1VzZXJSZXNwb25zZRJyChVDcmVhdGVVc2VyQWNjZXNzUmlnaHQS",
-            "Mi5zYWx0by5uZWJ1bGEudXNlci52MS5DcmVhdGVVc2VyQWNjZXNzUmlnaHRS",
-            "ZXF1ZXN0GiUuc2FsdG8ubmVidWxhLnVzZXIudjEuVXNlckFjY2Vzc1JpZ2h0",
-            "EmwKEkdldFVzZXJBY2Nlc3NSaWdodBIvLnNhbHRvLm5lYnVsYS51c2VyLnYx",
-            "LkdldFVzZXJBY2Nlc3NSaWdodFJlcXVlc3QaJS5zYWx0by5uZWJ1bGEudXNl",
-            "ci52MS5Vc2VyQWNjZXNzUmlnaHQSfQoUTGlzdFVzZXJBY2Nlc3NSaWdodHMS",
-            "MS5zYWx0by5uZWJ1bGEudXNlci52MS5MaXN0VXNlckFjY2Vzc1JpZ2h0c1Jl",
-            "cXVlc3QaMi5zYWx0by5uZWJ1bGEudXNlci52MS5MaXN0VXNlckFjY2Vzc1Jp",
-            "Z2h0c1Jlc3BvbnNlEnIKFVVwZGF0ZVVzZXJBY2Nlc3NSaWdodBIyLnNhbHRv",
-            "Lm5lYnVsYS51c2VyLnYxLlVwZGF0ZVVzZXJBY2Nlc3NSaWdodFJlcXVlc3Qa",
-            "JS5zYWx0by5uZWJ1bGEudXNlci52MS5Vc2VyQWNjZXNzUmlnaHQSYwoVRGVs",
-            "ZXRlVXNlckFjY2Vzc1JpZ2h0EjIuc2FsdG8ubmVidWxhLnVzZXIudjEuRGVs",
-            "ZXRlVXNlckFjY2Vzc1JpZ2h0UmVxdWVzdBoWLmdvb2dsZS5wcm90b2J1Zi5F",
-            "bXB0eRJaCg1Bc3NpZ25DYXJkS2V5Eiouc2FsdG8ubmVidWxhLnVzZXIudjEu",
-            "QXNzaWduQ2FyZEtleVJlcXVlc3QaHS5zYWx0by5uZWJ1bGEudXNlci52MS5D",
-            "YXJkS2V5EloKDUNhbmNlbENhcmRLZXkSKi5zYWx0by5uZWJ1bGEudXNlci52",
-            "MS5DYW5jZWxDYXJkS2V5UmVxdWVzdBodLnNhbHRvLm5lYnVsYS51c2VyLnYx",
-            "LkNhcmRLZXkSXAoNRW5jb2RlQ2FyZEtleRIqLnNhbHRvLm5lYnVsYS51c2Vy",
-            "LnYxLkVuY29kZUNhcmRLZXlSZXF1ZXN0Gh8uc2FsdG8ubG9uZ3J1bm5pbmcu",
-            "djEuT3BlcmF0aW9uElcKDEFzc2lnbkFwcEtleRIpLnNhbHRvLm5lYnVsYS51",
-            "c2VyLnYxLkFzc2lnbkFwcEtleVJlcXVlc3QaHC5zYWx0by5uZWJ1bGEudXNl",
-            "ci52MS5BcHBLZXkSVwoMQ2FuY2VsQXBwS2V5Eikuc2FsdG8ubmVidWxhLnVz",
-            "ZXIudjEuQ2FuY2VsQXBwS2V5UmVxdWVzdBocLnNhbHRvLm5lYnVsYS51c2Vy",
-            "LnYxLkFwcEtleRJ0ChFDb21wdXRlQXBwS2V5RGF0YRIuLnNhbHRvLm5lYnVs",
-            "YS51c2VyLnYxLkNvbXB1dGVBcHBLZXlEYXRhUmVxdWVzdBovLnNhbHRvLm5l",
-            "YnVsYS51c2VyLnYxLkNvbXB1dGVBcHBLZXlEYXRhUmVzcG9uc2USbgoPQXNz",
-            "aWduV2FsbGV0S2V5Eiwuc2FsdG8ubmVidWxhLnVzZXIudjEuQXNzaWduV2Fs",
-            "bGV0S2V5UmVxdWVzdBotLnNhbHRvLm5lYnVsYS51c2VyLnYxLkFzc2lnbldh",
-            "bGxldEtleVJlc3BvbnNlEm4KD0NhbmNlbFdhbGxldEtleRIsLnNhbHRvLm5l",
-            "YnVsYS51c2VyLnYxLkNhbmNlbFdhbGxldEtleVJlcXVlc3QaLS5zYWx0by5u",
-            "ZWJ1bGEudXNlci52MS5DYW5jZWxXYWxsZXRLZXlSZXNwb25zZRJrCg5Bc3Np",
-            "Z25QYXNzY29kZRIrLnNhbHRvLm5lYnVsYS51c2VyLnYxLkFzc2lnblBhc3Nj",
-            "b2RlUmVxdWVzdBosLnNhbHRvLm5lYnVsYS51c2VyLnYxLkFzc2lnblBhc3Nj",
-            "b2RlUmVzcG9uc2USawoOQ2FuY2VsUGFzc2NvZGUSKy5zYWx0by5uZWJ1bGEu",
-            "dXNlci52MS5DYW5jZWxQYXNzY29kZVJlcXVlc3QaLC5zYWx0by5uZWJ1bGEu",
-            "dXNlci52MS5DYW5jZWxQYXNzY29kZVJlc3BvbnNlEnoKE0Fzc2lnbkVsZWN0",
-            "cm9uaWNLZXkSMC5zYWx0by5uZWJ1bGEudXNlci52MS5Bc3NpZ25FbGVjdHJv",
-            "bmljS2V5UmVxdWVzdBoxLnNhbHRvLm5lYnVsYS51c2VyLnYxLkFzc2lnbkVs",
-            "ZWN0cm9uaWNLZXlSZXNwb25zZRJ6ChNDYW5jZWxFbGVjdHJvbmljS2V5EjAu",
-            "c2FsdG8ubmVidWxhLnVzZXIudjEuQ2FuY2VsRWxlY3Ryb25pY0tleVJlcXVl",
-            "c3QaMS5zYWx0by5uZWJ1bGEudXNlci52MS5DYW5jZWxFbGVjdHJvbmljS2V5",
-            "UmVzcG9uc2USaAoTRW5jb2RlRWxlY3Ryb25pY0tleRIwLnNhbHRvLm5lYnVs",
-            "YS51c2VyLnYxLkVuY29kZUVsZWN0cm9uaWNLZXlSZXF1ZXN0Gh8uc2FsdG8u",
-            "bG9uZ3J1bm5pbmcudjEuT3BlcmF0aW9uQsgBChxjb20uc2FsdG9hcGlzLm5l",
-            "YnVsYS51c2VyLnYxQglVc2VyUHJvdG9QAVo+Z2l0aHViLmNvbS9zYWx0b2Fw",
-            "aXMtaW50ZXJuYWwvc2FsdG9hcGlzLWdvL25lYnVsYS91c2VyL3YxO3VzZXKq",
-            "AhhTYWx0b2FwaXMuTmVidWxhLlVzZXIuVjHKAhhTYWx0b2FwaXNcTmVidWxh",
-            "XFVzZXJcVjHiAiRHUEJNZXRhZGF0YVxTYWx0b2FwaXNcTmVidWxhXFVzZXJc",
-            "VjFiBnByb3RvMw=="));
+            "aW9uLnByb3RvGihzYWx0by9uZWJ1bGEvdHlwZS9yZW1vdGVfb3BlcmF0aW9u",
+            "LnByb3RvGiBzYWx0by9uZWJ1bGEvdHlwZS9zY2hlZHVsZS5wcm90byLbBQoE",
+            "VXNlchIMCgRuYW1lGAEgASgJEhMKBnBhcmVudBgCIAEoCUgAiAEBEhIKCmdp",
+            "dmVuX25hbWUYAyABKAkSGAoLZmFtaWx5X25hbWUYBCABKAlIAYgBARIUCgxk",
+            "aXNwbGF5X25hbWUYBSABKAkSEgoFZW1haWwYBiABKAlIAogBARIxCg1hY3Rp",
+            "dmF0ZV90aW1lGAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIv",
+            "CgtleHBpcmVfdGltZRgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3Rh",
+            "bXASEgoFcGhvdG8YCSABKAlIA4gBARIRCglwaG90b191cmkYCiABKAkSLwoI",
+            "Y2FyZF9rZXkYCyABKAsyHS5zYWx0by5uZWJ1bGEudXNlci52MS5DYXJkS2V5",
+            "EjsKDmVsZWN0cm9uaWNfa2V5GBAgASgLMiMuc2FsdG8ubmVidWxhLnVzZXIu",
+            "djEuRWxlY3Ryb25pY0tleRItCgdhcHBfa2V5GAwgASgLMhwuc2FsdG8ubmVi",
+            "dWxhLnVzZXIudjEuQXBwS2V5EjMKCndhbGxldF9rZXkYDSABKAsyHy5zYWx0",
+            "by5uZWJ1bGEudXNlci52MS5XYWxsZXRLZXkSMAoIcGFzc2NvZGUYDyABKAsy",
+            "Hi5zYWx0by5uZWJ1bGEudXNlci52MS5QYXNzY29kZRIPCgdibG9ja2VkGA4g",
+            "ASgIEhQKB21hbmFnZXIYESABKAlIBIgBARIlCh1hbGxvd19kb19ub3RfZGlz",
+            "dHVyYl9vdmVycmlkZRgSIAEoCBIkChdhbGxvd19vZmZpY2VfYWN0aXZhdGlv",
+            "bhgTIAEoCEgFiAEBQgkKB19wYXJlbnRCDgoMX2ZhbWlseV9uYW1lQggKBl9l",
+            "bWFpbEIICgZfcGhvdG9CCgoIX21hbmFnZXJCGgoYX2FsbG93X29mZmljZV9h",
+            "Y3RpdmF0aW9uIucCCg9Vc2VyQWNjZXNzUmlnaHQSDAoEbmFtZRgBIAEoCRIU",
+            "CgxhY2Nlc3NfcmlnaHQYAiABKAkSFAoMZGlzcGxheV9uYW1lGAMgASgJEi4K",
+            "CXNjaGVkdWxlcxgEIAMoCzIbLnNhbHRvLm5lYnVsYS50eXBlLlNjaGVkdWxl",
+            "EjgKE2VmZmVjdGl2ZV9zY2hlZHVsZXMYBSADKAsyGy5zYWx0by5uZWJ1bGEu",
+            "dHlwZS5TY2hlZHVsZRI2Cg1hY3RpdmF0ZV90aW1lGAYgASgLMhouZ29vZ2xl",
+            "LnByb3RvYnVmLlRpbWVzdGFtcEgAiAEBEjQKC2V4cGlyZV90aW1lGAcgASgL",
+            "MhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgBiAEBEhQKB21hbmFnZXIY",
+            "CCABKAlIAogBAUIQCg5fYWN0aXZhdGVfdGltZUIOCgxfZXhwaXJlX3RpbWVC",
+            "CgoIX21hbmFnZXIi5gEKB0NhcmRLZXkSDAoEbmFtZRgBIAEoCRILCgN1aWQY",
+            "AiABKAkSMgoFc3RhdGUYAyABKA4yIy5zYWx0by5uZWJ1bGEudXNlci52MS5D",
+            "YXJkS2V5LlN0YXRlEhAKCG91dGRhdGVkGAQgASgIEi8KC2V4cGlyZV90aW1l",
+            "GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJJCgVTdGF0ZRIV",
+            "ChFTVEFURV9VTlNQRUNJRklFRBAAEhAKDE5PVF9BU1NJR05FRBABEgsKB1BF",
+            "TkRJTkcQAhIKCgZBQ1RJVkUQAyL5AgoGQXBwS2V5EgwKBG5hbWUYASABKAkS",
+            "MQoFc3RhdGUYAiABKA4yIi5zYWx0by5uZWJ1bGEudXNlci52MS5BcHBLZXku",
+            "U3RhdGUSEAoIb3V0ZGF0ZWQYAyABKAgSQwoRcmVtb3RlX29wZXJhdGlvbnMY",
+            "BCADKA4yKC5zYWx0by5uZWJ1bGEudHlwZS5BcHBLZXlSZW1vdGVPcGVyYXRp",
+            "b24SLwoEdHlwZRgFIAEoDjIhLnNhbHRvLm5lYnVsYS51c2VyLnYxLkFwcEtl",
+            "eS5UeXBlEhIKBWVtYWlsGAYgASgJSACIAQEiSQoFU3RhdGUSFQoRU1RBVEVf",
+            "VU5TUEVDSUZJRUQQABIQCgxOT1RfQVNTSUdORUQQARILCgdQRU5ESU5HEAIS",
+            "CgoGQUNUSVZFEAMiPQoEVHlwZRIUChBUWVBFX1VOU1BFQ0lGSUVEEAASCwoH",
+            "TUFOQUdFRBABEhIKDkNBTExFUl9NQU5BR0VEEAJCCAoGX2VtYWlsIqwBCglX",
+            "YWxsZXRLZXkSDAoEbmFtZRgBIAEoCRI0CgVzdGF0ZRgCIAEoDjIlLnNhbHRv",
+            "Lm5lYnVsYS51c2VyLnYxLldhbGxldEtleS5TdGF0ZRIQCghvdXRkYXRlZBgD",
+            "IAEoCCJJCgVTdGF0ZRIVChFTVEFURV9VTlNQRUNJRklFRBAAEhAKDE5PVF9B",
+            "U1NJR05FRBABEgsKB1BFTkRJTkcQAhIKCgZBQ1RJVkUQAyKLAQoIUGFzc2Nv",
+            "ZGUSDAoEbmFtZRgBIAEoCRIzCgVzdGF0ZRgCIAEoDjIkLnNhbHRvLm5lYnVs",
+            "YS51c2VyLnYxLlBhc3Njb2RlLlN0YXRlIjwKBVN0YXRlEhUKEVNUQVRFX1VO",
+            "U1BFQ0lGSUVEEAASEAoMTk9UX0FTU0lHTkVEEAESCgoGQUNUSVZFEAIi+AEK",
+            "DUVsZWN0cm9uaWNLZXkSDAoEbmFtZRgBIAEoCRIRCglkZXZpY2VfaWQYAiAB",
+            "KAkSOAoFc3RhdGUYAyABKA4yKS5zYWx0by5uZWJ1bGEudXNlci52MS5FbGVj",
+            "dHJvbmljS2V5LlN0YXRlEhAKCG91dGRhdGVkGAQgASgIEi8KC2V4cGlyZV90",
+            "aW1lGAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJJCgVTdGF0",
+            "ZRIVChFTVEFURV9VTlNQRUNJRklFRBAAEhAKDE5PVF9BU1NJR05FRBABEgsK",
+            "B1BFTkRJTkcQAhIKCgZBQ1RJVkUQAyJvChFDcmVhdGVVc2VyUmVxdWVzdBIO",
+            "CgZwYXJlbnQYASABKAkSFAoHdXNlcl9pZBgCIAEoCUgAiAEBEigKBHVzZXIY",
+            "AyABKAsyGi5zYWx0by5uZWJ1bGEudXNlci52MS5Vc2VyQgoKCF91c2VyX2lk",
+            "Ih4KDkdldFVzZXJSZXF1ZXN0EgwKBG5hbWUYASABKAkiNQoUQmF0Y2hHZXRV",
+            "c2Vyc1JlcXVlc3QSDgoGcGFyZW50GAEgASgJEg0KBW5hbWVzGAIgAygJIkIK",
+            "FUJhdGNoR2V0VXNlcnNSZXNwb25zZRIpCgV1c2VycxgBIAMoCzIaLnNhbHRv",
+            "Lm5lYnVsYS51c2VyLnYxLlVzZXIiawoQTGlzdFVzZXJzUmVxdWVzdBIOCgZw",
+            "YXJlbnQYASABKAkSEQoJcGFnZV9zaXplGAIgASgFEhIKCnBhZ2VfdG9rZW4Y",
+            "AyABKAkSDgoGZmlsdGVyGAQgASgJEhAKCG9yZGVyX2J5GAUgASgJImsKEUxp",
+            "c3RVc2Vyc1Jlc3BvbnNlEikKBXVzZXJzGAEgAygLMhouc2FsdG8ubmVidWxh",
+            "LnVzZXIudjEuVXNlchIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkSEgoKdG90",
+            "YWxfc2l6ZRgDIAEoBSJuChFVcGRhdGVVc2VyUmVxdWVzdBIoCgR1c2VyGAEg",
+            "ASgLMhouc2FsdG8ubmVidWxhLnVzZXIudjEuVXNlchIvCgt1cGRhdGVfbWFz",
+            "axgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5GaWVsZE1hc2siIQoRRGVsZXRl",
+            "VXNlclJlcXVlc3QSDAoEbmFtZRgBIAEoCSIgChBCbG9ja1VzZXJSZXF1ZXN0",
+            "EgwKBG5hbWUYASABKAkiEwoRQmxvY2tVc2VyUmVzcG9uc2UiIgoSVW5ibG9j",
+            "a1VzZXJSZXF1ZXN0EgwKBG5hbWUYASABKAkiFQoTVW5ibG9ja1VzZXJSZXNw",
+            "b25zZSJwChxDcmVhdGVVc2VyQWNjZXNzUmlnaHRSZXF1ZXN0Eg4KBnBhcmVu",
+            "dBgBIAEoCRJAChF1c2VyX2FjY2Vzc19yaWdodBgCIAEoCzIlLnNhbHRvLm5l",
+            "YnVsYS51c2VyLnYxLlVzZXJBY2Nlc3NSaWdodCIpChlHZXRVc2VyQWNjZXNz",
+            "UmlnaHRSZXF1ZXN0EgwKBG5hbWUYASABKAkidgobTGlzdFVzZXJBY2Nlc3NS",
+            "aWdodHNSZXF1ZXN0Eg4KBnBhcmVudBgBIAEoCRIRCglwYWdlX3NpemUYAiAB",
+            "KAUSEgoKcGFnZV90b2tlbhgDIAEoCRIOCgZmaWx0ZXIYBCABKAkSEAoIb3Jk",
+            "ZXJfYnkYBSABKAkiegocTGlzdFVzZXJBY2Nlc3NSaWdodHNSZXNwb25zZRJB",
+            "ChJ1c2VyX2FjY2Vzc19yaWdodHMYASADKAsyJS5zYWx0by5uZWJ1bGEudXNl",
+            "ci52MS5Vc2VyQWNjZXNzUmlnaHQSFwoPbmV4dF9wYWdlX3Rva2VuGAIgASgJ",
+            "IpEBChxVcGRhdGVVc2VyQWNjZXNzUmlnaHRSZXF1ZXN0EkAKEXVzZXJfYWNj",
+            "ZXNzX3JpZ2h0GAEgASgLMiUuc2FsdG8ubmVidWxhLnVzZXIudjEuVXNlckFj",
+            "Y2Vzc1JpZ2h0Ei8KC3VwZGF0ZV9tYXNrGAIgASgLMhouZ29vZ2xlLnByb3Rv",
+            "YnVmLkZpZWxkTWFzayIsChxEZWxldGVVc2VyQWNjZXNzUmlnaHRSZXF1ZXN0",
+            "EgwKBG5hbWUYASABKAkiMQoUQXNzaWduQ2FyZEtleVJlcXVlc3QSDAoEbmFt",
+            "ZRgBIAEoCRILCgN1aWQYAiABKAkiJAoUQ2FuY2VsQ2FyZEtleVJlcXVlc3QS",
+            "DAoEbmFtZRgBIAEoCSJyChRFbmNvZGVDYXJkS2V5UmVxdWVzdBIMCgRuYW1l",
+            "GAEgASgJEhEKB2VuY29kZXIYAiABKAlIABIZCg9lbGVjdHJvbmljX2xvY2sY",
+            "AyABKAlIABIUCgpjb250cm9sbGVyGAQgASgJSABCCAoGZGV2aWNlIhcKFUVu",
+            "Y29kZUNhcmRLZXlSZXNwb25zZSIXChVFbmNvZGVDYXJkS2V5TWV0YWRhdGEi",
+            "dQoTVXBkYXRlQXBwS2V5UmVxdWVzdBItCgdhcHBfa2V5GAEgASgLMhwuc2Fs",
+            "dG8ubmVidWxhLnVzZXIudjEuQXBwS2V5Ei8KC3VwZGF0ZV9tYXNrGAIgASgL",
+            "MhouZ29vZ2xlLnByb3RvYnVmLkZpZWxkTWFzayLWAgoTQXNzaWduQXBwS2V5",
+            "UmVxdWVzdBIMCgRuYW1lGAEgASgJEkQKB21hbmFnZWQYAiABKAsyMS5zYWx0",
+            "by5uZWJ1bGEudXNlci52MS5Bc3NpZ25BcHBLZXlSZXF1ZXN0Lk1hbmFnZWRI",
+            "ABJRCg5jYWxsZXJfbWFuYWdlZBgDIAEoCzI3LnNhbHRvLm5lYnVsYS51c2Vy",
+            "LnYxLkFzc2lnbkFwcEtleVJlcXVlc3QuQ2FsbGVyTWFuYWdlZEgAGnkKB01h",
+            "bmFnZWQSSAoFZW1haWwYASABKAsyNy5zYWx0by5uZWJ1bGEudXNlci52MS5B",
+            "c3NpZ25BcHBLZXlSZXF1ZXN0Lk1hbmFnZWQuRW1haWxIABoYCgVFbWFpbBIP",
+            "CgdhZGRyZXNzGAEgASgJQgoKCGlkZW50aXR5Gg8KDUNhbGxlck1hbmFnZWRC",
+            "DAoKbWFuYWdlbWVudCIjChNDYW5jZWxBcHBLZXlSZXF1ZXN0EgwKBG5hbWUY",
+            "ASABKAkiKAoYQ29tcHV0ZUFwcEtleURhdGFSZXF1ZXN0EgwKBG5hbWUYASAB",
+            "KAkiKQoZQ29tcHV0ZUFwcEtleURhdGFSZXNwb25zZRIMCgRkYXRhGAEgASgM",
+            "IiYKFkFzc2lnbldhbGxldEtleVJlcXVlc3QSDAoEbmFtZRgBIAEoCSJiChdB",
+            "c3NpZ25XYWxsZXRLZXlSZXNwb25zZRIzCgp3YWxsZXRfa2V5GAEgASgLMh8u",
+            "c2FsdG8ubmVidWxhLnVzZXIudjEuV2FsbGV0S2V5EhIKCmFjY2Vzc191cmkY",
+            "AiABKAkiJgoWQ2FuY2VsV2FsbGV0S2V5UmVxdWVzdBIMCgRuYW1lGAEgASgJ",
+            "Ik4KF0NhbmNlbFdhbGxldEtleVJlc3BvbnNlEjMKCndhbGxldF9rZXkYASAB",
+            "KAsyHy5zYWx0by5uZWJ1bGEudXNlci52MS5XYWxsZXRLZXkiJQoVQXNzaWdu",
+            "UGFzc2NvZGVSZXF1ZXN0EgwKBG5hbWUYASABKAkiWQoWQXNzaWduUGFzc2Nv",
+            "ZGVSZXNwb25zZRIwCghwYXNzY29kZRgBIAEoCzIeLnNhbHRvLm5lYnVsYS51",
+            "c2VyLnYxLlBhc3Njb2RlEg0KBXZhbHVlGAIgASgJIiUKFUNhbmNlbFBhc3Nj",
+            "b2RlUmVxdWVzdBIMCgRuYW1lGAEgASgJIkoKFkNhbmNlbFBhc3Njb2RlUmVz",
+            "cG9uc2USMAoIcGFzc2NvZGUYASABKAsyHi5zYWx0by5uZWJ1bGEudXNlci52",
+            "MS5QYXNzY29kZSI9ChpBc3NpZ25FbGVjdHJvbmljS2V5UmVxdWVzdBIMCgRu",
+            "YW1lGAEgASgJEhEKCWRldmljZV9pZBgCIAEoCSJaChtBc3NpZ25FbGVjdHJv",
+            "bmljS2V5UmVzcG9uc2USOwoOZWxlY3Ryb25pY19rZXkYASABKAsyIy5zYWx0",
+            "by5uZWJ1bGEudXNlci52MS5FbGVjdHJvbmljS2V5IioKGkNhbmNlbEVsZWN0",
+            "cm9uaWNLZXlSZXF1ZXN0EgwKBG5hbWUYASABKAkiWgobQ2FuY2VsRWxlY3Ry",
+            "b25pY0tleVJlc3BvbnNlEjsKDmVsZWN0cm9uaWNfa2V5GAEgASgLMiMuc2Fs",
+            "dG8ubmVidWxhLnVzZXIudjEuRWxlY3Ryb25pY0tleSJ4ChpFbmNvZGVFbGVj",
+            "dHJvbmljS2V5UmVxdWVzdBIMCgRuYW1lGAEgASgJEhEKB2VuY29kZXIYAiAB",
+            "KAlIABIZCg9lbGVjdHJvbmljX2xvY2sYAyABKAlIABIUCgpjb250cm9sbGVy",
+            "GAQgASgJSABCCAoGZGV2aWNlIh0KG0VuY29kZUVsZWN0cm9uaWNLZXlSZXNw",
+            "b25zZSIdChtFbmNvZGVFbGVjdHJvbmljS2V5TWV0YWRhdGEyxhUKC1VzZXJT",
+            "ZXJ2aWNlElEKCkNyZWF0ZVVzZXISJy5zYWx0by5uZWJ1bGEudXNlci52MS5D",
+            "cmVhdGVVc2VyUmVxdWVzdBoaLnNhbHRvLm5lYnVsYS51c2VyLnYxLlVzZXIS",
+            "SwoHR2V0VXNlchIkLnNhbHRvLm5lYnVsYS51c2VyLnYxLkdldFVzZXJSZXF1",
+            "ZXN0Ghouc2FsdG8ubmVidWxhLnVzZXIudjEuVXNlchJoCg1CYXRjaEdldFVz",
+            "ZXJzEiouc2FsdG8ubmVidWxhLnVzZXIudjEuQmF0Y2hHZXRVc2Vyc1JlcXVl",
+            "c3QaKy5zYWx0by5uZWJ1bGEudXNlci52MS5CYXRjaEdldFVzZXJzUmVzcG9u",
+            "c2USXAoJTGlzdFVzZXJzEiYuc2FsdG8ubmVidWxhLnVzZXIudjEuTGlzdFVz",
+            "ZXJzUmVxdWVzdBonLnNhbHRvLm5lYnVsYS51c2VyLnYxLkxpc3RVc2Vyc1Jl",
+            "c3BvbnNlElEKClVwZGF0ZVVzZXISJy5zYWx0by5uZWJ1bGEudXNlci52MS5V",
+            "cGRhdGVVc2VyUmVxdWVzdBoaLnNhbHRvLm5lYnVsYS51c2VyLnYxLlVzZXIS",
+            "TQoKRGVsZXRlVXNlchInLnNhbHRvLm5lYnVsYS51c2VyLnYxLkRlbGV0ZVVz",
+            "ZXJSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5ElwKCUJsb2NrVXNl",
+            "chImLnNhbHRvLm5lYnVsYS51c2VyLnYxLkJsb2NrVXNlclJlcXVlc3QaJy5z",
+            "YWx0by5uZWJ1bGEudXNlci52MS5CbG9ja1VzZXJSZXNwb25zZRJiCgtVbmJs",
+            "b2NrVXNlchIoLnNhbHRvLm5lYnVsYS51c2VyLnYxLlVuYmxvY2tVc2VyUmVx",
+            "dWVzdBopLnNhbHRvLm5lYnVsYS51c2VyLnYxLlVuYmxvY2tVc2VyUmVzcG9u",
+            "c2UScgoVQ3JlYXRlVXNlckFjY2Vzc1JpZ2h0EjIuc2FsdG8ubmVidWxhLnVz",
+            "ZXIudjEuQ3JlYXRlVXNlckFjY2Vzc1JpZ2h0UmVxdWVzdBolLnNhbHRvLm5l",
+            "YnVsYS51c2VyLnYxLlVzZXJBY2Nlc3NSaWdodBJsChJHZXRVc2VyQWNjZXNz",
+            "UmlnaHQSLy5zYWx0by5uZWJ1bGEudXNlci52MS5HZXRVc2VyQWNjZXNzUmln",
+            "aHRSZXF1ZXN0GiUuc2FsdG8ubmVidWxhLnVzZXIudjEuVXNlckFjY2Vzc1Jp",
+            "Z2h0En0KFExpc3RVc2VyQWNjZXNzUmlnaHRzEjEuc2FsdG8ubmVidWxhLnVz",
+            "ZXIudjEuTGlzdFVzZXJBY2Nlc3NSaWdodHNSZXF1ZXN0GjIuc2FsdG8ubmVi",
+            "dWxhLnVzZXIudjEuTGlzdFVzZXJBY2Nlc3NSaWdodHNSZXNwb25zZRJyChVV",
+            "cGRhdGVVc2VyQWNjZXNzUmlnaHQSMi5zYWx0by5uZWJ1bGEudXNlci52MS5V",
+            "cGRhdGVVc2VyQWNjZXNzUmlnaHRSZXF1ZXN0GiUuc2FsdG8ubmVidWxhLnVz",
+            "ZXIudjEuVXNlckFjY2Vzc1JpZ2h0EmMKFURlbGV0ZVVzZXJBY2Nlc3NSaWdo",
+            "dBIyLnNhbHRvLm5lYnVsYS51c2VyLnYxLkRlbGV0ZVVzZXJBY2Nlc3NSaWdo",
+            "dFJlcXVlc3QaFi5nb29nbGUucHJvdG9idWYuRW1wdHkSWgoNQXNzaWduQ2Fy",
+            "ZEtleRIqLnNhbHRvLm5lYnVsYS51c2VyLnYxLkFzc2lnbkNhcmRLZXlSZXF1",
+            "ZXN0Gh0uc2FsdG8ubmVidWxhLnVzZXIudjEuQ2FyZEtleRJaCg1DYW5jZWxD",
+            "YXJkS2V5Eiouc2FsdG8ubmVidWxhLnVzZXIudjEuQ2FuY2VsQ2FyZEtleVJl",
+            "cXVlc3QaHS5zYWx0by5uZWJ1bGEudXNlci52MS5DYXJkS2V5ElwKDUVuY29k",
+            "ZUNhcmRLZXkSKi5zYWx0by5uZWJ1bGEudXNlci52MS5FbmNvZGVDYXJkS2V5",
+            "UmVxdWVzdBofLnNhbHRvLmxvbmdydW5uaW5nLnYxLk9wZXJhdGlvbhJXCgxV",
+            "cGRhdGVBcHBLZXkSKS5zYWx0by5uZWJ1bGEudXNlci52MS5VcGRhdGVBcHBL",
+            "ZXlSZXF1ZXN0Ghwuc2FsdG8ubmVidWxhLnVzZXIudjEuQXBwS2V5ElcKDEFz",
+            "c2lnbkFwcEtleRIpLnNhbHRvLm5lYnVsYS51c2VyLnYxLkFzc2lnbkFwcEtl",
+            "eVJlcXVlc3QaHC5zYWx0by5uZWJ1bGEudXNlci52MS5BcHBLZXkSVwoMQ2Fu",
+            "Y2VsQXBwS2V5Eikuc2FsdG8ubmVidWxhLnVzZXIudjEuQ2FuY2VsQXBwS2V5",
+            "UmVxdWVzdBocLnNhbHRvLm5lYnVsYS51c2VyLnYxLkFwcEtleRJ0ChFDb21w",
+            "dXRlQXBwS2V5RGF0YRIuLnNhbHRvLm5lYnVsYS51c2VyLnYxLkNvbXB1dGVB",
+            "cHBLZXlEYXRhUmVxdWVzdBovLnNhbHRvLm5lYnVsYS51c2VyLnYxLkNvbXB1",
+            "dGVBcHBLZXlEYXRhUmVzcG9uc2USbgoPQXNzaWduV2FsbGV0S2V5Eiwuc2Fs",
+            "dG8ubmVidWxhLnVzZXIudjEuQXNzaWduV2FsbGV0S2V5UmVxdWVzdBotLnNh",
+            "bHRvLm5lYnVsYS51c2VyLnYxLkFzc2lnbldhbGxldEtleVJlc3BvbnNlEm4K",
+            "D0NhbmNlbFdhbGxldEtleRIsLnNhbHRvLm5lYnVsYS51c2VyLnYxLkNhbmNl",
+            "bFdhbGxldEtleVJlcXVlc3QaLS5zYWx0by5uZWJ1bGEudXNlci52MS5DYW5j",
+            "ZWxXYWxsZXRLZXlSZXNwb25zZRJrCg5Bc3NpZ25QYXNzY29kZRIrLnNhbHRv",
+            "Lm5lYnVsYS51c2VyLnYxLkFzc2lnblBhc3Njb2RlUmVxdWVzdBosLnNhbHRv",
+            "Lm5lYnVsYS51c2VyLnYxLkFzc2lnblBhc3Njb2RlUmVzcG9uc2USawoOQ2Fu",
+            "Y2VsUGFzc2NvZGUSKy5zYWx0by5uZWJ1bGEudXNlci52MS5DYW5jZWxQYXNz",
+            "Y29kZVJlcXVlc3QaLC5zYWx0by5uZWJ1bGEudXNlci52MS5DYW5jZWxQYXNz",
+            "Y29kZVJlc3BvbnNlEnoKE0Fzc2lnbkVsZWN0cm9uaWNLZXkSMC5zYWx0by5u",
+            "ZWJ1bGEudXNlci52MS5Bc3NpZ25FbGVjdHJvbmljS2V5UmVxdWVzdBoxLnNh",
+            "bHRvLm5lYnVsYS51c2VyLnYxLkFzc2lnbkVsZWN0cm9uaWNLZXlSZXNwb25z",
+            "ZRJ6ChNDYW5jZWxFbGVjdHJvbmljS2V5EjAuc2FsdG8ubmVidWxhLnVzZXIu",
+            "djEuQ2FuY2VsRWxlY3Ryb25pY0tleVJlcXVlc3QaMS5zYWx0by5uZWJ1bGEu",
+            "dXNlci52MS5DYW5jZWxFbGVjdHJvbmljS2V5UmVzcG9uc2USaAoTRW5jb2Rl",
+            "RWxlY3Ryb25pY0tleRIwLnNhbHRvLm5lYnVsYS51c2VyLnYxLkVuY29kZUVs",
+            "ZWN0cm9uaWNLZXlSZXF1ZXN0Gh8uc2FsdG8ubG9uZ3J1bm5pbmcudjEuT3Bl",
+            "cmF0aW9uQsgBChxjb20uc2FsdG9hcGlzLm5lYnVsYS51c2VyLnYxQglVc2Vy",
+            "UHJvdG9QAVo+Z2l0aHViLmNvbS9zYWx0b2FwaXMtaW50ZXJuYWwvc2FsdG9h",
+            "cGlzLWdvL25lYnVsYS91c2VyL3YxO3VzZXKqAhhTYWx0b2FwaXMuTmVidWxh",
+            "LlVzZXIuVjHKAhhTYWx0b2FwaXNcTmVidWxhXFVzZXJcVjHiAiRHUEJNZXRh",
+            "ZGF0YVxTYWx0b2FwaXNcTmVidWxhXFVzZXJcVjFiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.EmptyReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.FieldMaskReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, global::Saltoapis.Longrunning.V1.OperationReflection.Descriptor, global::Saltoapis.Nebula.Type.ScheduleReflection.Descriptor, },
+          new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.EmptyReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.FieldMaskReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, global::Saltoapis.Longrunning.V1.OperationReflection.Descriptor, global::Saltoapis.Nebula.Type.RemoteOperationReflection.Descriptor, global::Saltoapis.Nebula.Type.ScheduleReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.User), global::Saltoapis.Nebula.User.V1.User.Parser, new[]{ "Name", "Parent", "GivenName", "FamilyName", "DisplayName", "Email", "ActivateTime", "ExpireTime", "Photo", "PhotoUri", "CardKey", "ElectronicKey", "AppKey", "WalletKey", "Passcode", "Blocked", "Manager" }, new[]{ "Parent", "FamilyName", "Email", "Photo", "Manager" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.User), global::Saltoapis.Nebula.User.V1.User.Parser, new[]{ "Name", "Parent", "GivenName", "FamilyName", "DisplayName", "Email", "ActivateTime", "ExpireTime", "Photo", "PhotoUri", "CardKey", "ElectronicKey", "AppKey", "WalletKey", "Passcode", "Blocked", "Manager", "AllowDoNotDisturbOverride", "AllowOfficeActivation" }, new[]{ "Parent", "FamilyName", "Email", "Photo", "Manager", "AllowOfficeActivation" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.UserAccessRight), global::Saltoapis.Nebula.User.V1.UserAccessRight.Parser, new[]{ "Name", "AccessRight", "DisplayName", "Schedules", "EffectiveSchedules", "ActivateTime", "ExpireTime", "Manager" }, new[]{ "ActivateTime", "ExpireTime", "Manager" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.CardKey), global::Saltoapis.Nebula.User.V1.CardKey.Parser, new[]{ "Name", "Uid", "State", "Outdated" }, null, new[]{ typeof(global::Saltoapis.Nebula.User.V1.CardKey.Types.State) }, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.AppKey), global::Saltoapis.Nebula.User.V1.AppKey.Parser, new[]{ "Name", "State", "Outdated" }, null, new[]{ typeof(global::Saltoapis.Nebula.User.V1.AppKey.Types.State) }, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.CardKey), global::Saltoapis.Nebula.User.V1.CardKey.Parser, new[]{ "Name", "Uid", "State", "Outdated", "ExpireTime" }, null, new[]{ typeof(global::Saltoapis.Nebula.User.V1.CardKey.Types.State) }, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.AppKey), global::Saltoapis.Nebula.User.V1.AppKey.Parser, new[]{ "Name", "State", "Outdated", "RemoteOperations", "Type", "Email" }, new[]{ "Email" }, new[]{ typeof(global::Saltoapis.Nebula.User.V1.AppKey.Types.State), typeof(global::Saltoapis.Nebula.User.V1.AppKey.Types.Type) }, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.WalletKey), global::Saltoapis.Nebula.User.V1.WalletKey.Parser, new[]{ "Name", "State", "Outdated" }, null, new[]{ typeof(global::Saltoapis.Nebula.User.V1.WalletKey.Types.State) }, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.Passcode), global::Saltoapis.Nebula.User.V1.Passcode.Parser, new[]{ "Name", "State" }, null, new[]{ typeof(global::Saltoapis.Nebula.User.V1.Passcode.Types.State) }, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.ElectronicKey), global::Saltoapis.Nebula.User.V1.ElectronicKey.Parser, new[]{ "Name", "DeviceId", "State", "Outdated" }, null, new[]{ typeof(global::Saltoapis.Nebula.User.V1.ElectronicKey.Types.State) }, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.ElectronicKey), global::Saltoapis.Nebula.User.V1.ElectronicKey.Parser, new[]{ "Name", "DeviceId", "State", "Outdated", "ExpireTime" }, null, new[]{ typeof(global::Saltoapis.Nebula.User.V1.ElectronicKey.Types.State) }, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.CreateUserRequest), global::Saltoapis.Nebula.User.V1.CreateUserRequest.Parser, new[]{ "Parent", "UserId", "User" }, new[]{ "UserId" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.GetUserRequest), global::Saltoapis.Nebula.User.V1.GetUserRequest.Parser, new[]{ "Name" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.BatchGetUsersRequest), global::Saltoapis.Nebula.User.V1.BatchGetUsersRequest.Parser, new[]{ "Parent", "Names" }, null, null, null, null),
@@ -229,7 +250,9 @@ namespace Saltoapis.Nebula.User.V1 {
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.EncodeCardKeyRequest), global::Saltoapis.Nebula.User.V1.EncodeCardKeyRequest.Parser, new[]{ "Name", "Encoder", "ElectronicLock", "Controller" }, new[]{ "Device" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.EncodeCardKeyResponse), global::Saltoapis.Nebula.User.V1.EncodeCardKeyResponse.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.EncodeCardKeyMetadata), global::Saltoapis.Nebula.User.V1.EncodeCardKeyMetadata.Parser, null, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest), global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Parser, new[]{ "Name" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.UpdateAppKeyRequest), global::Saltoapis.Nebula.User.V1.UpdateAppKeyRequest.Parser, new[]{ "AppKey", "UpdateMask" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest), global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Parser, new[]{ "Name", "Managed", "CallerManaged" }, new[]{ "Management" }, null, null, new pbr::GeneratedClrTypeInfo[] { new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed), global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed.Parser, new[]{ "Email" }, new[]{ "Identity" }, null, null, new pbr::GeneratedClrTypeInfo[] { new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed.Types.Email), global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed.Types.Email.Parser, new[]{ "Address" }, null, null, null, null)}),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.CallerManaged), global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.CallerManaged.Parser, null, null, null, null, null)}),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.CancelAppKeyRequest), global::Saltoapis.Nebula.User.V1.CancelAppKeyRequest.Parser, new[]{ "Name" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.ComputeAppKeyDataRequest), global::Saltoapis.Nebula.User.V1.ComputeAppKeyDataRequest.Parser, new[]{ "Name" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Saltoapis.Nebula.User.V1.ComputeAppKeyDataResponse), global::Saltoapis.Nebula.User.V1.ComputeAppKeyDataResponse.Parser, new[]{ "Data" }, null, null, null, null),
@@ -265,6 +288,7 @@ namespace Saltoapis.Nebula.User.V1 {
   {
     private static readonly pb::MessageParser<User> _parser = new pb::MessageParser<User>(() => new User());
     private pb::UnknownFieldSet _unknownFields;
+    private int _hasBits0;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pb::MessageParser<User> Parser { get { return _parser; } }
@@ -292,6 +316,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public User(User other) : this() {
+      _hasBits0 = other._hasBits0;
       name_ = other.name_;
       parent_ = other.parent_;
       givenName_ = other.givenName_;
@@ -309,6 +334,8 @@ namespace Saltoapis.Nebula.User.V1 {
       passcode_ = other.passcode_ != null ? other.passcode_.Clone() : null;
       blocked_ = other.blocked_;
       manager_ = other.manager_;
+      allowDoNotDisturbOverride_ = other.allowDoNotDisturbOverride_;
+      allowOfficeActivation_ = other.allowOfficeActivation_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -664,6 +691,59 @@ namespace Saltoapis.Nebula.User.V1 {
       manager_ = null;
     }
 
+    /// <summary>Field number for the "allow_do_not_disturb_override" field.</summary>
+    public const int AllowDoNotDisturbOverrideFieldNumber = 18;
+    private bool allowDoNotDisturbOverride_;
+    /// <summary>
+    /// Indicates whether the user has permission to override Do Not Disturb mode
+    /// on a device.
+    ///
+    /// Example: a user with this field set to true can unlock a device while
+    /// its Do Not Disturb mode is active.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool AllowDoNotDisturbOverride {
+      get { return allowDoNotDisturbOverride_; }
+      set {
+        allowDoNotDisturbOverride_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "allow_office_activation" field.</summary>
+    public const int AllowOfficeActivationFieldNumber = 19;
+    private readonly static bool AllowOfficeActivationDefaultValue = false;
+
+    private bool allowOfficeActivation_;
+    /// <summary>
+    /// Indicates whether the user has permission to enable office mode on a
+    /// device.
+    ///
+    /// Example: a user with this field set to true can enable office mode on a
+    /// device, allowing it to remain unlocked without requiring a credential.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool AllowOfficeActivation {
+      get { if ((_hasBits0 & 1) != 0) { return allowOfficeActivation_; } else { return AllowOfficeActivationDefaultValue; } }
+      set {
+        _hasBits0 |= 1;
+        allowOfficeActivation_ = value;
+      }
+    }
+    /// <summary>Gets whether the "allow_office_activation" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasAllowOfficeActivation {
+      get { return (_hasBits0 & 1) != 0; }
+    }
+    /// <summary>Clears the value of the "allow_office_activation" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearAllowOfficeActivation() {
+      _hasBits0 &= ~1;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -696,6 +776,8 @@ namespace Saltoapis.Nebula.User.V1 {
       if (!object.Equals(Passcode, other.Passcode)) return false;
       if (Blocked != other.Blocked) return false;
       if (Manager != other.Manager) return false;
+      if (AllowDoNotDisturbOverride != other.AllowDoNotDisturbOverride) return false;
+      if (AllowOfficeActivation != other.AllowOfficeActivation) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -720,6 +802,8 @@ namespace Saltoapis.Nebula.User.V1 {
       if (passcode_ != null) hash ^= Passcode.GetHashCode();
       if (Blocked != false) hash ^= Blocked.GetHashCode();
       if (HasManager) hash ^= Manager.GetHashCode();
+      if (AllowDoNotDisturbOverride != false) hash ^= AllowDoNotDisturbOverride.GetHashCode();
+      if (HasAllowOfficeActivation) hash ^= AllowOfficeActivation.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -806,6 +890,14 @@ namespace Saltoapis.Nebula.User.V1 {
         output.WriteRawTag(138, 1);
         output.WriteString(Manager);
       }
+      if (AllowDoNotDisturbOverride != false) {
+        output.WriteRawTag(144, 1);
+        output.WriteBool(AllowDoNotDisturbOverride);
+      }
+      if (HasAllowOfficeActivation) {
+        output.WriteRawTag(152, 1);
+        output.WriteBool(AllowOfficeActivation);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -884,6 +976,14 @@ namespace Saltoapis.Nebula.User.V1 {
         output.WriteRawTag(138, 1);
         output.WriteString(Manager);
       }
+      if (AllowDoNotDisturbOverride != false) {
+        output.WriteRawTag(144, 1);
+        output.WriteBool(AllowDoNotDisturbOverride);
+      }
+      if (HasAllowOfficeActivation) {
+        output.WriteRawTag(152, 1);
+        output.WriteBool(AllowOfficeActivation);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -944,6 +1044,12 @@ namespace Saltoapis.Nebula.User.V1 {
       }
       if (HasManager) {
         size += 2 + pb::CodedOutputStream.ComputeStringSize(Manager);
+      }
+      if (AllowDoNotDisturbOverride != false) {
+        size += 2 + 1;
+      }
+      if (HasAllowOfficeActivation) {
+        size += 2 + 1;
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1028,6 +1134,12 @@ namespace Saltoapis.Nebula.User.V1 {
       }
       if (other.HasManager) {
         Manager = other.Manager;
+      }
+      if (other.AllowDoNotDisturbOverride != false) {
+        AllowDoNotDisturbOverride = other.AllowDoNotDisturbOverride;
+      }
+      if (other.HasAllowOfficeActivation) {
+        AllowOfficeActivation = other.AllowOfficeActivation;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1137,6 +1249,14 @@ namespace Saltoapis.Nebula.User.V1 {
             Manager = input.ReadString();
             break;
           }
+          case 144: {
+            AllowDoNotDisturbOverride = input.ReadBool();
+            break;
+          }
+          case 152: {
+            AllowOfficeActivation = input.ReadBool();
+            break;
+          }
         }
       }
     #endif
@@ -1243,6 +1363,14 @@ namespace Saltoapis.Nebula.User.V1 {
           }
           case 138: {
             Manager = input.ReadString();
+            break;
+          }
+          case 144: {
+            AllowDoNotDisturbOverride = input.ReadBool();
+            break;
+          }
+          case 152: {
+            AllowOfficeActivation = input.ReadBool();
             break;
           }
         }
@@ -1814,6 +1942,7 @@ namespace Saltoapis.Nebula.User.V1 {
       uid_ = other.uid_;
       state_ = other.state_;
       outdated_ = other.outdated_;
+      expireTime_ = other.expireTime_ != null ? other.expireTime_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1897,6 +2026,24 @@ namespace Saltoapis.Nebula.User.V1 {
       }
     }
 
+    /// <summary>Field number for the "expire_time" field.</summary>
+    public const int ExpireTimeFieldNumber = 5;
+    private global::Google.Protobuf.WellKnownTypes.Timestamp expireTime_;
+    /// <summary>
+    /// Expiration time independent of any time zone or calendar.
+    /// The expiration time can be different depending on the status of the device.
+    /// For further information, see:
+    /// https://support.saltosystems.com/homelok/user-guide/property-manager/getting-started/core-concepts/
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Google.Protobuf.WellKnownTypes.Timestamp ExpireTime {
+      get { return expireTime_; }
+      set {
+        expireTime_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1916,6 +2063,7 @@ namespace Saltoapis.Nebula.User.V1 {
       if (Uid != other.Uid) return false;
       if (State != other.State) return false;
       if (Outdated != other.Outdated) return false;
+      if (!object.Equals(ExpireTime, other.ExpireTime)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1927,6 +2075,7 @@ namespace Saltoapis.Nebula.User.V1 {
       if (Uid.Length != 0) hash ^= Uid.GetHashCode();
       if (State != global::Saltoapis.Nebula.User.V1.CardKey.Types.State.Unspecified) hash ^= State.GetHashCode();
       if (Outdated != false) hash ^= Outdated.GetHashCode();
+      if (expireTime_ != null) hash ^= ExpireTime.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1961,6 +2110,10 @@ namespace Saltoapis.Nebula.User.V1 {
         output.WriteRawTag(32);
         output.WriteBool(Outdated);
       }
+      if (expireTime_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(ExpireTime);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1987,6 +2140,10 @@ namespace Saltoapis.Nebula.User.V1 {
         output.WriteRawTag(32);
         output.WriteBool(Outdated);
       }
+      if (expireTime_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(ExpireTime);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2008,6 +2165,9 @@ namespace Saltoapis.Nebula.User.V1 {
       }
       if (Outdated != false) {
         size += 1 + 1;
+      }
+      if (expireTime_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(ExpireTime);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2032,6 +2192,12 @@ namespace Saltoapis.Nebula.User.V1 {
       }
       if (other.Outdated != false) {
         Outdated = other.Outdated;
+      }
+      if (other.expireTime_ != null) {
+        if (expireTime_ == null) {
+          ExpireTime = new global::Google.Protobuf.WellKnownTypes.Timestamp();
+        }
+        ExpireTime.MergeFrom(other.ExpireTime);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -2068,6 +2234,13 @@ namespace Saltoapis.Nebula.User.V1 {
             Outdated = input.ReadBool();
             break;
           }
+          case 42: {
+            if (expireTime_ == null) {
+              ExpireTime = new global::Google.Protobuf.WellKnownTypes.Timestamp();
+            }
+            input.ReadMessage(ExpireTime);
+            break;
+          }
         }
       }
     #endif
@@ -2101,6 +2274,13 @@ namespace Saltoapis.Nebula.User.V1 {
           }
           case 32: {
             Outdated = input.ReadBool();
+            break;
+          }
+          case 42: {
+            if (expireTime_ == null) {
+              ExpireTime = new global::Google.Protobuf.WellKnownTypes.Timestamp();
+            }
+            input.ReadMessage(ExpireTime);
             break;
           }
         }
@@ -2182,6 +2362,9 @@ namespace Saltoapis.Nebula.User.V1 {
       name_ = other.name_;
       state_ = other.state_;
       outdated_ = other.outdated_;
+      remoteOperations_ = other.remoteOperations_.Clone();
+      type_ = other.type_;
+      email_ = other.email_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -2232,10 +2415,8 @@ namespace Saltoapis.Nebula.User.V1 {
     private bool outdated_;
     /// <summary>
     /// Indicates whether this app key has pending updates or not.
-    /// This field cannot be modified using a standard
-    /// [`UpdateAppKey`][salto.nebula.user.v1.UserService.UpdateAppKey]
-    /// operation. To change the value of this field, you must call
-    /// [`OutdateAppKey`][salto.nebula.user.v1.UserService.OutdateAppKey].
+    ///
+    /// Deprecated: This field is deprecated and should not be used.
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2244,6 +2425,72 @@ namespace Saltoapis.Nebula.User.V1 {
       set {
         outdated_ = value;
       }
+    }
+
+    /// <summary>Field number for the "remote_operations" field.</summary>
+    public const int RemoteOperationsFieldNumber = 4;
+    private static readonly pb::FieldCodec<global::Saltoapis.Nebula.Type.AppKeyRemoteOperation> _repeated_remoteOperations_codec
+        = pb::FieldCodec.ForEnum(34, x => (int) x, x => (global::Saltoapis.Nebula.Type.AppKeyRemoteOperation) x);
+    private readonly pbc::RepeatedField<global::Saltoapis.Nebula.Type.AppKeyRemoteOperation> remoteOperations_ = new pbc::RepeatedField<global::Saltoapis.Nebula.Type.AppKeyRemoteOperation>();
+    /// <summary>
+    /// Allowed remote operations for the app key.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::Saltoapis.Nebula.Type.AppKeyRemoteOperation> RemoteOperations {
+      get { return remoteOperations_; }
+    }
+
+    /// <summary>Field number for the "type" field.</summary>
+    public const int TypeFieldNumber = 5;
+    private global::Saltoapis.Nebula.User.V1.AppKey.Types.Type type_ = global::Saltoapis.Nebula.User.V1.AppKey.Types.Type.Unspecified;
+    /// <summary>
+    /// How access to the app key is managed. Determines whether a digital key
+    /// is created for this app key or not.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Saltoapis.Nebula.User.V1.AppKey.Types.Type Type {
+      get { return type_; }
+      set {
+        type_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "email" field.</summary>
+    public const int EmailFieldNumber = 6;
+    private readonly static string EmailDefaultValue = "";
+
+    private string email_;
+    /// <summary>
+    /// The email identity to which the digital key was issued.
+    ///
+    /// Set iff `type` is `MANAGED`. At the moment, this is always
+    /// set for managed app keys, as it is the email used for the digital key
+    /// binding.
+    ///
+    /// This is an assignment-time snapshot and is not subsequently
+    /// synchronized with `User.email`.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Email {
+      get { return email_ ?? EmailDefaultValue; }
+      set {
+        email_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "email" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasEmail {
+      get { return email_ != null; }
+    }
+    /// <summary>Clears the value of the "email" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearEmail() {
+      email_ = null;
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2264,6 +2511,9 @@ namespace Saltoapis.Nebula.User.V1 {
       if (Name != other.Name) return false;
       if (State != other.State) return false;
       if (Outdated != other.Outdated) return false;
+      if(!remoteOperations_.Equals(other.remoteOperations_)) return false;
+      if (Type != other.Type) return false;
+      if (Email != other.Email) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -2274,6 +2524,9 @@ namespace Saltoapis.Nebula.User.V1 {
       if (Name.Length != 0) hash ^= Name.GetHashCode();
       if (State != global::Saltoapis.Nebula.User.V1.AppKey.Types.State.Unspecified) hash ^= State.GetHashCode();
       if (Outdated != false) hash ^= Outdated.GetHashCode();
+      hash ^= remoteOperations_.GetHashCode();
+      if (Type != global::Saltoapis.Nebula.User.V1.AppKey.Types.Type.Unspecified) hash ^= Type.GetHashCode();
+      if (HasEmail) hash ^= Email.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2304,6 +2557,15 @@ namespace Saltoapis.Nebula.User.V1 {
         output.WriteRawTag(24);
         output.WriteBool(Outdated);
       }
+      remoteOperations_.WriteTo(output, _repeated_remoteOperations_codec);
+      if (Type != global::Saltoapis.Nebula.User.V1.AppKey.Types.Type.Unspecified) {
+        output.WriteRawTag(40);
+        output.WriteEnum((int) Type);
+      }
+      if (HasEmail) {
+        output.WriteRawTag(50);
+        output.WriteString(Email);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2326,6 +2588,15 @@ namespace Saltoapis.Nebula.User.V1 {
         output.WriteRawTag(24);
         output.WriteBool(Outdated);
       }
+      remoteOperations_.WriteTo(ref output, _repeated_remoteOperations_codec);
+      if (Type != global::Saltoapis.Nebula.User.V1.AppKey.Types.Type.Unspecified) {
+        output.WriteRawTag(40);
+        output.WriteEnum((int) Type);
+      }
+      if (HasEmail) {
+        output.WriteRawTag(50);
+        output.WriteString(Email);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2344,6 +2615,13 @@ namespace Saltoapis.Nebula.User.V1 {
       }
       if (Outdated != false) {
         size += 1 + 1;
+      }
+      size += remoteOperations_.CalculateSize(_repeated_remoteOperations_codec);
+      if (Type != global::Saltoapis.Nebula.User.V1.AppKey.Types.Type.Unspecified) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Type);
+      }
+      if (HasEmail) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Email);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2365,6 +2643,13 @@ namespace Saltoapis.Nebula.User.V1 {
       }
       if (other.Outdated != false) {
         Outdated = other.Outdated;
+      }
+      remoteOperations_.Add(other.remoteOperations_);
+      if (other.Type != global::Saltoapis.Nebula.User.V1.AppKey.Types.Type.Unspecified) {
+        Type = other.Type;
+      }
+      if (other.HasEmail) {
+        Email = other.Email;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -2395,6 +2680,19 @@ namespace Saltoapis.Nebula.User.V1 {
           }
           case 24: {
             Outdated = input.ReadBool();
+            break;
+          }
+          case 34:
+          case 32: {
+            remoteOperations_.AddEntriesFrom(input, _repeated_remoteOperations_codec);
+            break;
+          }
+          case 40: {
+            Type = (global::Saltoapis.Nebula.User.V1.AppKey.Types.Type) input.ReadEnum();
+            break;
+          }
+          case 50: {
+            Email = input.ReadString();
             break;
           }
         }
@@ -2428,6 +2726,19 @@ namespace Saltoapis.Nebula.User.V1 {
             Outdated = input.ReadBool();
             break;
           }
+          case 34:
+          case 32: {
+            remoteOperations_.AddEntriesFrom(ref input, _repeated_remoteOperations_codec);
+            break;
+          }
+          case 40: {
+            Type = (global::Saltoapis.Nebula.User.V1.AppKey.Types.Type) input.ReadEnum();
+            break;
+          }
+          case 50: {
+            Email = input.ReadString();
+            break;
+          }
         }
       }
     }
@@ -2459,6 +2770,28 @@ namespace Saltoapis.Nebula.User.V1 {
         /// The app key is active and ready to be used.
         /// </summary>
         [pbr::OriginalName("ACTIVE")] Active = 3,
+      }
+
+      /// <summary>
+      /// How access to the app key is managed.
+      /// </summary>
+      public enum Type {
+        /// <summary>
+        /// Sentinel value used to indicate that the type is unknown, omitted,
+        /// or is not applicable.
+        /// </summary>
+        [pbr::OriginalName("TYPE_UNSPECIFIED")] Unspecified = 0,
+        /// <summary>
+        /// Access to the credential managed through a digital key.
+        /// </summary>
+        [pbr::OriginalName("MANAGED")] Managed = 1,
+        /// <summary>
+        /// The caller is responsible for retrieving and distributing the
+        /// credential.
+        ///
+        /// No digital key is created for this app key.
+        /// </summary>
+        [pbr::OriginalName("CALLER_MANAGED")] CallerManaged = 2,
       }
 
     }
@@ -3113,6 +3446,7 @@ namespace Saltoapis.Nebula.User.V1 {
       deviceId_ = other.deviceId_;
       state_ = other.state_;
       outdated_ = other.outdated_;
+      expireTime_ = other.expireTime_ != null ? other.expireTime_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -3196,6 +3530,24 @@ namespace Saltoapis.Nebula.User.V1 {
       }
     }
 
+    /// <summary>Field number for the "expire_time" field.</summary>
+    public const int ExpireTimeFieldNumber = 5;
+    private global::Google.Protobuf.WellKnownTypes.Timestamp expireTime_;
+    /// <summary>
+    /// Expiration time independent of any time zone or calendar.
+    /// The expiration time can be different depending on the status of the device.
+    /// For further information, see:
+    /// https://support.saltosystems.com/homelok/user-guide/property-manager/getting-started/core-concepts/
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Google.Protobuf.WellKnownTypes.Timestamp ExpireTime {
+      get { return expireTime_; }
+      set {
+        expireTime_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -3215,6 +3567,7 @@ namespace Saltoapis.Nebula.User.V1 {
       if (DeviceId != other.DeviceId) return false;
       if (State != other.State) return false;
       if (Outdated != other.Outdated) return false;
+      if (!object.Equals(ExpireTime, other.ExpireTime)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -3226,6 +3579,7 @@ namespace Saltoapis.Nebula.User.V1 {
       if (DeviceId.Length != 0) hash ^= DeviceId.GetHashCode();
       if (State != global::Saltoapis.Nebula.User.V1.ElectronicKey.Types.State.Unspecified) hash ^= State.GetHashCode();
       if (Outdated != false) hash ^= Outdated.GetHashCode();
+      if (expireTime_ != null) hash ^= ExpireTime.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -3260,6 +3614,10 @@ namespace Saltoapis.Nebula.User.V1 {
         output.WriteRawTag(32);
         output.WriteBool(Outdated);
       }
+      if (expireTime_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(ExpireTime);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -3286,6 +3644,10 @@ namespace Saltoapis.Nebula.User.V1 {
         output.WriteRawTag(32);
         output.WriteBool(Outdated);
       }
+      if (expireTime_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(ExpireTime);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -3307,6 +3669,9 @@ namespace Saltoapis.Nebula.User.V1 {
       }
       if (Outdated != false) {
         size += 1 + 1;
+      }
+      if (expireTime_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(ExpireTime);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -3331,6 +3696,12 @@ namespace Saltoapis.Nebula.User.V1 {
       }
       if (other.Outdated != false) {
         Outdated = other.Outdated;
+      }
+      if (other.expireTime_ != null) {
+        if (expireTime_ == null) {
+          ExpireTime = new global::Google.Protobuf.WellKnownTypes.Timestamp();
+        }
+        ExpireTime.MergeFrom(other.ExpireTime);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -3367,6 +3738,13 @@ namespace Saltoapis.Nebula.User.V1 {
             Outdated = input.ReadBool();
             break;
           }
+          case 42: {
+            if (expireTime_ == null) {
+              ExpireTime = new global::Google.Protobuf.WellKnownTypes.Timestamp();
+            }
+            input.ReadMessage(ExpireTime);
+            break;
+          }
         }
       }
     #endif
@@ -3400,6 +3778,13 @@ namespace Saltoapis.Nebula.User.V1 {
           }
           case 32: {
             Outdated = input.ReadBool();
+            break;
+          }
+          case 42: {
+            if (expireTime_ == null) {
+              ExpireTime = new global::Google.Protobuf.WellKnownTypes.Timestamp();
+            }
+            input.ReadMessage(ExpireTime);
             break;
           }
         }
@@ -8947,7 +9332,269 @@ namespace Saltoapis.Nebula.User.V1 {
   }
 
   /// <summary>
-  /// The request message for [`AssignDigitalkey`][salto.nebula.user.v1.UserService.AssignDigitalkey]
+  /// The request message for [`UpdateAppKey`][salto.nebula.user.v1.UserService.UpdateAppKey]
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class UpdateAppKeyRequest : pb::IMessage<UpdateAppKeyRequest>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<UpdateAppKeyRequest> _parser = new pb::MessageParser<UpdateAppKeyRequest>(() => new UpdateAppKeyRequest());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<UpdateAppKeyRequest> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[30]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public UpdateAppKeyRequest() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public UpdateAppKeyRequest(UpdateAppKeyRequest other) : this() {
+      appKey_ = other.appKey_ != null ? other.appKey_.Clone() : null;
+      updateMask_ = other.updateMask_ != null ? other.updateMask_.Clone() : null;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public UpdateAppKeyRequest Clone() {
+      return new UpdateAppKeyRequest(this);
+    }
+
+    /// <summary>Field number for the "app_key" field.</summary>
+    public const int AppKeyFieldNumber = 1;
+    private global::Saltoapis.Nebula.User.V1.AppKey appKey_;
+    /// <summary>
+    /// The user's app key resource which replaces the resource on the server.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Saltoapis.Nebula.User.V1.AppKey AppKey {
+      get { return appKey_; }
+      set {
+        appKey_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "update_mask" field.</summary>
+    public const int UpdateMaskFieldNumber = 2;
+    private global::Google.Protobuf.WellKnownTypes.FieldMask updateMask_;
+    /// <summary>
+    /// The update mask applied to the resource.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Google.Protobuf.WellKnownTypes.FieldMask UpdateMask {
+      get { return updateMask_; }
+      set {
+        updateMask_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as UpdateAppKeyRequest);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(UpdateAppKeyRequest other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (!object.Equals(AppKey, other.AppKey)) return false;
+      if (!object.Equals(UpdateMask, other.UpdateMask)) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (appKey_ != null) hash ^= AppKey.GetHashCode();
+      if (updateMask_ != null) hash ^= UpdateMask.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (appKey_ != null) {
+        output.WriteRawTag(10);
+        output.WriteMessage(AppKey);
+      }
+      if (updateMask_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(UpdateMask);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (appKey_ != null) {
+        output.WriteRawTag(10);
+        output.WriteMessage(AppKey);
+      }
+      if (updateMask_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(UpdateMask);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (appKey_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(AppKey);
+      }
+      if (updateMask_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(UpdateMask);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(UpdateAppKeyRequest other) {
+      if (other == null) {
+        return;
+      }
+      if (other.appKey_ != null) {
+        if (appKey_ == null) {
+          AppKey = new global::Saltoapis.Nebula.User.V1.AppKey();
+        }
+        AppKey.MergeFrom(other.AppKey);
+      }
+      if (other.updateMask_ != null) {
+        if (updateMask_ == null) {
+          UpdateMask = new global::Google.Protobuf.WellKnownTypes.FieldMask();
+        }
+        UpdateMask.MergeFrom(other.UpdateMask);
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            if (appKey_ == null) {
+              AppKey = new global::Saltoapis.Nebula.User.V1.AppKey();
+            }
+            input.ReadMessage(AppKey);
+            break;
+          }
+          case 18: {
+            if (updateMask_ == null) {
+              UpdateMask = new global::Google.Protobuf.WellKnownTypes.FieldMask();
+            }
+            input.ReadMessage(UpdateMask);
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            if (appKey_ == null) {
+              AppKey = new global::Saltoapis.Nebula.User.V1.AppKey();
+            }
+            input.ReadMessage(AppKey);
+            break;
+          }
+          case 18: {
+            if (updateMask_ == null) {
+              UpdateMask = new global::Google.Protobuf.WellKnownTypes.FieldMask();
+            }
+            input.ReadMessage(UpdateMask);
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// The request message for [`AssignAppKey`][salto.nebula.user.v1.UserService.AssignAppKey]
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class AssignAppKeyRequest : pb::IMessage<AssignAppKeyRequest>
@@ -8964,7 +9611,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[30]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[31]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8985,6 +9632,15 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public AssignAppKeyRequest(AssignAppKeyRequest other) : this() {
       name_ = other.name_;
+      switch (other.ManagementCase) {
+        case ManagementOneofCase.Managed:
+          Managed = other.Managed.Clone();
+          break;
+        case ManagementOneofCase.CallerManaged:
+          CallerManaged = other.CallerManaged.Clone();
+          break;
+      }
+
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -9010,6 +9666,58 @@ namespace Saltoapis.Nebula.User.V1 {
       }
     }
 
+    /// <summary>Field number for the "managed" field.</summary>
+    public const int ManagedFieldNumber = 2;
+    /// <summary>
+    /// A digital key is created and managed.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed Managed {
+      get { return managementCase_ == ManagementOneofCase.Managed ? (global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed) management_ : null; }
+      set {
+        management_ = value;
+        managementCase_ = value == null ? ManagementOneofCase.None : ManagementOneofCase.Managed;
+      }
+    }
+
+    /// <summary>Field number for the "caller_managed" field.</summary>
+    public const int CallerManagedFieldNumber = 3;
+    /// <summary>
+    /// The caller retrieves and distributes the credential. No digital key
+    /// is created.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.CallerManaged CallerManaged {
+      get { return managementCase_ == ManagementOneofCase.CallerManaged ? (global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.CallerManaged) management_ : null; }
+      set {
+        management_ = value;
+        managementCase_ = value == null ? ManagementOneofCase.None : ManagementOneofCase.CallerManaged;
+      }
+    }
+
+    private object management_;
+    /// <summary>Enum of possible cases for the "management" oneof.</summary>
+    public enum ManagementOneofCase {
+      None = 0,
+      Managed = 2,
+      CallerManaged = 3,
+    }
+    private ManagementOneofCase managementCase_ = ManagementOneofCase.None;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ManagementOneofCase ManagementCase {
+      get { return managementCase_; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearManagement() {
+      managementCase_ = ManagementOneofCase.None;
+      management_ = null;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -9026,6 +9734,9 @@ namespace Saltoapis.Nebula.User.V1 {
         return true;
       }
       if (Name != other.Name) return false;
+      if (!object.Equals(Managed, other.Managed)) return false;
+      if (!object.Equals(CallerManaged, other.CallerManaged)) return false;
+      if (ManagementCase != other.ManagementCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -9034,6 +9745,9 @@ namespace Saltoapis.Nebula.User.V1 {
     public override int GetHashCode() {
       int hash = 1;
       if (Name.Length != 0) hash ^= Name.GetHashCode();
+      if (managementCase_ == ManagementOneofCase.Managed) hash ^= Managed.GetHashCode();
+      if (managementCase_ == ManagementOneofCase.CallerManaged) hash ^= CallerManaged.GetHashCode();
+      hash ^= (int) managementCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -9056,6 +9770,14 @@ namespace Saltoapis.Nebula.User.V1 {
         output.WriteRawTag(10);
         output.WriteString(Name);
       }
+      if (managementCase_ == ManagementOneofCase.Managed) {
+        output.WriteRawTag(18);
+        output.WriteMessage(Managed);
+      }
+      if (managementCase_ == ManagementOneofCase.CallerManaged) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CallerManaged);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -9070,6 +9792,14 @@ namespace Saltoapis.Nebula.User.V1 {
         output.WriteRawTag(10);
         output.WriteString(Name);
       }
+      if (managementCase_ == ManagementOneofCase.Managed) {
+        output.WriteRawTag(18);
+        output.WriteMessage(Managed);
+      }
+      if (managementCase_ == ManagementOneofCase.CallerManaged) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CallerManaged);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -9082,6 +9812,12 @@ namespace Saltoapis.Nebula.User.V1 {
       int size = 0;
       if (Name.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
+      }
+      if (managementCase_ == ManagementOneofCase.Managed) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Managed);
+      }
+      if (managementCase_ == ManagementOneofCase.CallerManaged) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CallerManaged);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -9098,6 +9834,21 @@ namespace Saltoapis.Nebula.User.V1 {
       if (other.Name.Length != 0) {
         Name = other.Name;
       }
+      switch (other.ManagementCase) {
+        case ManagementOneofCase.Managed:
+          if (Managed == null) {
+            Managed = new global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed();
+          }
+          Managed.MergeFrom(other.Managed);
+          break;
+        case ManagementOneofCase.CallerManaged:
+          if (CallerManaged == null) {
+            CallerManaged = new global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.CallerManaged();
+          }
+          CallerManaged.MergeFrom(other.CallerManaged);
+          break;
+      }
+
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -9119,6 +9870,24 @@ namespace Saltoapis.Nebula.User.V1 {
             break;
           case 10: {
             Name = input.ReadString();
+            break;
+          }
+          case 18: {
+            global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed subBuilder = new global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed();
+            if (managementCase_ == ManagementOneofCase.Managed) {
+              subBuilder.MergeFrom(Managed);
+            }
+            input.ReadMessage(subBuilder);
+            Managed = subBuilder;
+            break;
+          }
+          case 26: {
+            global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.CallerManaged subBuilder = new global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.CallerManaged();
+            if (managementCase_ == ManagementOneofCase.CallerManaged) {
+              subBuilder.MergeFrom(CallerManaged);
+            }
+            input.ReadMessage(subBuilder);
+            CallerManaged = subBuilder;
             break;
           }
         }
@@ -9144,10 +9913,666 @@ namespace Saltoapis.Nebula.User.V1 {
             Name = input.ReadString();
             break;
           }
+          case 18: {
+            global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed subBuilder = new global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed();
+            if (managementCase_ == ManagementOneofCase.Managed) {
+              subBuilder.MergeFrom(Managed);
+            }
+            input.ReadMessage(subBuilder);
+            Managed = subBuilder;
+            break;
+          }
+          case 26: {
+            global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.CallerManaged subBuilder = new global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.CallerManaged();
+            if (managementCase_ == ManagementOneofCase.CallerManaged) {
+              subBuilder.MergeFrom(CallerManaged);
+            }
+            input.ReadMessage(subBuilder);
+            CallerManaged = subBuilder;
+            break;
+          }
         }
       }
     }
     #endif
+
+    #region Nested types
+    /// <summary>Container for nested types declared in the AssignAppKeyRequest message type.</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static partial class Types {
+      /// <summary>
+      /// A digital key is created and managed for the app key.
+      /// </summary>
+      [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+      public sealed partial class Managed : pb::IMessage<Managed>
+      #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+          , pb::IBufferMessage
+      #endif
+      {
+        private static readonly pb::MessageParser<Managed> _parser = new pb::MessageParser<Managed>(() => new Managed());
+        private pb::UnknownFieldSet _unknownFields;
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public static pb::MessageParser<Managed> Parser { get { return _parser; } }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public static pbr::MessageDescriptor Descriptor {
+          get { return global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Descriptor.NestedTypes[0]; }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        pbr::MessageDescriptor pb::IMessage.Descriptor {
+          get { return Descriptor; }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public Managed() {
+          OnConstruction();
+        }
+
+        partial void OnConstruction();
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public Managed(Managed other) : this() {
+          switch (other.IdentityCase) {
+            case IdentityOneofCase.Email:
+              Email = other.Email.Clone();
+              break;
+          }
+
+          _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public Managed Clone() {
+          return new Managed(this);
+        }
+
+        /// <summary>Field number for the "email" field.</summary>
+        public const int EmailFieldNumber = 1;
+        /// <summary>
+        /// Use the supplied email address and send an invitation.
+        /// </summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed.Types.Email Email {
+          get { return identityCase_ == IdentityOneofCase.Email ? (global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed.Types.Email) identity_ : null; }
+          set {
+            identity_ = value;
+            identityCase_ = value == null ? IdentityOneofCase.None : IdentityOneofCase.Email;
+          }
+        }
+
+        private object identity_;
+        /// <summary>Enum of possible cases for the "identity" oneof.</summary>
+        public enum IdentityOneofCase {
+          None = 0,
+          Email = 1,
+        }
+        private IdentityOneofCase identityCase_ = IdentityOneofCase.None;
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public IdentityOneofCase IdentityCase {
+          get { return identityCase_; }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void ClearIdentity() {
+          identityCase_ = IdentityOneofCase.None;
+          identity_ = null;
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override bool Equals(object other) {
+          return Equals(other as Managed);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public bool Equals(Managed other) {
+          if (ReferenceEquals(other, null)) {
+            return false;
+          }
+          if (ReferenceEquals(other, this)) {
+            return true;
+          }
+          if (!object.Equals(Email, other.Email)) return false;
+          if (IdentityCase != other.IdentityCase) return false;
+          return Equals(_unknownFields, other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override int GetHashCode() {
+          int hash = 1;
+          if (identityCase_ == IdentityOneofCase.Email) hash ^= Email.GetHashCode();
+          hash ^= (int) identityCase_;
+          if (_unknownFields != null) {
+            hash ^= _unknownFields.GetHashCode();
+          }
+          return hash;
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override string ToString() {
+          return pb::JsonFormatter.ToDiagnosticString(this);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void WriteTo(pb::CodedOutputStream output) {
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+          output.WriteRawMessage(this);
+        #else
+          if (identityCase_ == IdentityOneofCase.Email) {
+            output.WriteRawTag(10);
+            output.WriteMessage(Email);
+          }
+          if (_unknownFields != null) {
+            _unknownFields.WriteTo(output);
+          }
+        #endif
+        }
+
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+          if (identityCase_ == IdentityOneofCase.Email) {
+            output.WriteRawTag(10);
+            output.WriteMessage(Email);
+          }
+          if (_unknownFields != null) {
+            _unknownFields.WriteTo(ref output);
+          }
+        }
+        #endif
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public int CalculateSize() {
+          int size = 0;
+          if (identityCase_ == IdentityOneofCase.Email) {
+            size += 1 + pb::CodedOutputStream.ComputeMessageSize(Email);
+          }
+          if (_unknownFields != null) {
+            size += _unknownFields.CalculateSize();
+          }
+          return size;
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void MergeFrom(Managed other) {
+          if (other == null) {
+            return;
+          }
+          switch (other.IdentityCase) {
+            case IdentityOneofCase.Email:
+              if (Email == null) {
+                Email = new global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed.Types.Email();
+              }
+              Email.MergeFrom(other.Email);
+              break;
+          }
+
+          _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void MergeFrom(pb::CodedInputStream input) {
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+          input.ReadRawMessage(this);
+        #else
+          uint tag;
+          while ((tag = input.ReadTag()) != 0) {
+          if ((tag & 7) == 4) {
+            // Abort on any end group tag.
+            return;
+          }
+          switch(tag) {
+              default:
+                _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+                break;
+              case 10: {
+                global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed.Types.Email subBuilder = new global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed.Types.Email();
+                if (identityCase_ == IdentityOneofCase.Email) {
+                  subBuilder.MergeFrom(Email);
+                }
+                input.ReadMessage(subBuilder);
+                Email = subBuilder;
+                break;
+              }
+            }
+          }
+        #endif
+        }
+
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+          uint tag;
+          while ((tag = input.ReadTag()) != 0) {
+          if ((tag & 7) == 4) {
+            // Abort on any end group tag.
+            return;
+          }
+          switch(tag) {
+              default:
+                _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+                break;
+              case 10: {
+                global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed.Types.Email subBuilder = new global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed.Types.Email();
+                if (identityCase_ == IdentityOneofCase.Email) {
+                  subBuilder.MergeFrom(Email);
+                }
+                input.ReadMessage(subBuilder);
+                Email = subBuilder;
+                break;
+              }
+            }
+          }
+        }
+        #endif
+
+        #region Nested types
+        /// <summary>Container for nested types declared in the Managed message type.</summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public static partial class Types {
+          /// <summary>
+          /// The email identity to which the digital key is issued. An
+          /// invitation is sent to this address.
+          /// </summary>
+          [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+          public sealed partial class Email : pb::IMessage<Email>
+          #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+              , pb::IBufferMessage
+          #endif
+          {
+            private static readonly pb::MessageParser<Email> _parser = new pb::MessageParser<Email>(() => new Email());
+            private pb::UnknownFieldSet _unknownFields;
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public static pb::MessageParser<Email> Parser { get { return _parser; } }
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public static pbr::MessageDescriptor Descriptor {
+              get { return global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Types.Managed.Descriptor.NestedTypes[0]; }
+            }
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            pbr::MessageDescriptor pb::IMessage.Descriptor {
+              get { return Descriptor; }
+            }
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public Email() {
+              OnConstruction();
+            }
+
+            partial void OnConstruction();
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public Email(Email other) : this() {
+              address_ = other.address_;
+              _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+            }
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public Email Clone() {
+              return new Email(this);
+            }
+
+            /// <summary>Field number for the "address" field.</summary>
+            public const int AddressFieldNumber = 1;
+            private string address_ = "";
+            /// <summary>
+            /// The email address to which the digital key is issued.
+            ///
+            /// This does not modify `User.email`. This is required at the moment,
+            /// as it is the email that is going to be used for the digital key
+            /// binding.
+            /// </summary>
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public string Address {
+              get { return address_; }
+              set {
+                address_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+              }
+            }
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public override bool Equals(object other) {
+              return Equals(other as Email);
+            }
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public bool Equals(Email other) {
+              if (ReferenceEquals(other, null)) {
+                return false;
+              }
+              if (ReferenceEquals(other, this)) {
+                return true;
+              }
+              if (Address != other.Address) return false;
+              return Equals(_unknownFields, other._unknownFields);
+            }
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public override int GetHashCode() {
+              int hash = 1;
+              if (Address.Length != 0) hash ^= Address.GetHashCode();
+              if (_unknownFields != null) {
+                hash ^= _unknownFields.GetHashCode();
+              }
+              return hash;
+            }
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public override string ToString() {
+              return pb::JsonFormatter.ToDiagnosticString(this);
+            }
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public void WriteTo(pb::CodedOutputStream output) {
+            #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+              output.WriteRawMessage(this);
+            #else
+              if (Address.Length != 0) {
+                output.WriteRawTag(10);
+                output.WriteString(Address);
+              }
+              if (_unknownFields != null) {
+                _unknownFields.WriteTo(output);
+              }
+            #endif
+            }
+
+            #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+              if (Address.Length != 0) {
+                output.WriteRawTag(10);
+                output.WriteString(Address);
+              }
+              if (_unknownFields != null) {
+                _unknownFields.WriteTo(ref output);
+              }
+            }
+            #endif
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public int CalculateSize() {
+              int size = 0;
+              if (Address.Length != 0) {
+                size += 1 + pb::CodedOutputStream.ComputeStringSize(Address);
+              }
+              if (_unknownFields != null) {
+                size += _unknownFields.CalculateSize();
+              }
+              return size;
+            }
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public void MergeFrom(Email other) {
+              if (other == null) {
+                return;
+              }
+              if (other.Address.Length != 0) {
+                Address = other.Address;
+              }
+              _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+            }
+
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            public void MergeFrom(pb::CodedInputStream input) {
+            #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+              input.ReadRawMessage(this);
+            #else
+              uint tag;
+              while ((tag = input.ReadTag()) != 0) {
+              if ((tag & 7) == 4) {
+                // Abort on any end group tag.
+                return;
+              }
+              switch(tag) {
+                  default:
+                    _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+                    break;
+                  case 10: {
+                    Address = input.ReadString();
+                    break;
+                  }
+                }
+              }
+            #endif
+            }
+
+            #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+            [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+            void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+              uint tag;
+              while ((tag = input.ReadTag()) != 0) {
+              if ((tag & 7) == 4) {
+                // Abort on any end group tag.
+                return;
+              }
+              switch(tag) {
+                  default:
+                    _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+                    break;
+                  case 10: {
+                    Address = input.ReadString();
+                    break;
+                  }
+                }
+              }
+            }
+            #endif
+
+          }
+
+        }
+        #endregion
+
+      }
+
+      /// <summary>
+      /// The caller retrieves and distributes the credential.
+      ///
+      /// No digital key is created and no invitation is sent.
+      /// </summary>
+      [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+      public sealed partial class CallerManaged : pb::IMessage<CallerManaged>
+      #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+          , pb::IBufferMessage
+      #endif
+      {
+        private static readonly pb::MessageParser<CallerManaged> _parser = new pb::MessageParser<CallerManaged>(() => new CallerManaged());
+        private pb::UnknownFieldSet _unknownFields;
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public static pb::MessageParser<CallerManaged> Parser { get { return _parser; } }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public static pbr::MessageDescriptor Descriptor {
+          get { return global::Saltoapis.Nebula.User.V1.AssignAppKeyRequest.Descriptor.NestedTypes[1]; }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        pbr::MessageDescriptor pb::IMessage.Descriptor {
+          get { return Descriptor; }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public CallerManaged() {
+          OnConstruction();
+        }
+
+        partial void OnConstruction();
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public CallerManaged(CallerManaged other) : this() {
+          _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public CallerManaged Clone() {
+          return new CallerManaged(this);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override bool Equals(object other) {
+          return Equals(other as CallerManaged);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public bool Equals(CallerManaged other) {
+          if (ReferenceEquals(other, null)) {
+            return false;
+          }
+          if (ReferenceEquals(other, this)) {
+            return true;
+          }
+          return Equals(_unknownFields, other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override int GetHashCode() {
+          int hash = 1;
+          if (_unknownFields != null) {
+            hash ^= _unknownFields.GetHashCode();
+          }
+          return hash;
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override string ToString() {
+          return pb::JsonFormatter.ToDiagnosticString(this);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void WriteTo(pb::CodedOutputStream output) {
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+          output.WriteRawMessage(this);
+        #else
+          if (_unknownFields != null) {
+            _unknownFields.WriteTo(output);
+          }
+        #endif
+        }
+
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+          if (_unknownFields != null) {
+            _unknownFields.WriteTo(ref output);
+          }
+        }
+        #endif
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public int CalculateSize() {
+          int size = 0;
+          if (_unknownFields != null) {
+            size += _unknownFields.CalculateSize();
+          }
+          return size;
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void MergeFrom(CallerManaged other) {
+          if (other == null) {
+            return;
+          }
+          _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void MergeFrom(pb::CodedInputStream input) {
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+          input.ReadRawMessage(this);
+        #else
+          uint tag;
+          while ((tag = input.ReadTag()) != 0) {
+          if ((tag & 7) == 4) {
+            // Abort on any end group tag.
+            return;
+          }
+          switch(tag) {
+              default:
+                _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+                break;
+            }
+          }
+        #endif
+        }
+
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+          uint tag;
+          while ((tag = input.ReadTag()) != 0) {
+          if ((tag & 7) == 4) {
+            // Abort on any end group tag.
+            return;
+          }
+          switch(tag) {
+              default:
+                _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+                break;
+            }
+          }
+        }
+        #endif
+
+      }
+
+    }
+    #endregion
 
   }
 
@@ -9169,7 +10594,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[31]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[32]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9374,7 +10799,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[32]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[33]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9579,7 +11004,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[33]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[34]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9783,7 +11208,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[34]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[35]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9988,7 +11413,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[35]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[36]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10243,7 +11668,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[36]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[37]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10448,7 +11873,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[37]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[38]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10661,7 +12086,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[38]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[39]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10866,7 +12291,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[39]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[40]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11119,7 +12544,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[40]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[41]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11324,7 +12749,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[41]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[42]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11537,7 +12962,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[42]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[43]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11783,7 +13208,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[43]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[44]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11996,7 +13421,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[44]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[45]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12201,7 +13626,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[45]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[46]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12414,7 +13839,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[46]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[47]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12817,7 +14242,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[47]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[48]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12981,7 +14406,7 @@ namespace Saltoapis.Nebula.User.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[48]; }
+      get { return global::Saltoapis.Nebula.User.V1.UserReflection.Descriptor.MessageTypes[49]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
