@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <PackageId>Community.Saltoapis.Nebula.Event.V1</PackageId>
     <Description>Contains the SDK related to 'Community.Saltoapis.Nebula.Event.V1'. Check out https://developer.saltosystems.com/nebula/ for more information</Description>
   </PropertyGroup>
