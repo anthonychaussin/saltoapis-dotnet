@@ -2,4 +2,4 @@
 
 Adaptateur `IEntraDirectory` sur Microsoft Graph.
 
-Publication NuGet : gated.
+Publié sur [nuget.org](https://www.nuget.org/packages/Community.Salto.Sync.Entra).

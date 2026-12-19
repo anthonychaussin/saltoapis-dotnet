@@ -138,3 +138,13 @@ Les packages `Community.Salto.Extended.Space.*` dans `src-extended/` reprennent 
 La CI vérifie que les dossiers `Generated` sous `src-extended/Community.Salto.Extended.Space.*` correspondent au spec épinglé.
 
 > **Namespaces** : le package NuGet s’appelle `.Space.Type`, mais Kiota génère les DTO dans `Community.Salto.Extended.Space.Model.Generated` (évite le segment `Type` réservé / ambigu en C#).
+
+## Entra ↔ Salto Sync
+
+Synchronisation **on-demand** Microsoft Entra ID (Graph) vers Salto Space ou Nebula — voir [`Community.Salto.Sync`](src/Community.Salto.Sync/README.md).
+
+```bash
+dotnet add package Community.Salto.Sync
+```
+
+Packages associés sur NuGet.org : `Community.Salto.Sdk.Abstractions`, `Community.Salto.Nebula`, `Community.Salto.Sync.Core`, `Community.Salto.Sync.Entra`, `Community.Salto.Sync.Space`, `Community.Salto.Sync.Nebula`.

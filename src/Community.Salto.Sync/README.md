@@ -23,7 +23,7 @@ Après un webhook Entra, un POST SCIM custom ou une action admin, **l’hôte** 
 | `Community.Salto.Sync.Nebula` | `ISaltoDirectory` gRPC + photos |
 | `Community.Salto.Nebula` | Façade Salto Nebula (prérequis adaptateur) |
 
-Publication NuGet : **gated** (`scripts/nuget-publish-blocklist.txt`) jusqu’à validation release complète.
+Packages publiés sur [nuget.org](https://www.nuget.org/packages?q=Community.Salto.Sync) (préfixe `Community.Salto.Sync*`).
 
 ## Injection de dépendances
 
