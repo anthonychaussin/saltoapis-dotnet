@@ -3,7 +3,7 @@
   <PropertyGroup>
     <IsExtended>true</IsExtended>
   </PropertyGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(IncludeExtendedCommon)' != 'false'">
     <Compile Include="$(MSBuildThisFileDirectory)Common\**\*.cs" />
   </ItemGroup>
 </Project>
