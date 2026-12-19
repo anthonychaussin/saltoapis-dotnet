@@ -76,10 +76,10 @@ Remplacez le nom du package par celui dont vous avez besoin (préfixe `Community
 
 ## Salto Space REST API
 
-Package [`Community.Saltoapis.Space`](src/Community.Saltoapis.Space) — client REST typé pour **Salto Space** (SHIP), généré avec [Kiota](https://learn.microsoft.com/openapi/kiota/) à partir de l’OpenAPI `v1.json`.
+Package [`Community.Salto.Space`](src/Community.Salto.Space) — client REST typé pour **Salto Space** (SHIP), généré avec [Kiota](https://learn.microsoft.com/openapi/kiota/) à partir de l’OpenAPI `v1.json`.
 
 ```bash
-dotnet add package Community.Saltoapis.Space
+dotnet add package Community.Salto.Space
 ```
 
 ### Authentification (OAuth 2.0 client credentials)
@@ -109,32 +109,32 @@ services.AddSaltoSpace(configuration.GetSection("SaltoSpace"));
 ./scripts/Generate-SpaceClient.ps1
 ```
 
-Le spec est versionné dans `src/Community.Saltoapis.Space/openapi/v1.json`. La CI vérifie que le dossier `Generated` est à jour.
+Le spec est versionné dans `src/Community.Salto.Space/openapi/v1.json`. La CI vérifie que le dossier `Generated` est à jour.
 
 ### Salto Space REST API (Extended)
 
-Les packages `Community.Saltoapis.Extended.Space.*` dans `src-extended/` reprennent le même OpenAPI épinglé, découpé **par tag** (comme Nebula Extended côté gRPC) pour réduire la taille des dépendances :
+Les packages `Community.Salto.Extended.Space.*` dans `src-extended/` reprennent le même OpenAPI épinglé, découpé **par tag** (comme Nebula Extended côté gRPC) pour réduire la taille des dépendances :
 
 | Package NuGet | Tag OpenAPI |
 |---------------|-------------|
-| `Community.Saltoapis.Extended.Space.Type` | Tous les modèles (`Community.Saltoapis.Extended.Space.Model.Generated`, sans request builders HTTP) |
-| `Community.Saltoapis.Extended.Space.AccessLevels.V1` | `AccessLevels` |
-| `Community.Saltoapis.Extended.Space.Doors.V1` | `Doors` |
-| `Community.Saltoapis.Extended.Space.Encoders.V1` | `Encoders` |
-| `Community.Saltoapis.Extended.Space.Keys.V1` | `Keys` |
-| `Community.Saltoapis.Extended.Space.MobileKeys.V1` | `MobileKeys` |
-| `Community.Saltoapis.Extended.Space.Users.V1` | `Users` |
-| `Community.Saltoapis.Extended.Space.Zones.V1` | `Zones` |
+| `Community.Salto.Extended.Space.Type` | Tous les modèles (`Community.Salto.Extended.Space.Model.Generated`, sans request builders HTTP) |
+| `Community.Salto.Extended.Space.AccessLevels.V1` | `AccessLevels` |
+| `Community.Salto.Extended.Space.Doors.V1` | `Doors` |
+| `Community.Salto.Extended.Space.Encoders.V1` | `Encoders` |
+| `Community.Salto.Extended.Space.Keys.V1` | `Keys` |
+| `Community.Salto.Extended.Space.MobileKeys.V1` | `MobileKeys` |
+| `Community.Salto.Extended.Space.Users.V1` | `Users` |
+| `Community.Salto.Extended.Space.Zones.V1` | `Zones` |
 
 **Quand utiliser quoi :**
 
-- **`Community.Saltoapis.Space` (complet)** — OAuth client credentials, injection de dépendances, helpers de pagination (`ListPageAsync` / `EnumerateAsync`), mapping d’erreurs et façade `client.V1.*`.
-- **`Community.Saltoapis.Extended.Space.*`** — surface Kiota uniquement, un domaine à la fois ; vous gérez l’`HttpClientRequestAdapter`, le token bearer et la sérialisation. Les clients par domaine embarquent les modèles dont ils ont besoin ; `Extended.Space.Type` expose le catalogue complet des DTO.
+- **`Community.Salto.Space` (complet)** — OAuth client credentials, injection de dépendances, helpers de pagination (`ListPageAsync` / `EnumerateAsync`), mapping d’erreurs et façade `client.V1.*`.
+- **`Community.Salto.Extended.Space.*`** — surface Kiota uniquement, un domaine à la fois ; vous gérez l’`HttpClientRequestAdapter`, le token bearer et la sérialisation. Les clients par domaine embarquent les modèles dont ils ont besoin ; `Extended.Space.Type` expose le catalogue complet des DTO.
 
 ```powershell
 ./scripts/Generate-SpaceExtendedClients.ps1 -SkipDownload
 ```
 
-La CI vérifie que les dossiers `Generated` sous `src-extended/Community.Saltoapis.Extended.Space.*` correspondent au spec épinglé.
+La CI vérifie que les dossiers `Generated` sous `src-extended/Community.Salto.Extended.Space.*` correspondent au spec épinglé.
 
-> **Namespaces** : le package NuGet s’appelle `.Space.Type`, mais Kiota génère les DTO dans `Community.Saltoapis.Extended.Space.Model.Generated` (évite le segment `Type` réservé / ambigu en C#).
+> **Namespaces** : le package NuGet s’appelle `.Space.Type`, mais Kiota génère les DTO dans `Community.Salto.Extended.Space.Model.Generated` (évite le segment `Type` réservé / ambigu en C#).

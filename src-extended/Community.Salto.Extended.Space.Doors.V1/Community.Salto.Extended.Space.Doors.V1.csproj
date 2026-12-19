@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>Community.Salto.Extended.Space.Doors.V1</RootNamespace>
+    <AssemblyName>Community.Salto.Extended.Space.Doors.V1</AssemblyName>
+    <PackageId>Community.Salto.Extended.Space.Doors.V1</PackageId>
+    <Title>Salto Space Doors API (Extended)</Title>
+    <Description>Kiota-generated Salto Space REST client for the `Doors` OpenAPI tag only (Extended / reduced footprint).</Description>
+    <PackageTags>salto;space;ship;openapi;kiota;extended;Doors</PackageTags>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <IncludeExtendedCommon>false</IncludeExtendedCommon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Kiota.Abstractions" />
+    <PackageReference Include="Microsoft.Kiota.Http.HttpClientLibrary" />
+    <PackageReference Include="Microsoft.Kiota.Serialization.Form" />
+    <PackageReference Include="Microsoft.Kiota.Serialization.Json" />
+    <PackageReference Include="Microsoft.Kiota.Serialization.Multipart" />
+    <PackageReference Include="Microsoft.Kiota.Serialization.Text" />
+  </ItemGroup>
+
+</Project>
+

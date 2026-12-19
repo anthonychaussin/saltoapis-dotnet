@@ -1,0 +1,38 @@
+{
+  "descriptionHash": "6A4C96850C42FF274B204E3BB60953A1D2BEE9F93F762C89D2DC6A082FE13C56C2422D135910774ECDA0AC0BF1FE80E209ED4D13318A6AD6F6F3D39FE6077C30",
+  "descriptionLocation": "../../../src/Community.Salto.Space/openapi/v1.json",
+  "lockFileVersion": "1.0.0",
+  "kiotaVersion": "1.39.0",
+  "clientClassName": "SaltoSpaceKeysApiClient",
+  "typeAccessModifier": "Public",
+  "clientNamespaceName": "Community.Salto.Extended.Space.Keys.V1.Generated",
+  "language": "CSharp",
+  "usesBackingStore": false,
+  "excludeBackwardCompatible": false,
+  "includeAdditionalData": true,
+  "disableSSLValidation": false,
+  "serializers": [
+    "Microsoft.Kiota.Serialization.Json.JsonSerializationWriterFactory",
+    "Microsoft.Kiota.Serialization.Text.TextSerializationWriterFactory",
+    "Microsoft.Kiota.Serialization.Form.FormSerializationWriterFactory",
+    "Microsoft.Kiota.Serialization.Multipart.MultipartSerializationWriterFactory"
+  ],
+  "deserializers": [
+    "Microsoft.Kiota.Serialization.Json.JsonParseNodeFactory",
+    "Microsoft.Kiota.Serialization.Text.TextParseNodeFactory",
+    "Microsoft.Kiota.Serialization.Form.FormParseNodeFactory"
+  ],
+  "structuredMimeTypes": [
+    "application/json",
+    "text/plain;q=0.9",
+    "application/x-www-form-urlencoded;q=0.2",
+    "multipart/form-data;q=0.1"
+  ],
+  "includePatterns": [
+    "/api/v1/Keys",
+    "/api/v1/Keys/**"
+  ],
+  "excludePatterns": [],
+  "disabledValidationRules": [],
+  "allowedExternalOrigins": []
+}

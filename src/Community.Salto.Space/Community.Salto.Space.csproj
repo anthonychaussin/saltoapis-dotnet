@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>Community.Salto.Space</RootNamespace>
+    <AssemblyName>Community.Salto.Space</AssemblyName>
+    <PackageId>Community.Salto.Space</PackageId>
+    <Title>Salto Space REST API</Title>
+    <Description>Typed .NET client for the Salto Space REST API (SHIP / OpenAPI v1), with Kiota-generated API surface, OAuth 2.0 client credentials, and ergonomic resource helpers.</Description>
+    <PackageTags>salto;space;ship;openapi;kiota;oauth;rest</PackageTags>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="openapi\**\*" CopyToOutputDirectory="Never" Pack="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Kiota.Abstractions" />
+    <PackageReference Include="Microsoft.Kiota.Http.HttpClientLibrary" />
+    <PackageReference Include="Microsoft.Kiota.Serialization.Form" />
+    <PackageReference Include="Microsoft.Kiota.Serialization.Json" />
+    <PackageReference Include="Microsoft.Kiota.Serialization.Multipart" />
+    <PackageReference Include="Microsoft.Kiota.Serialization.Text" />
+  </ItemGroup>
+
+</Project>
