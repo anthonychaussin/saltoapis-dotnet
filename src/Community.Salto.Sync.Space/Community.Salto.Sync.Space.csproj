@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Community.Salto.Sync.Core\Community.Salto.Sync.Core.csproj" />
-    <ProjectReference Include="..\Community.Saltoapis.Space\Community.Saltoapis.Space.csproj" />
+    <ProjectReference Include="..\Community.Salto.Space\Community.Salto.Space.csproj" />
   </ItemGroup>
 
 </Project>

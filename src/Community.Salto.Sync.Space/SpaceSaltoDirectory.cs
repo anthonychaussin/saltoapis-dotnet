@@ -1,8 +1,8 @@
 using Community.Salto.Sync.Core.Abstractions;
 using Community.Salto.Sync.Core.Directory;
 using Community.Salto.Sync.Core.Model;
-using Community.Saltoapis.Space;
-using Community.Saltoapis.Space.Generated.Models;
+using Community.Salto.Space;
+using Community.Salto.Space.Generated.Models;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Community.Salto.Sync.Space;

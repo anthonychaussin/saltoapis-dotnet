@@ -6,7 +6,7 @@ using Community.Salto.Sync.Core.Model;
 using Community.Salto.Sync.Entra.DependencyInjection;
 using Community.Salto.Sync.Nebula;
 using Community.Salto.Sync.Space;
-using Community.Saltoapis.Space.DependencyInjection;
+using Community.Salto.Space.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 

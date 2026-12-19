@@ -123,11 +123,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Nebula.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Extended.Nebula.ServiceAccount.V1", "src-extended\Community.Saltoapis.Extended.Nebula.ServiceAccount.V1\Community.Saltoapis.Extended.Nebula.ServiceAccount.V1.csproj", "{327F619B-18D4-4862-933E-06D3E987F652}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Space", "src\Community.Saltoapis.Space\Community.Saltoapis.Space.csproj", "{BB981011-7BF6-41C1-BC17-7823332E29B9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Space", "src\Community.Salto.Space\Community.Salto.Space.csproj", "{BB981011-7BF6-41C1-BC17-7823332E29B9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Space.Tests", "src\Community.Saltoapis.Space.Tests\Community.Saltoapis.Space.Tests.csproj", "{A1C4E8D2-5F3B-4A91-9C2E-1D8F6B0A4E73}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Space.Tests", "src\Community.Salto.Space.Tests\Community.Salto.Space.Tests.csproj", "{A1C4E8D2-5F3B-4A91-9C2E-1D8F6B0A4E73}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Space.IntegrationTests", "src\Community.Saltoapis.Space.IntegrationTests\Community.Saltoapis.Space.IntegrationTests.csproj", "{C7E29B54-8D1F-4E6A-B903-2F5C8E1D4A62}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Space.IntegrationTests", "src\Community.Salto.Space.IntegrationTests\Community.Salto.Space.IntegrationTests.csproj", "{C7E29B54-8D1F-4E6A-B903-2F5C8E1D4A62}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Sdk.Abstractions", "src\Community.Salto.Sdk.Abstractions\Community.Salto.Sdk.Abstractions.csproj", "{B1000001-0001-4000-8000-000000000001}"
 EndProject
@@ -151,23 +151,23 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Sync.Integr
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Nebula.Tests", "src\Community.Salto.Nebula.Tests\Community.Salto.Nebula.Tests.csproj", "{B100000B-000B-4000-8000-00000000000B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Extended.Space.Type", "src-extended\Community.Saltoapis.Extended.Space.Type\Community.Saltoapis.Extended.Space.Type.csproj", "{7AE59668-B224-4CCB-BE11-1B796E882823}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Extended.Space.Type", "src-extended\Community.Salto.Extended.Space.Type\Community.Salto.Extended.Space.Type.csproj", "{7AE59668-B224-4CCB-BE11-1B796E882823}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Extended.Space.AccessLevels.V1", "src-extended\Community.Saltoapis.Extended.Space.AccessLevels.V1\Community.Saltoapis.Extended.Space.AccessLevels.V1.csproj", "{1E7CCB37-1592-42A6-9391-779B1245114A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Extended.Space.AccessLevels.V1", "src-extended\Community.Salto.Extended.Space.AccessLevels.V1\Community.Salto.Extended.Space.AccessLevels.V1.csproj", "{1E7CCB37-1592-42A6-9391-779B1245114A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Extended.Space.Doors.V1", "src-extended\Community.Saltoapis.Extended.Space.Doors.V1\Community.Saltoapis.Extended.Space.Doors.V1.csproj", "{9D84F64B-E7ED-43D7-A9AD-25019D8FBF08}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Extended.Space.Doors.V1", "src-extended\Community.Salto.Extended.Space.Doors.V1\Community.Salto.Extended.Space.Doors.V1.csproj", "{9D84F64B-E7ED-43D7-A9AD-25019D8FBF08}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Extended.Space.Encoders.V1", "src-extended\Community.Saltoapis.Extended.Space.Encoders.V1\Community.Saltoapis.Extended.Space.Encoders.V1.csproj", "{67A0BF0F-65F8-4024-84E6-05D3BFB35D49}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Extended.Space.Encoders.V1", "src-extended\Community.Salto.Extended.Space.Encoders.V1\Community.Salto.Extended.Space.Encoders.V1.csproj", "{67A0BF0F-65F8-4024-84E6-05D3BFB35D49}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Extended.Space.Keys.V1", "src-extended\Community.Saltoapis.Extended.Space.Keys.V1\Community.Saltoapis.Extended.Space.Keys.V1.csproj", "{B51CF1D9-4E84-49A2-A0E7-EFCC31F1F397}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Extended.Space.Keys.V1", "src-extended\Community.Salto.Extended.Space.Keys.V1\Community.Salto.Extended.Space.Keys.V1.csproj", "{B51CF1D9-4E84-49A2-A0E7-EFCC31F1F397}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Extended.Space.MobileKeys.V1", "src-extended\Community.Saltoapis.Extended.Space.MobileKeys.V1\Community.Saltoapis.Extended.Space.MobileKeys.V1.csproj", "{7BE5F90B-0DF3-4B42-8383-B09848FF2123}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Extended.Space.MobileKeys.V1", "src-extended\Community.Salto.Extended.Space.MobileKeys.V1\Community.Salto.Extended.Space.MobileKeys.V1.csproj", "{7BE5F90B-0DF3-4B42-8383-B09848FF2123}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Extended.Space.Users.V1", "src-extended\Community.Saltoapis.Extended.Space.Users.V1\Community.Saltoapis.Extended.Space.Users.V1.csproj", "{97BF49A5-7AA2-4474-ADAB-B748B022562F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Extended.Space.Users.V1", "src-extended\Community.Salto.Extended.Space.Users.V1\Community.Salto.Extended.Space.Users.V1.csproj", "{97BF49A5-7AA2-4474-ADAB-B748B022562F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Extended.Space.Zones.V1", "src-extended\Community.Saltoapis.Extended.Space.Zones.V1\Community.Saltoapis.Extended.Space.Zones.V1.csproj", "{680CE049-BA2D-4112-8A59-1EBF45F2FEE9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Extended.Space.Zones.V1", "src-extended\Community.Salto.Extended.Space.Zones.V1\Community.Salto.Extended.Space.Zones.V1.csproj", "{680CE049-BA2D-4112-8A59-1EBF45F2FEE9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Saltoapis.Extended.Space.Tests", "src-extended\Community.Saltoapis.Extended.Space.Tests\Community.Saltoapis.Extended.Space.Tests.csproj", "{F3E4D5C6-B7A8-4901-8234-56789ABCDEF0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Community.Salto.Extended.Space.Tests", "src-extended\Community.Salto.Extended.Space.Tests\Community.Salto.Extended.Space.Tests.csproj", "{F3E4D5C6-B7A8-4901-8234-56789ABCDEF0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

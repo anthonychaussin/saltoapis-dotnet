@@ -10,8 +10,8 @@ using Community.Salto.Sync.Entra;
 using Community.Salto.Sync.Entra.Configuration;
 using Community.Salto.Sync.Nebula;
 using Community.Salto.Sync.Space;
-using Community.Saltoapis.Space;
-using Community.Saltoapis.Space.Configuration;
+using Community.Salto.Space;
+using Community.Salto.Space.Configuration;
 using Microsoft.Extensions.Options;
 
 namespace Community.Salto.Sync.Builder;
