@@ -35,6 +35,9 @@ public sealed class EntraSaltoSyncOptions
 
     public string CheckpointScopeKey { get; set; } = "default";
 
+    /// <summary>Builds UPN for <see cref="OrphanPolicy.ImportToEntra"/> when email is missing.</summary>
+    public Func<CanonicalUser, string>? OrphanImportUserPrincipalNameFactory { get; set; }
+
     public static IReadOnlyList<FieldMappingEntry> DefaultFieldMappings() =>
     [
         new FieldMappingEntry { FieldPath = "Profile.GivenName", Direction = FieldSyncDirection.EntraToSalto },

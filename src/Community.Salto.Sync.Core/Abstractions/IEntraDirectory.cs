@@ -1,10 +1,17 @@
 using Community.Salto.Sync.Core.Directory;
+using Community.Salto.Sync.Core.Model;
 
 namespace Community.Salto.Sync.Core.Abstractions;
 
 public interface IEntraDirectory
 {
     Task<EntraUserSnapshot?> GetUserAsync(Guid objectId, CancellationToken ct);
+
+    /// <summary>Patches mapped profile fields on the Entra user (requires User.ReadWrite.All).</summary>
+    Task UpdateUserProfileAsync(Guid objectId, UserProfile profile, CancellationToken ct);
+
+    /// <summary>Creates an Entra user from a Salto orphan (requires User.ReadWrite.All).</summary>
+    Task<Guid> ImportUserAsync(UserProfile profile, string userPrincipalName, CancellationToken ct);
 
     IAsyncEnumerable<EntraUserSnapshot> QueryUsersAsync(SyncUserFilter filter, CancellationToken ct);
 

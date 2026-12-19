@@ -128,6 +128,52 @@ public sealed class GraphEntraDirectory : IEntraDirectory
         }
     }
 
+    public async Task UpdateUserProfileAsync(Guid objectId, UserProfile profile, CancellationToken ct)
+    {
+        var patch = new User
+        {
+            GivenName = profile.GivenName,
+            Surname = profile.FamilyName,
+            DisplayName = profile.DisplayName,
+            JobTitle = profile.Title,
+            Mail = profile.Email,
+            MobilePhone = profile.MobilePhone,
+            BusinessPhones = string.IsNullOrWhiteSpace(profile.BusinessPhone)
+                ? null
+                : [profile.BusinessPhone],
+        };
+
+        await _graph.Users[objectId.ToString()].PatchAsync(patch, cancellationToken: ct).ConfigureAwait(false);
+    }
+
+    public async Task<Guid> ImportUserAsync(UserProfile profile, string userPrincipalName, CancellationToken ct)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(userPrincipalName);
+        var user = new User
+        {
+            AccountEnabled = true,
+            UserPrincipalName = userPrincipalName,
+            MailNickname = userPrincipalName.Split('@')[0],
+            GivenName = profile.GivenName,
+            Surname = profile.FamilyName,
+            DisplayName = profile.DisplayName ?? $"{profile.GivenName} {profile.FamilyName}".Trim(),
+            JobTitle = profile.Title,
+            Mail = profile.Email,
+            MobilePhone = profile.MobilePhone,
+            BusinessPhones = string.IsNullOrWhiteSpace(profile.BusinessPhone)
+                ? null
+                : [profile.BusinessPhone],
+        };
+
+        var created = await _graph.Users.PostAsync(user, cancellationToken: ct).ConfigureAwait(false);
+        if (created?.Id is null || !Guid.TryParse(created.Id, out var objectId))
+        {
+            throw new InvalidOperationException("Entra user creation did not return an object id.");
+        }
+
+        return objectId;
+    }
+
     public async Task<IReadOnlyList<Guid>> GetUserGroupIdsAsync(Guid objectId, CancellationToken ct)
     {
         var result = new List<Guid>();
@@ -161,6 +207,7 @@ public sealed class GraphEntraDirectory : IEntraDirectory
             Deleted = deleted,
             EmployeeId = user.EmployeeId,
             Etag = user.AdditionalData.TryGetValue("@odata.etag", out var etag) ? etag?.ToString() : null,
+            LastModified = user.CreatedDateTime ?? DateTimeOffset.UtcNow,
             Profile = new UserProfile
             {
                 GivenName = user.GivenName,

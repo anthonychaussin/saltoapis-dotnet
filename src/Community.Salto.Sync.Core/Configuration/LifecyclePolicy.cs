@@ -7,9 +7,9 @@ namespace Community.Salto.Sync.Core.Configuration;
 /// </summary>
 public sealed class LifecyclePolicy
 {
-    public LifecycleAction WhenEntraDisabled { get; init; } = LifecycleAction.NoOp;
+    public LifecycleAction WhenEntraDisabled { get; set; } = LifecycleAction.NoOp;
 
-    public LifecycleAction WhenEntraDeleted { get; init; } = LifecycleAction.NoOp;
+    public LifecycleAction WhenEntraDeleted { get; set; } = LifecycleAction.NoOp;
 
-    public LifecycleAction WhenSaltoBlocked { get; init; } = LifecycleAction.NoOp;
+    public LifecycleAction WhenSaltoBlocked { get; set; } = LifecycleAction.NoOp;
 }

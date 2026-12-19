@@ -84,15 +84,46 @@ public sealed class SyncEngine
 
         CanonicalUser? existingSalto = await _salto.GetUserAsync(saltoKey, ct).ConfigureAwait(false);
 
-        if ((direction & SyncDirection.EntraToSalto) != 0)
+        if (entra.Deleted)
         {
-            await SyncEntraToSaltoAsync(report, entra, saltoKey, existingSalto, groupIds, request.DryRun, direction, ct)
-                .ConfigureAwait(false);
+            await ApplyLifecycleAsync(report, entra, saltoKey, deleted: true, request.DryRun, ct).ConfigureAwait(false);
+            return report;
         }
 
-        if ((direction & SyncDirection.SaltoToEntra) != 0 && existingSalto is not null)
+        if (!entra.AccountEnabled)
         {
-            await SyncSaltoToEntraAsync(report, entra, existingSalto, request.DryRun, direction, ct).ConfigureAwait(false);
+            await ApplyLifecycleAsync(report, entra, saltoKey, deleted: false, request.DryRun, ct).ConfigureAwait(false);
+        }
+
+        var mergePlan = ProfileMergeEngine.Plan(report.RunId, entra, existingSalto, _options, direction);
+        await RecordConflictsAsync(mergePlan, ct).ConfigureAwait(false);
+
+        foreach (var conflict in mergePlan.Conflicts)
+        {
+            report.Add(new SyncEntryDetail
+            {
+                EntraObjectId = entra.ObjectId,
+                SaltoKey = saltoKey,
+                FieldPath = conflict.FieldPath,
+                Outcome = SyncActionOutcome.Conflict,
+                OldValue = conflict.SaltoValue,
+                NewValue = conflict.EntraValue,
+                Message = "Conflict queued (ManualQueue).",
+            });
+        }
+
+        var writeSalto = (direction & SyncDirection.EntraToSalto) != 0;
+        var writeEntra = (direction & SyncDirection.SaltoToEntra) != 0;
+
+        if (writeSalto)
+        {
+            await ApplySaltoProfileAsync(
+                report, entra, saltoKey, existingSalto, groupIds, mergePlan, request.DryRun, ct).ConfigureAwait(false);
+        }
+
+        if (writeEntra && existingSalto is not null)
+        {
+            await ApplyEntraProfileAsync(report, entra, existingSalto, mergePlan, request.DryRun, ct).ConfigureAwait(false);
         }
 
         if (!request.DryRun)
@@ -115,6 +146,7 @@ public sealed class SyncEngine
         var report = new SyncReport { DryRun = request.DryRun };
         var direction = request.Direction ?? _options.DefaultDirection;
         var seenSaltoKeys = new HashSet<string>(StringComparer.Ordinal);
+        var seenEntraIds = new HashSet<Guid>();
 
         if (request.UseEntraDelta && (direction & SyncDirection.EntraToSalto) != 0)
         {
@@ -128,6 +160,7 @@ public sealed class SyncEngine
                 var page = await _entra.GetUserChangesAsync(deltaLink, ct).ConfigureAwait(false);
                 foreach (var change in page.Changes)
                 {
+                    seenEntraIds.Add(change.ObjectId);
                     var sub = await SyncUserAsync(new SyncUserRequest
                     {
                         EntraUserSnapshot = change,
@@ -135,12 +168,9 @@ public sealed class SyncEngine
                         Direction = direction,
                     }, ct).ConfigureAwait(false);
                     MergeReports(report, sub);
-                    if (!string.IsNullOrEmpty(change.ObjectId.ToString()))
-                    {
-                        var key = await _correlation.TryGetSaltoKeyAsync(change.ObjectId, ct).ConfigureAwait(false)
-                            ?? ResolveSaltoKey(change.ObjectId);
-                        seenSaltoKeys.Add(key);
-                    }
+                    var key = await _correlation.TryGetSaltoKeyAsync(change.ObjectId, ct).ConfigureAwait(false)
+                        ?? ResolveSaltoKey(change.ObjectId);
+                    seenSaltoKeys.Add(key);
                 }
 
                 deltaLink = page.DeltaLink ?? page.NextLink;
@@ -168,6 +198,7 @@ public sealed class SyncEngine
             await foreach (var entra in _entra.QueryUsersAsync(UserFilterEvaluator.ToFilter(_options), ct)
                                .ConfigureAwait(false))
             {
+                seenEntraIds.Add(entra.ObjectId);
                 var sub = await SyncUserAsync(new SyncUserRequest
                 {
                     EntraUserSnapshot = entra,
@@ -186,7 +217,7 @@ public sealed class SyncEngine
             await foreach (var saltoUser in _salto.ListUsersAsync(UserFilterEvaluator.ToFilter(_options), ct)
                                .ConfigureAwait(false))
             {
-                if (saltoUser.SaltoKey is null || seenSaltoKeys.Contains(saltoUser.SaltoKey))
+                if (saltoUser.SaltoKey is null)
                 {
                     continue;
                 }
@@ -194,15 +225,31 @@ public sealed class SyncEngine
                 var linked = saltoUser.EntraObjectId
                     ?? await _correlation.TryGetEntraObjectIdAsync(saltoUser.SaltoKey, ct).ConfigureAwait(false);
 
-                if (linked is null)
+                if (linked is not null)
                 {
-                    report.UnlinkedSaltoUsers.Add(saltoUser.SaltoKey);
-                    await HandleOrphanAsync(report, saltoUser, request.DryRun, ct).ConfigureAwait(false);
+                    seenSaltoKeys.Add(saltoUser.SaltoKey);
+                    continue;
                 }
+
+                report.UnlinkedSaltoUsers.Add(saltoUser.SaltoKey);
+                await HandleOrphanAsync(report, saltoUser, request.DryRun, ct).ConfigureAwait(false);
             }
         }
 
         return report;
+    }
+
+    private async Task RecordConflictsAsync(ProfileMergePlan plan, CancellationToken ct)
+    {
+        if (_conflicts is null)
+        {
+            return;
+        }
+
+        foreach (var conflict in plan.Conflicts)
+        {
+            await _conflicts.RecordAsync(conflict, ct).ConfigureAwait(false);
+        }
     }
 
     private async Task HandleOrphanAsync(
@@ -226,46 +273,91 @@ public sealed class SyncEngine
                     Message = "Orphan policy: disabled/blocked in Salto.",
                 });
                 break;
-            case OrphanPolicy.ReportOnly:
+
             case OrphanPolicy.ImportToEntra:
+                var upn = saltoUser.Profile.Email
+                    ?? _options.OrphanImportUserPrincipalNameFactory?.Invoke(saltoUser)
+                    ?? (saltoUser.SaltoKey is not null
+                        ? $"{saltoUser.SaltoKey.Replace('/', '_')}@salto-sync.import"
+                        : null);
+
+                if (string.IsNullOrWhiteSpace(upn))
+                {
+                    report.Add(new SyncEntryDetail
+                    {
+                        SaltoKey = saltoUser.SaltoKey,
+                        Outcome = SyncActionOutcome.Failed,
+                        Message = "ImportToEntra: unable to resolve userPrincipalName.",
+                    });
+                    break;
+                }
+
+                if (dryRun)
+                {
+                    report.Add(new SyncEntryDetail
+                    {
+                        SaltoKey = saltoUser.SaltoKey,
+                        Outcome = SyncActionOutcome.Created,
+                        Message = $"Dry-run: would import orphan to Entra as {upn}.",
+                    });
+                    break;
+                }
+
+                var entraId = await _entra.ImportUserAsync(saltoUser.Profile, upn, ct).ConfigureAwait(false);
+                var saltoKey = saltoUser.SaltoKey!;
+                await _correlation.SaveAsync(new CorrelationRecord
+                {
+                    EntraObjectId = entraId,
+                    SaltoKey = saltoKey,
+                    SaltoProduct = _salto.Product,
+                    LastSyncAt = DateTimeOffset.UtcNow,
+                }, ct).ConfigureAwait(false);
+
+                report.Add(new SyncEntryDetail
+                {
+                    EntraObjectId = entraId,
+                    SaltoKey = saltoKey,
+                    Outcome = SyncActionOutcome.Created,
+                    Message = "Orphan imported to Entra.",
+                });
+                break;
+
+            case OrphanPolicy.ReportOnly:
                 report.Add(new SyncEntryDetail
                 {
                     SaltoKey = saltoUser.SaltoKey,
                     Outcome = SyncActionOutcome.Skipped,
-                    Message = $"Orphan Salto user ({_options.OrphanPolicy}).",
+                    Message = "Orphan Salto user (ReportOnly).",
                 });
                 break;
         }
     }
 
-    private async Task SyncEntraToSaltoAsync(
+    private async Task ApplySaltoProfileAsync(
         SyncReport report,
         EntraUserSnapshot entra,
         string saltoKey,
         CanonicalUser? existingSalto,
         IReadOnlyList<Guid> groupIds,
+        ProfileMergePlan mergePlan,
         bool dryRun,
-        SyncDirection direction,
         CancellationToken ct)
     {
-        if (entra.Deleted)
-        {
-            await ApplyLifecycleAsync(report, entra, saltoKey, deleted: true, dryRun, ct).ConfigureAwait(false);
-            return;
-        }
-
-        if (!entra.AccountEnabled)
-        {
-            await ApplyLifecycleAsync(report, entra, saltoKey, deleted: false, dryRun, ct).ConfigureAwait(false);
-        }
-
         var desired = existingSalto ?? new CanonicalUser
         {
             EntraObjectId = entra.ObjectId,
             SaltoKey = saltoKey,
         };
 
-        CanonicalFieldMapper.ApplyEntraProfileToCanonical(desired, entra, _options.FieldMappings, direction);
+        var hasProfileChanges = mergePlan.Fields.Any(f =>
+            f.Winner is FieldMergeWinner.Entra or FieldMergeWinner.Salto);
+
+        if (!hasProfileChanges && !_options.SyncAccess)
+        {
+            return;
+        }
+
+        ProfileMergeEngine.ApplyToCanonical(desired, mergePlan);
         desired.Lifecycle = entra.AccountEnabled ? LifecycleState.Active : LifecycleState.Blocked;
 
         if (_options.SyncAccess)
@@ -284,59 +376,49 @@ public sealed class SyncEngine
                 EntraObjectId = entra.ObjectId,
                 SaltoKey = saltoKey,
                 Outcome = existingSalto is null ? SyncActionOutcome.Created : SyncActionOutcome.Updated,
-                Message = "Dry-run: would upsert user profile/access.",
+                Message = "Dry-run: would upsert Salto profile/access.",
             });
+            return;
         }
-        else
+
+        var write = await _salto.UpsertUserAsync(
+            desired,
+            new SaltoUpsertOptions { IsCreate = existingSalto is null },
+            ct).ConfigureAwait(false);
+
+        if (_options.SyncAccess && desired.Access.Count > 0)
         {
-            var write = await _salto.UpsertUserAsync(
-                desired,
-                new SaltoUpsertOptions { IsCreate = existingSalto is null },
-                ct).ConfigureAwait(false);
-
-            if (_options.SyncAccess && desired.Access.Count > 0)
-            {
-                await _salto.ApplyAccessAsync(write.SaltoKey, desired.Access.ToList(), ct).ConfigureAwait(false);
-            }
-
-            if (_options.SyncPhotos && _salto.Product == SaltoProduct.Nebula)
-            {
-                await SyncPhotoAsync(entra, write.SaltoKey, dryRun: false, ct).ConfigureAwait(false);
-            }
-
-            report.Add(new SyncEntryDetail
-            {
-                EntraObjectId = entra.ObjectId,
-                SaltoKey = write.SaltoKey,
-                Outcome = write.Created ? SyncActionOutcome.Created : SyncActionOutcome.Updated,
-            });
+            await _salto.ApplyAccessAsync(write.SaltoKey, desired.Access.ToList(), ct).ConfigureAwait(false);
         }
+
+        if (_options.SyncPhotos && _salto.Product == SaltoProduct.Nebula)
+        {
+            await SyncPhotoAsync(entra, write.SaltoKey, dryRun: false, ct).ConfigureAwait(false);
+        }
+
+        report.Add(new SyncEntryDetail
+        {
+            EntraObjectId = entra.ObjectId,
+            SaltoKey = write.SaltoKey,
+            Outcome = write.Created ? SyncActionOutcome.Created : SyncActionOutcome.Updated,
+        });
     }
 
-    private async Task SyncSaltoToEntraAsync(
+    private async Task ApplyEntraProfileAsync(
         SyncReport report,
         EntraUserSnapshot entra,
         CanonicalUser salto,
+        ProfileMergePlan mergePlan,
         bool dryRun,
-        SyncDirection direction,
         CancellationToken ct)
     {
-        var patched = new EntraUserSnapshot
-        {
-            ObjectId = entra.ObjectId,
-            Profile = new UserProfile
-            {
-                GivenName = entra.Profile.GivenName,
-                FamilyName = entra.Profile.FamilyName,
-                DisplayName = entra.Profile.DisplayName,
-                Title = entra.Profile.Title,
-                Email = entra.Profile.Email,
-                MobilePhone = entra.Profile.MobilePhone,
-                BusinessPhone = entra.Profile.BusinessPhone,
-            },
-        };
+        var entraPatch = ProfileMergeEngine.BuildEntraPatch(mergePlan, entra.Profile);
+        var changed = !ProfilesEqual(entra.Profile, entraPatch);
 
-        CanonicalFieldMapper.ApplyCanonicalProfileToEntra(patched, salto, _options.FieldMappings, direction);
+        if (!changed)
+        {
+            return;
+        }
 
         if (dryRun)
         {
@@ -350,17 +432,24 @@ public sealed class SyncEngine
             return;
         }
 
-        // Entra write path is host-specific beyond Graph read; integrators extend EntraDirectory adapter.
+        await _entra.UpdateUserProfileAsync(entra.ObjectId, entraPatch, ct).ConfigureAwait(false);
         report.Add(new SyncEntryDetail
         {
             EntraObjectId = entra.ObjectId,
             SaltoKey = salto.SaltoKey,
-            Outcome = SyncActionOutcome.Skipped,
-            Message = "Salto→Entra profile write requires Graph User.ReadWrite scopes in EntraDirectory implementation.",
+            Outcome = SyncActionOutcome.Updated,
+            Message = "Entra profile updated from Salto.",
         });
-
-        await Task.CompletedTask;
     }
+
+    private static bool ProfilesEqual(UserProfile a, UserProfile b) =>
+        a.GivenName == b.GivenName &&
+        a.FamilyName == b.FamilyName &&
+        a.DisplayName == b.DisplayName &&
+        a.Title == b.Title &&
+        a.Email == b.Email &&
+        a.MobilePhone == b.MobilePhone &&
+        a.BusinessPhone == b.BusinessPhone;
 
     private async Task ApplyLifecycleAsync(
         SyncReport report,
@@ -418,11 +507,6 @@ public sealed class SyncEngine
         await using var stream = await _entra.GetUserPhotoAsync(entra.ObjectId, ct).ConfigureAwait(false);
         if (stream is null)
         {
-            if (_options.PhotoMissingPolicy == PhotoMissingPolicy.ClearInSalto && !dryRun)
-            {
-                // Clearing photo would require FieldMask update — left to Nebula adapter extension.
-            }
-
             return;
         }
 

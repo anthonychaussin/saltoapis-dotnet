@@ -1,7 +1,12 @@
 using Community.Salto.Sync.Core.Api;
+using Community.Salto.Sync.Core.Abstractions;
 using Community.Salto.Sync.Core.Configuration;
+using Community.Salto.Sync.Core.Conflicts;
 using Community.Salto.Sync.Core.Engine;
+using Community.Salto.Sync.Core.Persistence;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
 
 namespace Community.Salto.Sync.Core.DependencyInjection;
 
@@ -15,7 +20,13 @@ public static class SyncCoreServiceCollectionExtensions
         ArgumentNullException.ThrowIfNull(configure);
 
         services.AddOptions<EntraSaltoSyncOptions>().Configure(configure);
-        services.AddSingleton<IEntraSaltoSyncService, EntraSaltoSyncService>();
+        services.TryAddSingleton<IEntraSaltoSyncService>(sp => new EntraSaltoSyncService(
+            sp.GetRequiredService<IOptions<EntraSaltoSyncOptions>>(),
+            sp.GetRequiredService<IEntraDirectory>(),
+            sp.GetRequiredService<ISaltoDirectory>(),
+            sp.GetService<ICorrelationProvider>(),
+            sp.GetService<ISyncCheckpointProvider>(),
+            sp.GetService<IConflictStore>()));
         return services;
     }
 }
