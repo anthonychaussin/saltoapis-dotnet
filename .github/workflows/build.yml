@@ -7,6 +7,7 @@ on:
   pull_request:
     branches:
       - master
+  workflow_dispatch:
 
 jobs:
   build:
@@ -22,12 +23,68 @@ jobs:
 
       - name: prepare
         run: make prepare
+
+      - name: Verify Salto Space Kiota client matches OpenAPI pin
+        shell: pwsh
+        run: |
+          ./scripts/Generate-SpaceClient.ps1 -SkipDownload
+          if (git status --porcelain -- src/Community.Saltoapis.Space/Generated src/Community.Saltoapis.Space/openapi) {
+            Write-Error "Salto Space generated client is out of date. Run scripts/Generate-SpaceClient.ps1"
+            git status --porcelain
+            exit 1
+          }
+
       - name: build
         run: make build
       - name: test
         run: make test
-      - name: release
-        if: github.ref == 'refs/heads/master'
+
+      - name: Integration tests (Salto Space)
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        run: make release
+          SALTO_RUN_INTEGRATION_TESTS: "1"
+          SALTO_CLIENT_ID: ${{ secrets.SALTO_CLIENT_ID }}
+          SALTO_CLIENT_SECRET: ${{ secrets.SALTO_CLIENT_SECRET }}
+        run: dotnet test src/Community.Saltoapis.Space.IntegrationTests/Community.Saltoapis.Space.IntegrationTests.csproj -c Release --verbosity normal
+
+  publish:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "11.0.x"
+          include-prerelease: true
+
+      - name: prepare
+        run: make prepare
+      - name: build
+        run: make build
+      - name: pack
+        run: make pack
+      - name: NuGet login (Trusted Publishing OIDC)
+        uses: NuGet/login@v1
+        id: nuget_login
+        with:
+          user: AnthonyChaussin
+      - name: Publish to NuGet.org
+        env:
+          NUGET_AUTH_TOKEN: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
+        run: |
+          shopt -s nullglob
+          packages=(artifacts/nuget/*.nupkg)
+          symbols=(artifacts/nuget/*.snupkg)
+          for pkg in "${packages[@]}"; do
+            echo "Pushing $pkg"
+            dotnet nuget push "$pkg" --api-key "$NUGET_AUTH_TOKEN" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          done
+          for pkg in "${symbols[@]}"; do
+            dotnet nuget push "$pkg" --api-key "$NUGET_AUTH_TOKEN" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          done

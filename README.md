@@ -73,3 +73,40 @@ dotnet add package Community.Saltoapis.Nebula.User.V1
 ```
 
 Remplacez le nom du package par celui dont vous avez besoin (préfixe `Community.Saltoapis.*` ou `Community.Saltoapis.Extended.*`).
+
+## Salto Space REST API
+
+Package [`Community.Saltoapis.Space`](src/Community.Saltoapis.Space) — client REST typé pour **Salto Space** (SHIP), généré avec [Kiota](https://learn.microsoft.com/openapi/kiota/) à partir de l’OpenAPI `v1.json`.
+
+```bash
+dotnet add package Community.Saltoapis.Space
+```
+
+### Authentification (OAuth 2.0 client credentials)
+
+Point d’accès token : `https://identity.saltoidm.app/connect/token`. Le SDK gère l’obtention et le renouvellement du jeton pour chaque requête HTTP.
+
+```csharp
+await using var client = SaltoSpaceClient.CreateWithClientCredentials(clientId, clientSecret);
+
+// Helpers avec pagination (SaltoSpacePageRequest, IAsyncEnumerable)
+var doors = await client.V1.Doors.ListPageAsync(new SaltoSpacePageRequest { MaxCount = 50 });
+await foreach (var door in client.V1.Doors.EnumerateAsync()) { /* ... */ }
+
+// Surface Kiota brute
+var raw = await client.V1.Doors.ListRawAsync(new SaltoSpacePageRequest { MaxCount = 50 });
+```
+
+### Injection de dépendances
+
+```csharp
+services.AddSaltoSpace(configuration.GetSection("SaltoSpace"));
+```
+
+### Régénérer le client Kiota
+
+```powershell
+./scripts/Generate-SpaceClient.ps1
+```
+
+Le spec est versionné dans `src/Community.Saltoapis.Space/openapi/v1.json`. La CI vérifie que le dossier `Generated` est à jour.
