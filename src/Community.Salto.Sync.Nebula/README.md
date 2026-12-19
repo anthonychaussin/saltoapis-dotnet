@@ -2,4 +2,4 @@
 
 Adaptateur `ISaltoDirectory` pour Salto Nebula (photos via `FilesResource`).
 
-Publication NuGet : gated.
+Publié sur [nuget.org](https://www.nuget.org/packages/Community.Salto.Sync.Nebula).
