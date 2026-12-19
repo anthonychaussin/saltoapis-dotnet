@@ -143,6 +143,9 @@ La CI vérifie que les dossiers `Generated` sous `src-extended/Community.Salto.E
 
 Synchronisation **on-demand** Microsoft Entra ID (Graph) vers Salto Space ou Nebula — voir [`Community.Salto.Sync`](src/Community.Salto.Sync/README.md).
 
+- **Integrator guide:** [`docs/entra-salto-sync-integration.md`](docs/entra-salto-sync-integration.md)
+- **Console sample:** [`samples/Community.Salto.Sync.Console`](samples/Community.Salto.Sync.Console/README.md)
+
 ```bash
 dotnet add package Community.Salto.Sync
 ```

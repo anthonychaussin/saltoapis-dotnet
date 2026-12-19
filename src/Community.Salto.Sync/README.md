@@ -2,6 +2,9 @@
 
 Bibliothèque .NET **on-demand** pour synchroniser **Microsoft Entra ID** (Graph) avec **Salto Space** ou **Salto Nebula**.
 
+**Integrator guide (English):** [`docs/entra-salto-sync-integration.md`](../../docs/entra-salto-sync-integration.md) — configuration, env vars, console sample, sandbox tests.  
+**Console sample:** [`samples/Community.Salto.Sync.Console`](../../samples/Community.Salto.Sync.Console/README.md).
+
 ## Positionnement
 
 | Inclus | Exclu à vie |
@@ -208,14 +211,10 @@ La bibliothèque **ne** fournit pas d'endpoint SCIM ; elle synchronise uniquemen
 
 ## Tests d'intégration sandbox (opt-in)
 
-Projet `Community.Salto.Sync.IntegrationTests` — exclu de `make test` par défaut.
-
-| Variable | Effet |
-|----------|--------|
-| *(absente)* | tests placeholder passent sans appeler Salto/Entra |
-| `SALTO_RUN_INTEGRATION_TESTS=1` | opt-in explicite ; scénarios sandbox à brancher localement (secrets Entra + Salto) |
+Projet `Community.Salto.Sync.IntegrationTests` — exclu de `make test` par défaut. Variables et scénarios : [`docs/entra-salto-sync-integration.md`](../../docs/entra-salto-sync-integration.md#sandbox-integration-tests-opt-in).
 
 ```bash
 export SALTO_RUN_INTEGRATION_TESTS=1
+# ENTRA_TENANT_ID, ENTRA_CLIENT_ID, ENTRA_CLIENT_SECRET, SALTO_CLIENT_ID, SALTO_CLIENT_SECRET, …
 dotnet test src/Community.Salto.Sync.IntegrationTests/Community.Salto.Sync.IntegrationTests.csproj -c Release
 ```
