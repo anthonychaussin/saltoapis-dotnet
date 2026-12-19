@@ -1,0 +1,3147 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Salto Space API",
+    "description": "REST API for managing SALTO Space access control entities (users, doors, zones, access levels and mobile keys) through the SALTO Host Interface Protocol (SHIP).",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "https://space.api.saltoidm.app/"
+    }
+  ],
+  "paths": {
+    "/api/v1/AccessLevels/{id}": {
+      "get": {
+        "tags": [
+          "AccessLevels"
+        ],
+        "summary": "Get a single access level by its external group ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External group ID (`ExtGroupId`) of the access level to retrieve.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfSaltoAccessLevel"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "AccessLevels"
+        ],
+        "summary": "Update an existing access level.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External group ID (`ExtGroupId`) of the access level to update.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The new access level data.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoAccessLevel"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoAccessLevel"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoAccessLevel"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoAccessLevel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBase"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "AccessLevels"
+        ],
+        "summary": "Delete an access level.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External group ID (`ExtGroupId`) of the access level to delete.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBase"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/AccessLevels": {
+      "get": {
+        "tags": [
+          "AccessLevels"
+        ],
+        "summary": "Get all access levels.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfIEnumerableOfSaltoAccessLevel"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "AccessLevels"
+        ],
+        "summary": "Create a new access level.",
+        "requestBody": {
+          "description": "The access level to create.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoAccessLevel"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoAccessLevel"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoAccessLevel"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoAccessLevel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfstring"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/AccessLevels/Filtered": {
+      "get": {
+        "tags": [
+          "AccessLevels"
+        ],
+        "summary": "Get a page of access levels, optionally starting after a given group ID.",
+        "parameters": [
+          {
+            "name": "maxCount",
+            "in": "query",
+            "description": "Maximum number of access levels to return.",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "startingFromExtGroupId",
+            "in": "query",
+            "description": "External group ID to start after; omit to start from the beginning.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfIEnumerableOfSaltoAccessLevel"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Doors/{id}": {
+      "get": {
+        "tags": [
+          "Doors"
+        ],
+        "summary": "Get a single door by its external door ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External door ID (`ExtDoorId`) of the door to retrieve.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfSaltoDoor"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Doors"
+        ],
+        "summary": "Update an existing door.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External door ID (`ExtDoorId`) of the door to update.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The new door data.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoDoor"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoDoor"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoDoor"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoDoor"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBase"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Doors"
+        ],
+        "summary": "Delete a door.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External door ID (`ExtDoorId`) of the door to delete.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBase"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Doors": {
+      "get": {
+        "tags": [
+          "Doors"
+        ],
+        "summary": "Get all doors.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfIEnumerableOfSaltoDoor"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Doors"
+        ],
+        "summary": "Create a new door.",
+        "requestBody": {
+          "description": "The door to create.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoDoor"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoDoor"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoDoor"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoDoor"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfstring"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Doors/Filtered": {
+      "get": {
+        "tags": [
+          "Doors"
+        ],
+        "summary": "Get a page of doors, optionally starting after a given door ID.",
+        "parameters": [
+          {
+            "name": "maxCount",
+            "in": "query",
+            "description": "Maximum number of doors to return.",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "startingFromExtDoorId",
+            "in": "query",
+            "description": "External door ID to start after; omit to start from the beginning.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfIEnumerableOfSaltoDoor"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Doors/OnlineDoorOpen/{id}": {
+      "get": {
+        "tags": [
+          "Doors"
+        ],
+        "summary": "Remotely open an online door.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External door ID (`ExtDoorId`) of the online door to open.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfIEnumerableOfDoorOpenStatus"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Encoders": {
+      "get": {
+        "tags": [
+          "Encoders"
+        ],
+        "summary": "List the encoders configured in SALTO Space.",
+        "parameters": [
+          {
+            "name": "maxRows",
+            "in": "query",
+            "description": "Maximum number of encoders to return.",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfIEnumerableOfSaltoEncoder"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Keys/AssignNewKey": {
+      "post": {
+        "tags": [
+          "Keys"
+        ],
+        "summary": "Assign a new key to a user at an encoder. The user presents a card at the encoder, which is written with the user's current access. Returns the card's ROM code when requested.",
+        "requestBody": {
+          "description": "The user, encoder, and options for the operation.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoKeyRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoKeyRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoKeyRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfSaltoKeyResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Keys/UpdateCurrentKey": {
+      "post": {
+        "tags": [
+          "Keys"
+        ],
+        "summary": "Update a user's current key at an encoder, rewriting the presented card with the user's latest access.",
+        "requestBody": {
+          "description": "The user, encoder, and options for the operation.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoKeyRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoKeyRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoKeyRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfSaltoKeyResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Keys/CancelKey": {
+      "post": {
+        "tags": [
+          "Keys"
+        ],
+        "summary": "Cancel a user's key so it can no longer open any access point. This cancels the user's key regardless of medium (physical or mobile); it is the same underlying operation as MobileKeys/CancelUserKey.",
+        "parameters": [
+          {
+            "name": "extUserId",
+            "in": "query",
+            "description": "External user ID (`ExtUserId`) of the user whose key is cancelled.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBase"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/MobileKeys/AssignUserMobileKeySdk": {
+      "put": {
+        "tags": [
+          "MobileKeys"
+        ],
+        "summary": "Issue a mobile key to an existing user and deliver it to the device via the JustIN Mobile SDK.",
+        "parameters": [
+          {
+            "name": "mobilePhonedId",
+            "in": "query",
+            "description": "Unique identifier of the target device that will receive the key.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "extUserId",
+            "in": "query",
+            "description": "External user ID (`ExtUserId`) of the user the key is issued to.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dataType",
+            "in": "query",
+            "description": "Type of mobile binary image to produce (per the SHIP SDK; typically 0).",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfMobileKey"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/MobileKeys/AssignUserMobileKey": {
+      "put": {
+        "tags": [
+          "MobileKeys"
+        ],
+        "summary": "Assign a new mobile key to an existing user, delivered through the JustIN cloud to the phone number on that user. The user must have MobileAppType = JustIN Mobile and a populated PhoneNumber.",
+        "parameters": [
+          {
+            "name": "extUserId",
+            "in": "query",
+            "description": "External user ID (`ExtUserId`) of the user the key is issued to.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfstring"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/MobileKeys/CancelUserKey": {
+      "put": {
+        "tags": [
+          "MobileKeys"
+        ],
+        "summary": "Cancel (revoke) the key previously assigned to a user. The key can then no longer open any access point. This cancels the user's key regardless of medium (physical or mobile); it is the same underlying operation as Keys/CancelKey.",
+        "parameters": [
+          {
+            "name": "extUserId",
+            "in": "query",
+            "description": "External user ID (`ExtUserId`) of the user whose key is cancelled.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/MobileKeys/AssignNonUserMobileKey": {
+      "post": {
+        "tags": [
+          "MobileKeys"
+        ],
+        "summary": "Issue a mobile key not tied to a Space user, delivered to the given phone number through the JustIN cloud.",
+        "parameters": [
+          {
+            "name": "phoneNumber",
+            "in": "query",
+            "description": "Phone number of the device running JustIN Mobile; international format (\"+\" then digits). One key per number.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "keyId",
+            "in": "query",
+            "description": "Identity/name of the key, used for the audit trail and for later cancellation. Up to 32 characters.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "returnKeyId",
+            "in": "query",
+            "description": "Whether the key ID should be echoed back in the response.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Access permissions and attributes to write into the key.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoKeyData"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoKeyData"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoKeyData"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoKeyData"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfstring"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/MobileKeys/CancelMobileKey": {
+      "put": {
+        "tags": [
+          "MobileKeys"
+        ],
+        "summary": "Cancel a non-user mobile key by its key ID. The key can then no longer open any access point.",
+        "parameters": [
+          {
+            "name": "keyId",
+            "in": "query",
+            "description": "Identity of the non-user mobile key to cancel.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/MobileKeys/DecipherJustInMobileSdkAuditTrail": {
+      "post": {
+        "tags": [
+          "MobileKeys"
+        ],
+        "summary": "Decipher audit trail data captured by the JustIN Mobile SDK when a device opened a lock over BLE. SALTO Space decrypts the data and persists the resulting event to its own database, enabling real-time audit of these locks through 3rd-party apps.",
+        "requestBody": {
+          "description": "The ciphered audit trail data and how the door/user should be identified.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoJustInAuditTrailRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoJustInAuditTrailRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoJustInAuditTrailRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoJustInAuditTrailRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfSaltoJustInAuditEvent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Users/{id}": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get a single user by its external user ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External user ID (`ExtUserId`) of the user to retrieve.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfSaltoUser"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Update an existing user.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External user ID (`ExtUserId`) of the user to update.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The new user data.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoUser"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoUser"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoUser"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoUser"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBase"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Delete a user.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External user ID (`ExtUserId`) of the user to delete.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBase"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Users": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get all users.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfIEnumerableOfSaltoUser"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Create a new user.",
+        "requestBody": {
+          "description": "The user to create.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoUser"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoUser"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoUser"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoUser"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfstring"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Users/Filtered": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get a page of users, optionally starting after a given user ID.",
+        "parameters": [
+          {
+            "name": "maxCount",
+            "in": "query",
+            "description": "Maximum number of users to return.",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "startingFromExtUserId",
+            "in": "query",
+            "description": "External user ID to start after; omit to start from the beginning.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfIEnumerableOfSaltoUser"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Zones/{id}": {
+      "get": {
+        "tags": [
+          "Zones"
+        ],
+        "summary": "Get a single zone by its external zone ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External zone ID (`ExtZoneId`) of the zone to retrieve.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfSaltoZone"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Zones"
+        ],
+        "summary": "Update an existing zone.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External zone ID (`ExtZoneId`) of the zone to update.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The new zone data.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoZone"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoZone"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoZone"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoZone"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBase"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Zones"
+        ],
+        "summary": "Delete a zone.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External zone ID (`ExtZoneId`) of the zone to delete.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseBase"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Zones": {
+      "get": {
+        "tags": [
+          "Zones"
+        ],
+        "summary": "Get all zones.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfIEnumerableOfSaltoZone"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Zones"
+        ],
+        "summary": "Create a new zone.",
+        "requestBody": {
+          "description": "The zone to create.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoZone"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoZone"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoZone"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaltoZone"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfstring"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Zones/Filtered": {
+      "get": {
+        "tags": [
+          "Zones"
+        ],
+        "summary": "Get a page of zones, optionally starting after a given zone ID.",
+        "parameters": [
+          {
+            "name": "maxCount",
+            "in": "query",
+            "description": "Maximum number of zones to return.",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "startingFromExtZoneId",
+            "in": "query",
+            "description": "External zone ID to start after; omit to start from the beginning.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseOfIEnumerableOfSaltoZone"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccessPoint": {
+        "type": "object",
+        "properties": {
+          "accessType": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "accessID": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "AccessRight": {
+        "type": "object",
+        "properties": {
+          "accessPoints": {
+            "$ref": "#/components/schemas/AccessPoint"
+          },
+          "timezones": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/TimePeriod"
+            }
+          }
+        }
+      },
+      "DoorOpenStatus": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "doorID": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errorMessage": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "MobileKey": {
+        "type": "object",
+        "properties": {
+          "extUserId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "mobilePhoneId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "dataType": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "binaryData": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "installationId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "Period": {
+        "type": "object",
+        "properties": {
+          "endDate": {
+            "$ref": "#/components/schemas/ShipDateTime"
+          },
+          "startDate": {
+            "$ref": "#/components/schemas/ShipDateTime"
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseBase": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfIEnumerableOfDoorOpenStatus": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/DoorOpenStatus"
+            }
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfIEnumerableOfSaltoAccessLevel": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SaltoAccessLevel"
+            }
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfIEnumerableOfSaltoDoor": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SaltoDoor"
+            }
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfIEnumerableOfSaltoEncoder": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SaltoEncoder"
+            }
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfIEnumerableOfSaltoUser": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SaltoUser"
+            }
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfIEnumerableOfSaltoZone": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SaltoZone"
+            }
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfMobileKey": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MobileKey"
+              }
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfSaltoAccessLevel": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SaltoAccessLevel"
+              }
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfSaltoDoor": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SaltoDoor"
+              }
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfSaltoJustInAuditEvent": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SaltoJustInAuditEvent"
+              }
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfSaltoKeyResult": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SaltoKeyResult"
+              }
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfSaltoUser": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SaltoUser"
+              }
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfSaltoZone": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SaltoZone"
+              }
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ResponseOfstring": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "SaltoAccessLevel": {
+        "type": "object",
+        "properties": {
+          "extGroupId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Unique ID of the access level. Cannot be modified once it has been created. Alphanumeric, up to 32 characters."
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Access-level name. Must be unique across access levels. Alphanumeric, up to 100 characters."
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Free-text description of the access level. Alphanumeric, up to 100 characters."
+          },
+          "doors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SaltoAssignedDoor"
+            },
+            "description": "The doors that members of this access level are allowed to open."
+          }
+        },
+        "description": "A SALTO Space access level (SHIP \"group\"): a named set of door access permissions that can be\nassigned to users. Members of the group inherit the right to open every door it lists."
+      },
+      "SaltoAccessPeriod": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "description": "Start date/time of the interval.",
+            "format": "date-time"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "End date/time of the interval.",
+            "format": "date-time"
+          }
+        },
+        "description": "A date interval during which an access permission is valid."
+      },
+      "SaltoAssignedDoor": {
+        "type": "object",
+        "properties": {
+          "extDoorId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Unique ID of the referenced door. Alphanumeric, up to 32 characters."
+          }
+        },
+        "description": "A reference to a SALTO Space door by its unique ID, used in zone and access-level door lists."
+      },
+      "SaltoDoor": {
+        "type": "object",
+        "properties": {
+          "antiPassBackEnabled": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Activates antipassback, preventing a cardholder from re-entering without first leaving. (0 = off, 1 = on)",
+            "format": "int32"
+          },
+          "auditOnKeys": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Whether opening/audit events are also written to the card's memory (standalone locks only). (0 = off, 1 = on)",
+            "format": "int32"
+          },
+          "automaticChangesTableId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When `OpeningMode` is \"automatic changes\", the ID of the automatic-changes table to apply."
+          },
+          "batteryStatus": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Current battery level, from 0 (empty) to 100 (full), or -1 if unknown. Read-only.",
+            "format": "int32"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Free-text description for the door. Alphanumeric, up to 54 characters."
+          },
+          "doorFunctions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The functions the door belongs to."
+          },
+          "doorLocations": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The locations the door belongs to."
+          },
+          "doorZones": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The zones the door belongs to."
+          },
+          "extDoorId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Unique ID of the door. Cannot be modified once the door has been created. Alphanumeric, up to 32 characters."
+          },
+          "gpf1": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "General purpose field #1; may hold any alphanumeric data. Up to 32 characters."
+          },
+          "gpf2": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "General purpose field #2; may hold any alphanumeric data. Up to 32 characters."
+          },
+          "keypadCode": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "PIN code typed on the keypad to open the door. Only meaningful for keypad opening modes. Up to 8 characters."
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Door/lock name. Must be unique; two doors cannot share the same name. Alphanumeric, up to 32 characters."
+          },
+          "openingMode": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "How the door operates. Common values: 0 = Standard, 1 = Office, 2 = Timed Office, 3 = Automatic Opening,\n4 = Toggle, 5 = Timed Toggle, 6 = Keypad Only, 8 = Key+PIN, 12 = Automatic Changes, 13 = Exit Leaves Open.",
+            "format": "int32"
+          },
+          "openTime": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Seconds the door stays open after a valid card is presented before re-locking. Default 4.",
+            "format": "int32"
+          },
+          "openTimeAda": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Extended open time, in seconds, applied to ADA (disabled) users. Default 10.",
+            "format": "int32"
+          },
+          "outwardAntiPassBack": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Antipassback access direction: 1 = outward, 0 = inward.",
+            "format": "int32"
+          },
+          "timedPeriodsTableId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When `OpeningMode` is a timed mode (other than automatic changes), the ID of the timed-periods table."
+          },
+          "updateRequired": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Whether the lock must be reprogrammed because a firmware parameter changed. Read-only. (0 = no, 1 = yes)",
+            "format": "int32"
+          },
+          "extPartitionID": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ID of the partition the door belongs to. Alphanumeric, up to 32 characters."
+          },
+          "connectionType": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The type of connection the lock uses within the installation. Read-only. Returned as a string holding an\ninteger code: \"0\" = standalone (not connected to the SALTO network), \"1\" = wired (connected via Ethernet\ncable), \"2\" = wireless (connected via Bluetooth or similar wireless technology).\nNull when the connected SALTO Space does not report the field."
+          }
+        },
+        "description": "A SALTO Space door — a lock, be it standalone or online — and its configuration."
+      },
+      "SaltoEncoder": {
+        "type": "object",
+        "properties": {
+          "encoderId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Unique identifier of the encoder."
+          },
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The encoder type/model."
+          },
+          "ipAddress": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The encoder's IP address."
+          }
+        },
+        "description": "A SALTO encoder device used to read and write physical user keys (cards)."
+      },
+      "SaltoJustInAuditEvent": {
+        "type": "object",
+        "properties": {
+          "eventDateTime": {
+            "type": "string",
+            "description": "Date/time when the event was produced.",
+            "format": "date-time"
+          },
+          "operation": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Code of the event (opening, rejection, etc.). See the SHIP operation-code reference for the value range.",
+            "format": "int32"
+          },
+          "operationDescription": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "A human-readable description of the operation, in English."
+          },
+          "isExit": {
+            "type": "boolean",
+            "description": "Whether the event was produced at the exit reader (`true`) rather than the entry reader (`false`)."
+          },
+          "doorId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ID of the door where the event was produced (door name or ExtDoorId, per the request's ShowDoorIdAs)."
+          },
+          "userId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ID of the user who produced the event (user name or ExtUserId, per the request's ShowUserIdAs)."
+          },
+          "doorBatteryStatus": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Battery level of the lock at the time of the event: 0 = normal, 1 = low, 2 = very low.",
+            "format": "int32"
+          }
+        },
+        "description": "A single deciphered JustIN Mobile SDK audit trail event, produced when a device opened a lock over BLE and\ndecoded via `DecipherJustINMobileSDKAuditTrailData`. SALTO Space also persists these events to its own\ndatabase as a side effect of the decipher call."
+      },
+      "SaltoJustInAuditTrailRequest": {
+        "type": "object",
+        "properties": {
+          "auditTrailData": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The ciphered audit trail data returned by the JustIN Mobile SDK. Required."
+          },
+          "showUserIdAs": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "How the user is identified in the response. 0 = user name (default), 1 = ExtUserId.",
+            "format": "int32"
+          },
+          "showDoorIdAs": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "How the door is identified in the response. 0 = door name (default), 1 = ExtDoorId.",
+            "format": "int32"
+          }
+        },
+        "description": "Request body for deciphering JustIN Mobile SDK audit trail data."
+      },
+      "SaltoKeyData": {
+        "type": "object",
+        "properties": {
+          "generalPeriod": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "office": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "auditOpenings": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "accessRights": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AccessRight"
+            }
+          }
+        }
+      },
+      "SaltoKeyRequest": {
+        "type": "object",
+        "properties": {
+          "extUserId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "External user ID (`ExtUserId`) of the user whose key is assigned or updated."
+          },
+          "encoderId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Identifier of the encoder that will write the card."
+          },
+          "timeoutSeconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Seconds to wait for a card to be presented at the encoder before the operation times out.",
+            "format": "int32"
+          },
+          "returnRomCode": {
+            "type": "boolean",
+            "description": "Whether the card's ROM code should be returned in the response."
+          },
+          "skipKeyRemoval": {
+            "type": "boolean",
+            "description": "Whether to skip the key-removal step at the end of the operation."
+          }
+        },
+        "description": "Request body for assigning or updating a user's physical key (card) at an encoder."
+      },
+      "SaltoKeyResult": {
+        "type": "object",
+        "properties": {
+          "extUserId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "External user ID (`ExtUserId`) of the user the key belongs to."
+          },
+          "romCode": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ROM code of the written card. Populated when `ReturnRomCode` was requested."
+          }
+        },
+        "description": "Result of assigning or updating a user's physical key (card) at an encoder."
+      },
+      "SaltoUser": {
+        "type": "object",
+        "properties": {
+          "autoKeyRomCode": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Serial number (SALTO format) of the key auto-issued when the user presents at an online updater. Must be unique."
+          },
+          "currentRomCode": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Serial number of the card the cardholder is currently using; empty when no key has been issued. Read-only."
+          },
+          "extUserId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The user's unique external ID. Must be unique across the whole Space database. Alphanumeric, up to 128 characters."
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Title of the cardholder, shown in GUI applications and reports. Alphanumeric, up to 10 characters."
+          },
+          "firstName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "First name of the cardholder. Alphanumeric, up to 40 characters."
+          },
+          "lastName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Last name of the cardholder. Alphanumeric, up to 50 characters."
+          },
+          "pinEnabled": {
+            "type": "boolean",
+            "description": "Whether a customised PIN code (`PinCode`) is written on the user's key."
+          },
+          "pinCode": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Customised PIN code written on the key, typed on a keypad to access certain doors. Up to 8 characters."
+          },
+          "authorizationCodeList": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Authorization codes (identity values) uniquely assigned to the user. Each code up to 64 characters."
+          },
+          "gpf1": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "General purpose field #1; may hold any alphanumeric data. Up to 100 characters."
+          },
+          "gpf2": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "General purpose field #2; may hold any alphanumeric data. Up to 40 characters."
+          },
+          "gpf3": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "General purpose field #3; may hold any alphanumeric data. Up to 40 characters."
+          },
+          "gpf4": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "General purpose field #4; may hold any alphanumeric data. Up to 40 characters."
+          },
+          "gpf5": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "General purpose field #5; may hold any alphanumeric data. Up to 40 characters."
+          },
+          "userActivation": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Start date/time of the user's data and access permissions. Defaults to the current date.",
+            "format": "date-time"
+          },
+          "userActivationString": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "String representation of `UserActivation`."
+          },
+          "isBanned": {
+            "type": "boolean",
+            "description": "Whether the cardholder is in banned mode (access permissions are removed at update readers)."
+          },
+          "userExpiration": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Long-term expiration date of the user's data and access permissions; issued keys never outlast it.",
+            "format": "date-time"
+          },
+          "userExpirationString": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "String representation of `UserExpiration`."
+          },
+          "userExpirationEnabled": {
+            "type": "boolean",
+            "description": "Whether the user expires (`true`) or lasts indefinitely (`false`)."
+          },
+          "userExpirationEnabledString": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "String/integer representation of `UserExpirationEnabled`.",
+            "format": "int32"
+          },
+          "currentKeyStatus": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Status of the user's current key. Read-only. 0 = not applicable, 1 = no update required,\n2 = update recommended, 3 = update required, 4 = re-edition required, 5 = key expired, 6 = pending activation.",
+            "format": "int32"
+          },
+          "zoneAccessRights": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/UserZone"
+            },
+            "description": "The zones the user is allowed to open, each with its access timezones."
+          },
+          "groupMembership": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/UserGroup"
+            },
+            "description": "The groups (access levels) the user belongs to, inheriting their access permissions."
+          },
+          "accessDoors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SaltoUserDoor"
+            },
+            "description": "The doors the user is allowed to open, each with its access timezones."
+          },
+          "overridePrivacy": {
+            "type": "boolean",
+            "description": "Whether the user's card can override door privacy (hotel) mode."
+          },
+          "phoneNumber": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Phone number of the device running the mobile app, where the key is sent. Meaningful only when `MobileAppType` is not 0. Up to 50 characters."
+          },
+          "mobileAppType": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Mobile app type for the cardholder: 0 = none, 1 = JustIN mSVN, 2 = JustIN Mobile, 3 = third-party app using the JustIN SDK.",
+            "format": "int32"
+          },
+          "keyRevalidationEnabled": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Whether keys use a short-term expiration distinct from the user expiration. (0 = off, 1 = on)",
+            "format": "int32"
+          },
+          "keyRevalidationPeriod": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Period used to calculate key expiration when keys are revalidated. Unit given by `KeyRevalidationPeriodUnit`.",
+            "format": "int32"
+          },
+          "keyRevalidationPeriodUnit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Time unit for `KeyRevalidationPeriod`: 0 = days, 1 = hours.",
+            "format": "int32"
+          },
+          "extendedOpeningTimeEnabled": {
+            "type": "boolean",
+            "description": "Extended opening time for disabled people; when enabled, doors stay open longer for this user."
+          },
+          "overrideLockdown": {
+            "type": "boolean",
+            "description": "Whether the user's cards can open doors that are in lockdown mode."
+          },
+          "lockdownEnabled": {
+            "type": "boolean",
+            "description": "Whether the cardholder is allowed to put doors into lockdown mode."
+          },
+          "officeEnabled": {
+            "type": "boolean",
+            "description": "Whether the cardholder is allowed to put a door into office mode (permanently open)."
+          },
+          "antipassbackEnabled": {
+            "type": "boolean",
+            "description": "Whether antipassback functionality is active within the user's card."
+          },
+          "auditorInKeyEnabled": {
+            "type": "boolean",
+            "description": "Whether opening events are stored in the user's key (audit trail on key)."
+          },
+          "keyIsCancellableThroughBlacklist": {
+            "type": "boolean",
+            "description": "Whether the issued key can be cancelled through the denylist at both offline and online locks."
+          },
+          "extPartitionID": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ID of the partition the cardholder belongs to. Alphanumeric, up to 32 characters."
+          }
+        },
+        "description": "A SALTO Space cardholder: a person to whom access permissions and a key are assigned."
+      },
+      "SaltoUserDoor": {
+        "type": "object",
+        "properties": {
+          "extDoorId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Unique ID of the door the user is allowed to open. Alphanumeric, up to 32 characters."
+          },
+          "timezoneTableId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ID of the timetable restricting when the permission applies: `\"-1\"` = never active, `\"0\"` = always\nactive regardless of time or day type, `\"1\"` or higher = ID of the timezone table to apply."
+          },
+          "usePeriod": {
+            "type": "boolean",
+            "description": "Whether the permission is restricted to the date interval in `Period`. When `false`, the permission\nis valid for as long as the key holding it is valid and `Period` has no effect."
+          },
+          "period": {
+            "description": "Date interval during which the permission is valid. Only meaningful when `UsePeriod` is `true`.",
+            "$ref": "#/components/schemas/SaltoAccessPeriod"
+          }
+        },
+        "description": "A permission granting a user access to one specific door, optionally restricted to a timetable and a date\ninterval. Only one permission can exist per user and door."
+      },
+      "SaltoZone": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Free-text description for the zone. Alphanumeric, up to 100 characters."
+          },
+          "extZoneId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Unique ID of the zone. Cannot be modified once the zone has been created."
+          },
+          "freeAssignmentGroup": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "The \"free assignment\" group the zone belongs to. Only meaningful when\n`IsFreeAssignment` is enabled. Read-only; any value sent is ignored.",
+            "format": "int32"
+          },
+          "isFreeAssignment": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Whether the zone includes free-assignment lockers. Read-only; any value sent is ignored.",
+            "format": "int32"
+          },
+          "isLow": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Whether the zone is a \"low\" zone (firmware memory). Once set, it cannot be changed.",
+            "format": "int32"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zone name. Must be unique; two zones cannot share the same name. Alphanumeric, up to 34 characters."
+          },
+          "doors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SaltoAssignedDoor"
+            },
+            "description": "The doors that make up the zone."
+          },
+          "extPartitionID": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ID of the partition the zone belongs to. Alphanumeric, up to 32 characters."
+          }
+        },
+        "description": "A SALTO Space zone: a named set of doors. Granting a user access to a zone grants access to\nevery door it contains, which saves card memory and simplifies permission management."
+      },
+      "ShipBoolean": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ShipDateTime": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TimePeriod": {
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "pattern": "^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": "string"
+          },
+          "startTimeString": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "endTime": {
+            "pattern": "^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": "string"
+          },
+          "endTimeString": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "UserGroup": {
+        "type": "object",
+        "properties": {
+          "extUserID": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "extGroupID": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "period": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "usePeriod": {
+            "$ref": "#/components/schemas/ShipBoolean"
+          },
+          "usePeriodString": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "UserZone": {
+        "type": "object",
+        "properties": {
+          "extUserID": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "extZoneID": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "period": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "timezoneTableId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "usePeriod": {
+            "type": "boolean"
+          },
+          "usePeriodString": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2": {
+        "type": "oauth2",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://identity.saltoidm.app/connect/token",
+            "scopes": {
+              "Bluefield.Apis.SaltoSpace.Api": "Access to Salto Space API"
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2": [
+        "Bluefield.Apis.SaltoSpace.Api"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "AccessLevels"
+    },
+    {
+      "name": "Doors"
+    },
+    {
+      "name": "Encoders"
+    },
+    {
+      "name": "Keys"
+    },
+    {
+      "name": "MobileKeys"
+    },
+    {
+      "name": "Users"
+    },
+    {
+      "name": "Zones"
+    }
+  ]
+}
