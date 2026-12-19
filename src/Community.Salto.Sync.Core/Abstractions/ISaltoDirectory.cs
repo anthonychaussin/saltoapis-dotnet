@@ -37,4 +37,6 @@ public interface ISaltoDirectory
     Task DeleteUserAsync(string saltoKey, CancellationToken ct);
 
     Task UploadPhotoAsync(string saltoKey, PhotoPayload photo, CancellationToken ct);
+
+    Task ClearPhotoAsync(string saltoKey, CancellationToken ct);
 }

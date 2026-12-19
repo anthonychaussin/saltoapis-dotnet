@@ -112,6 +112,13 @@ public sealed class NebulaSaltoDirectory : ISaltoDirectory
         return _client.V1.Users.DeleteAsync(name, ct);
     }
 
+    public async Task ClearPhotoAsync(string saltoKey, CancellationToken ct)
+    {
+        var name = saltoKey.Contains('/') ? saltoKey : $"{_parent}/users/{saltoKey}";
+        var user = new NebulaUser { Name = name, Photo = string.Empty };
+        await _client.V1.Users.UpdateAsync(user, ["photo"], ct).ConfigureAwait(false);
+    }
+
     public async Task UploadPhotoAsync(string saltoKey, PhotoPayload photo, CancellationToken ct)
     {
         var fileName = await _client.V1.Files.UploadAsync(photo.Content, photo.ContentType, ct).ConfigureAwait(false);

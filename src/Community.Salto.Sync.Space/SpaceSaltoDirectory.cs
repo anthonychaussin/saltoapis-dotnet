@@ -86,6 +86,9 @@ public sealed class SpaceSaltoDirectory : ISaltoDirectory
     public Task UploadPhotoAsync(string saltoKey, PhotoPayload photo, CancellationToken ct) =>
         throw new NotSupportedException("Salto Space photo sync is out of scope for this SDK.");
 
+    public Task ClearPhotoAsync(string saltoKey, CancellationToken ct) =>
+        throw new NotSupportedException("Salto Space photo sync is out of scope for this SDK.");
+
     private static void MergeProfile(CanonicalUser desired, SaltoUser target)
     {
         target.FirstName = desired.Profile.GivenName;

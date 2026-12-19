@@ -507,6 +507,11 @@ public sealed class SyncEngine
         await using var stream = await _entra.GetUserPhotoAsync(entra.ObjectId, ct).ConfigureAwait(false);
         if (stream is null)
         {
+            if (_options.PhotoMissingPolicy == PhotoMissingPolicy.ClearInSalto)
+            {
+                await _salto.ClearPhotoAsync(saltoKey, ct).ConfigureAwait(false);
+            }
+
             return;
         }
 
