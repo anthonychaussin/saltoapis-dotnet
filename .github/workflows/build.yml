@@ -28,7 +28,7 @@ jobs:
         shell: pwsh
         run: |
           ./scripts/Generate-SpaceClient.ps1 -SkipDownload
-          if (git status --porcelain -- src/Community.Saltoapis.Space/Generated src/Community.Saltoapis.Space/openapi) {
+          if (git status --porcelain -- src/Community.Salto.Space/Generated src/Community.Salto.Space/openapi) {
             Write-Error "Salto Space generated client is out of date. Run scripts/Generate-SpaceClient.ps1"
             git status --porcelain
             exit 1
@@ -38,7 +38,7 @@ jobs:
         shell: pwsh
         run: |
           ./scripts/Generate-SpaceExtendedClients.ps1 -SkipDownload
-          if (git status --porcelain -- "src-extended/Community.Saltoapis.Extended.Space.*/Generated") {
+          if (git status --porcelain -- "src-extended/Community.Salto.Extended.Space.*/Generated") {
             Write-Error "Salto Space Extended generated clients are out of date. Run scripts/Generate-SpaceExtendedClients.ps1 -SkipDownload"
             git status --porcelain
             exit 1
@@ -56,7 +56,7 @@ jobs:
           SALTO_RUN_INTEGRATION_TESTS: "1"
           SALTO_CLIENT_ID: ${{ secrets.SALTO_CLIENT_ID }}
           SALTO_CLIENT_SECRET: ${{ secrets.SALTO_CLIENT_SECRET }}
-        run: dotnet test src/Community.Saltoapis.Space.IntegrationTests/Community.Saltoapis.Space.IntegrationTests.csproj -c Release --verbosity normal
+        run: dotnet test src/Community.Salto.Space.IntegrationTests/Community.Salto.Space.IntegrationTests.csproj -c Release --verbosity normal
 
   publish:
     if: github.ref == 'refs/heads/master'

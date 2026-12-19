@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Community.Salto.Extended.Space.Tests</RootNamespace>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <IncludeExtendedCommon>false</IncludeExtendedCommon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Community.Salto.Extended.Space.AccessLevels.V1\Community.Salto.Extended.Space.AccessLevels.V1.csproj" />
+    <ProjectReference Include="..\Community.Salto.Extended.Space.Doors.V1\Community.Salto.Extended.Space.Doors.V1.csproj" />
+    <ProjectReference Include="..\Community.Salto.Extended.Space.Encoders.V1\Community.Salto.Extended.Space.Encoders.V1.csproj" />
+    <ProjectReference Include="..\Community.Salto.Extended.Space.Keys.V1\Community.Salto.Extended.Space.Keys.V1.csproj" />
+    <ProjectReference Include="..\Community.Salto.Extended.Space.MobileKeys.V1\Community.Salto.Extended.Space.MobileKeys.V1.csproj" />
+    <ProjectReference Include="..\Community.Salto.Extended.Space.Users.V1\Community.Salto.Extended.Space.Users.V1.csproj" />
+    <ProjectReference Include="..\Community.Salto.Extended.Space.Zones.V1\Community.Salto.Extended.Space.Zones.V1.csproj" />
+  </ItemGroup>
+
+</Project>

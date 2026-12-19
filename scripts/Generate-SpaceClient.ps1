@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-  Downloads (optional) and regenerates the Salto Space Kiota C# client for Community.Saltoapis.Space.
+  Downloads (optional) and regenerates the Salto Space Kiota C# client for Community.Salto.Space.
 #>
 [CmdletBinding()]
 param(
@@ -10,8 +10,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$OpenApiDir = Join-Path $Root "src\Community.Saltoapis.Space\openapi"
-$GeneratedRoot = Join-Path $Root "src\Community.Saltoapis.Space\Generated"
+$OpenApiDir = Join-Path $Root "src\Community.Salto.Space\openapi"
+$GeneratedRoot = Join-Path $Root "src\Community.Salto.Space\Generated"
 $SpecUrl = "https://space.api.saltoidm.app/openapi/v1.json"
 $SpecFile = Join-Path $OpenApiDir "v1.json"
 
@@ -29,7 +29,7 @@ try {
         -l CSharp `
         -d $SpecFile `
         -c SaltoSpaceApiClient `
-        -n Community.Saltoapis.Space.Generated `
+        -n Community.Salto.Space.Generated `
         -o $GeneratedRoot `
         --clean-output
 }

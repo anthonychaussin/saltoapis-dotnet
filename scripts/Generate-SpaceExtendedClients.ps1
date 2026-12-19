@@ -1,9 +1,9 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-  Regenerates Kiota clients for Community.Saltoapis.Extended.Space.* (per OpenAPI tag) and shared models in Extended.Space.Type.
+  Regenerates Kiota clients for Community.Salto.Extended.Space.* (per OpenAPI tag) and shared models in Extended.Space.Type.
 .DESCRIPTION
-  Uses the pinned OpenAPI spec from src/Community.Saltoapis.Space/openapi/v1.json.
+  Uses the pinned OpenAPI spec from src/Community.Salto.Space/openapi/v1.json.
 #>
 [CmdletBinding()]
 param(
@@ -12,7 +12,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$SpecFile = Join-Path $Root "src\Community.Saltoapis.Space\openapi\v1.json"
+$SpecFile = Join-Path $Root "src\Community.Salto.Space\openapi\v1.json"
 
 if (-not (Test-Path $SpecFile)) {
     if ($SkipDownload) {
@@ -60,7 +60,7 @@ These packages are **not official** SALTO packages.
 
 ## Usage
 
-Use this package when you only need **$Tag** endpoints. For OAuth, DI, and resource helpers, prefer [`Community.Saltoapis.Space`](https://www.nuget.org/packages/Community.Saltoapis.Space).
+Use this package when you only need **$Tag** endpoints. For OAuth, DI, and resource helpers, prefer [`Community.Salto.Space`](https://www.nuget.org/packages/Community.Salto.Space).
 
 ````csharp
 using $PackageId.Generated;
@@ -98,7 +98,7 @@ function New-ExtendedSpaceDomainCsproj {
     <PackageId>$PackageId</PackageId>
     <Title>$Title</Title>
     <Description>$Description</Description>
-    <PackageTags>salto;space;ship;openapi;kiota;extended;$($PackageId -replace 'Community.Saltoapis.Extended.Space.','' -replace '\.V1','')</PackageTags>
+    <PackageTags>salto;space;ship;openapi;kiota;extended;$($PackageId -replace 'Community.Salto.Extended.Space.','' -replace '\.V1','')</PackageTags>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
@@ -120,9 +120,9 @@ function New-ExtendedSpaceTypeCsproj {
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <RootNamespace>Community.Saltoapis.Extended.Space.Type</RootNamespace>
-    <AssemblyName>Community.Saltoapis.Extended.Space.Type</AssemblyName>
-    <PackageId>Community.Saltoapis.Extended.Space.Type</PackageId>
+    <RootNamespace>Community.Salto.Extended.Space.Type</RootNamespace>
+    <AssemblyName>Community.Salto.Extended.Space.Type</AssemblyName>
+    <PackageId>Community.Salto.Extended.Space.Type</PackageId>
     <Title>Salto Space REST models (Extended)</Title>
     <Description>All Salto Space OpenAPI v1 model types (Kiota-generated), without HTTP request builders. Use with Extended.Space.* domain clients or standalone serialization.</Description>
     <PackageTags>salto;space;ship;openapi;kiota;extended;models</PackageTags>
@@ -152,16 +152,16 @@ try {
     dotnet tool restore | Out-Null
 
     # Shared models (full schema graph, no HTTP surface compiled)
-    $typeDir = Join-Path $Root "src-extended\Community.Saltoapis.Extended.Space.Type"
+    $typeDir = Join-Path $Root "src-extended\Community.Salto.Extended.Space.Type"
     $typeGen = Join-Path $typeDir "Generated"
     New-Item -ItemType Directory -Force -Path $typeDir | Out-Null
 
-    Write-Host "Kiota: Community.Saltoapis.Extended.Space.Type (models) ..."
+    Write-Host "Kiota: Community.Salto.Extended.Space.Type (models) ..."
     dotnet tool run kiota -- generate `
         -l CSharp `
         -d $SpecFile `
         -c SaltoSpaceTypeApiClient `
-        -n Community.Saltoapis.Extended.Space.Model.Generated `
+        -n Community.Salto.Extended.Space.Model.Generated `
         -o $typeGen `
         --clean-output | Out-Null
 
@@ -172,7 +172,7 @@ try {
         Remove-Item -Recurse -Force $apiDir
     }
 
-    $typeCsproj = Join-Path $typeDir "Community.Saltoapis.Extended.Space.Type.csproj"
+    $typeCsproj = Join-Path $typeDir "Community.Salto.Extended.Space.Type.csproj"
     if (-not (Test-Path $typeCsproj)) {
         New-ExtendedSpaceTypeCsproj | Set-Content -Path $typeCsproj -Encoding utf8
     }
@@ -180,11 +180,11 @@ try {
     $typeReadme = Join-Path $typeDir "README.md"
     if (-not (Test-Path $typeReadme)) {
         @"
-# Community.Saltoapis.Extended.Space.Type
+# Community.Salto.Extended.Space.Type
 
 All **Salto Space** OpenAPI v1 DTOs (Kiota-generated), without per-domain HTTP clients.
 
-Use this package when you only need serialization types, or alongside ``Community.Saltoapis.Extended.Space.*.V1`` clients (domain packages embed their own copy of models they need; this package is the full model catalog in one reference).
+Use this package when you only need serialization types, or alongside ``Community.Salto.Extended.Space.*.V1`` clients (domain packages embed their own copy of models they need; this package is the full model catalog in one reference).
 
 Regenerate: ``./scripts/Generate-SpaceExtendedClients.ps1 -SkipDownload``
 
@@ -193,7 +193,7 @@ See the [repository README](https://github.com/anthonychaussin/saltoapis-dotnet#
     }
 
     foreach ($domain in $Domains) {
-        $packageId = "Community.Saltoapis.Extended.Space.$($domain.Suffix).V1"
+        $packageId = "Community.Salto.Extended.Space.$($domain.Suffix).V1"
         $projDir = Join-Path $Root "src-extended\$packageId"
         $generated = Join-Path $projDir "Generated"
         $namespace = "$packageId.Generated"
