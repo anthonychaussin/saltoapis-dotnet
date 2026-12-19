@@ -110,3 +110,31 @@ services.AddSaltoSpace(configuration.GetSection("SaltoSpace"));
 ```
 
 Le spec est versionné dans `src/Community.Saltoapis.Space/openapi/v1.json`. La CI vérifie que le dossier `Generated` est à jour.
+
+### Salto Space REST API (Extended)
+
+Les packages `Community.Saltoapis.Extended.Space.*` dans `src-extended/` reprennent le même OpenAPI épinglé, découpé **par tag** (comme Nebula Extended côté gRPC) pour réduire la taille des dépendances :
+
+| Package NuGet | Tag OpenAPI |
+|---------------|-------------|
+| `Community.Saltoapis.Extended.Space.Type` | Tous les modèles (`Community.Saltoapis.Extended.Space.Model.Generated`, sans request builders HTTP) |
+| `Community.Saltoapis.Extended.Space.AccessLevels.V1` | `AccessLevels` |
+| `Community.Saltoapis.Extended.Space.Doors.V1` | `Doors` |
+| `Community.Saltoapis.Extended.Space.Encoders.V1` | `Encoders` |
+| `Community.Saltoapis.Extended.Space.Keys.V1` | `Keys` |
+| `Community.Saltoapis.Extended.Space.MobileKeys.V1` | `MobileKeys` |
+| `Community.Saltoapis.Extended.Space.Users.V1` | `Users` |
+| `Community.Saltoapis.Extended.Space.Zones.V1` | `Zones` |
+
+**Quand utiliser quoi :**
+
+- **`Community.Saltoapis.Space` (complet)** — OAuth client credentials, injection de dépendances, helpers de pagination (`ListPageAsync` / `EnumerateAsync`), mapping d’erreurs et façade `client.V1.*`.
+- **`Community.Saltoapis.Extended.Space.*`** — surface Kiota uniquement, un domaine à la fois ; vous gérez l’`HttpClientRequestAdapter`, le token bearer et la sérialisation. Les clients par domaine embarquent les modèles dont ils ont besoin ; `Extended.Space.Type` expose le catalogue complet des DTO.
+
+```powershell
+./scripts/Generate-SpaceExtendedClients.ps1 -SkipDownload
+```
+
+La CI vérifie que les dossiers `Generated` sous `src-extended/Community.Saltoapis.Extended.Space.*` correspondent au spec épinglé.
+
+> **Namespaces** : le package NuGet s’appelle `.Space.Type`, mais Kiota génère les DTO dans `Community.Saltoapis.Extended.Space.Model.Generated` (évite le segment `Type` réservé / ambigu en C#).
