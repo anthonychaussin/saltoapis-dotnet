@@ -1,0 +1,9 @@
+# PackageIds excluded from NuGet.org push until entra-salto-sync release (flip via Anthony validation).
+# CI still packs these projects (IsPackable / GeneratePackageOnBuild).
+Community.Salto.Sdk.Abstractions
+Community.Salto.Nebula
+Community.Salto.Sync
+Community.Salto.Sync.Core
+Community.Salto.Sync.Entra
+Community.Salto.Sync.Space
+Community.Salto.Sync.Nebula

@@ -12,3 +12,4 @@ paket.*_extension.bzl
 /.vs
 bin/
 obj/
+artifacts/

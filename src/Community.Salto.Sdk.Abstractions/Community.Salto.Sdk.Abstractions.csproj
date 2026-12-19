@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>Community.Salto.Sdk.Abstractions</RootNamespace>
+    <AssemblyName>Community.Salto.Sdk.Abstractions</AssemblyName>
+    <PackageId>Community.Salto.Sdk.Abstractions</PackageId>
+    <Title>Salto SDK shared abstractions</Title>
+    <Description>Shared paging and list-result primitives for Community.Salto product façades (Space, Nebula).</Description>
+    <PackageTags>salto;sdk;paging</PackageTags>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+</Project>
