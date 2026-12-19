@@ -1,5 +1,5 @@
 {
-  "descriptionHash": "685EDCB73380E76ADCA26DDE5E6608AABBE387DADEEFF294C160A76ACA101A9D07AD2C62FBE2023D6323C6E567A00D824D5ED5DBE413DB5AA66F11ACE9D03B4B",
+  "descriptionHash": "1D8A75D18D1ADECAF91917429C1629B33C6222518CB4C71BC0D3A12684E82CE319D9077440350308AE8A5BAB0994D57752420730BCF743060884F6EB5EAFDC61",
   "descriptionLocation": "../../../src/Community.Saltoapis.Space/openapi/v1.json",
   "lockFileVersion": "1.0.0",
   "kiotaVersion": "1.39.0",
@@ -29,6 +29,7 @@
     "multipart/form-data;q=0.1"
   ],
   "includePatterns": [
+    "/api/v1/Users",
     "/api/v1/Users/**"
   ],
   "excludePatterns": [],

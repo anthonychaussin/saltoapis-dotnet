@@ -29,6 +29,7 @@
     "multipart/form-data;q=0.1"
   ],
   "includePatterns": [
+    "/api/v1/MobileKeys",
     "/api/v1/MobileKeys/**"
   ],
   "excludePatterns": [],

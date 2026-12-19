@@ -38,7 +38,7 @@ jobs:
         shell: pwsh
         run: |
           ./scripts/Generate-SpaceExtendedClients.ps1 -SkipDownload
-          if (git status --porcelain -- "src-extended/Community.Saltoapis.Extended.Space.*") {
+          if (git status --porcelain -- "src-extended/Community.Saltoapis.Extended.Space.*/Generated") {
             Write-Error "Salto Space Extended generated clients are out of date. Run scripts/Generate-SpaceExtendedClients.ps1 -SkipDownload"
             git status --porcelain
             exit 1

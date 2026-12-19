@@ -29,6 +29,7 @@
     "multipart/form-data;q=0.1"
   ],
   "includePatterns": [
+    "/api/v1/Keys",
     "/api/v1/Keys/**"
   ],
   "excludePatterns": [],
