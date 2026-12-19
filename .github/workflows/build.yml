@@ -87,14 +87,5 @@ jobs:
       - name: Publish to NuGet.org
         env:
           NUGET_AUTH_TOKEN: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
-        run: |
-          shopt -s nullglob
-          packages=(artifacts/nuget/*.nupkg)
-          symbols=(artifacts/nuget/*.snupkg)
-          for pkg in "${packages[@]}"; do
-            echo "Pushing $pkg"
-            dotnet nuget push "$pkg" --api-key "$NUGET_AUTH_TOKEN" --source https://api.nuget.org/v3/index.json --skip-duplicate
-          done
-          for pkg in "${symbols[@]}"; do
-            dotnet nuget push "$pkg" --api-key "$NUGET_AUTH_TOKEN" --source https://api.nuget.org/v3/index.json --skip-duplicate
-          done
+        shell: pwsh
+        run: ./scripts/Push-NuGetPackages.ps1 -ArtifactsDir artifacts/nuget -ApiKey $env:NUGET_AUTH_TOKEN

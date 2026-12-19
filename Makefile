@@ -34,8 +34,7 @@ pack:
 .PHONY: release
 release: pack
 	@if [ -n "$$NUGET_API_KEY" ]; then \
-		dotnet nuget push "$(ARTIFACTS_DIR)/nuget/*.nupkg" --skip-duplicate -k $$NUGET_API_KEY -s https://api.nuget.org/v3/index.json; \
-		dotnet nuget push "$(ARTIFACTS_DIR)/nuget/*.snupkg" --skip-duplicate -k $$NUGET_API_KEY -s https://api.nuget.org/v3/index.json; \
+		pwsh ./scripts/Push-NuGetPackages.ps1 -ArtifactsDir "$(ARTIFACTS_DIR)/nuget" -ApiKey "$$NUGET_API_KEY"; \
 	fi
 
 .PHONY: clean
