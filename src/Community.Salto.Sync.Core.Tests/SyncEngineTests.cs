@@ -183,6 +183,30 @@ public sealed class SyncEngineTests
     }
 
     [Fact]
+    public async Task SyncUserAsync_run_ledger_skips_duplicate_salto_upsert()
+    {
+        var entraId = Guid.NewGuid();
+        var entra = new EntraUserSnapshot
+        {
+            ObjectId = entraId,
+            Profile = new UserProfile { GivenName = "Ada" },
+        };
+
+        var ledger = new SyncRunLedger(Guid.NewGuid());
+        var (engine, saltoDir) = CreateEngine(entraId, entra, existingSalto: null);
+        saltoDir.Setup(d => d.UpsertUserAsync(It.IsAny<CanonicalUser>(), It.IsAny<SaltoUpsertOptions>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new SaltoWriteResult { SaltoKey = "entra:" + entraId.ToString("D"), Created = true });
+        var request = new SyncUserRequest { EntraUserSnapshot = entra, RunLedger = ledger };
+
+        await engine.SyncUserAsync(request, CancellationToken.None);
+        await engine.SyncUserAsync(request, CancellationToken.None);
+
+        saltoDir.Verify(
+            d => d.UpsertUserAsync(It.IsAny<CanonicalUser>(), It.IsAny<SaltoUpsertOptions>(), It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Fact]
     public void ProfileMergeEngine_source_per_field_prefers_configured_side()
     {
         var entraId = Guid.NewGuid();

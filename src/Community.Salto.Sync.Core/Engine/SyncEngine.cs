@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using Community.Salto.Sync.Core.Abstractions;
 using Community.Salto.Sync.Core.Api;
 using Community.Salto.Sync.Core.Configuration;
@@ -86,13 +88,15 @@ public sealed class SyncEngine
 
         if (entra.Deleted)
         {
-            await ApplyLifecycleAsync(report, entra, saltoKey, deleted: true, request.DryRun, ct).ConfigureAwait(false);
+            await ApplyLifecycleAsync(
+                report, entra, saltoKey, deleted: true, request.DryRun, request.RunLedger, ct).ConfigureAwait(false);
             return report;
         }
 
         if (!entra.AccountEnabled)
         {
-            await ApplyLifecycleAsync(report, entra, saltoKey, deleted: false, request.DryRun, ct).ConfigureAwait(false);
+            await ApplyLifecycleAsync(
+                report, entra, saltoKey, deleted: false, request.DryRun, request.RunLedger, ct).ConfigureAwait(false);
         }
 
         var mergePlan = ProfileMergeEngine.Plan(report.RunId, entra, existingSalto, _options, direction);
@@ -118,12 +122,20 @@ public sealed class SyncEngine
         if (writeSalto)
         {
             await ApplySaltoProfileAsync(
-                report, entra, saltoKey, existingSalto, groupIds, mergePlan, request.DryRun, ct).ConfigureAwait(false);
+                report, entra, saltoKey, existingSalto, groupIds, mergePlan, request.DryRun, request.RunLedger, ct)
+                .ConfigureAwait(false);
         }
 
         if (writeEntra && existingSalto is not null)
         {
-            await ApplyEntraProfileAsync(report, entra, existingSalto, mergePlan, request.DryRun, ct).ConfigureAwait(false);
+            if (existingSalto.Lifecycle == LifecycleState.Blocked)
+            {
+                await ApplyWhenSaltoBlockedAsync(
+                    report, entra, existingSalto.SaltoKey, request.DryRun, request.RunLedger, ct).ConfigureAwait(false);
+            }
+
+            await ApplyEntraProfileAsync(
+                report, entra, existingSalto, mergePlan, request.DryRun, request.RunLedger, ct).ConfigureAwait(false);
         }
 
         if (!request.DryRun)
@@ -144,6 +156,7 @@ public sealed class SyncEngine
     public async Task<SyncReport> SyncAllAsync(SyncAllRequest request, CancellationToken ct)
     {
         var report = new SyncReport { DryRun = request.DryRun };
+        var ledger = new SyncRunLedger(report.RunId);
         var direction = request.Direction ?? _options.DefaultDirection;
         var seenSaltoKeys = new HashSet<string>(StringComparer.Ordinal);
         var seenEntraIds = new HashSet<Guid>();
@@ -166,6 +179,7 @@ public sealed class SyncEngine
                         EntraUserSnapshot = change,
                         DryRun = request.DryRun,
                         Direction = direction,
+                        RunLedger = ledger,
                     }, ct).ConfigureAwait(false);
                     MergeReports(report, sub);
                     var key = await _correlation.TryGetSaltoKeyAsync(change.ObjectId, ct).ConfigureAwait(false)
@@ -181,6 +195,7 @@ public sealed class SyncEngine
                         await _checkpoint.SaveAsync(_options.CheckpointScopeKey, new SyncCheckpoint
                         {
                             EntraDeltaLink = page.DeltaLink,
+                            SaltoSnapshotHash = checkpoint?.SaltoSnapshotHash,
                         }, ct).ConfigureAwait(false);
                     }
 
@@ -204,6 +219,7 @@ public sealed class SyncEngine
                     EntraUserSnapshot = entra,
                     DryRun = request.DryRun,
                     Direction = direction,
+                    RunLedger = ledger,
                 }, ct).ConfigureAwait(false);
                 MergeReports(report, sub);
                 var key = await _correlation.TryGetSaltoKeyAsync(entra.ObjectId, ct).ConfigureAwait(false)
@@ -232,8 +248,19 @@ public sealed class SyncEngine
                 }
 
                 report.UnlinkedSaltoUsers.Add(saltoUser.SaltoKey);
-                await HandleOrphanAsync(report, saltoUser, request.DryRun, ct).ConfigureAwait(false);
+                await HandleOrphanAsync(report, saltoUser, request.DryRun, ledger, ct).ConfigureAwait(false);
             }
+        }
+
+        if (!request.DryRun && _checkpoint is not null)
+        {
+            var snapshotHash = ComputeSaltoSnapshotHash(seenSaltoKeys);
+            var existing = await _checkpoint.LoadAsync(_options.CheckpointScopeKey, ct).ConfigureAwait(false);
+            await _checkpoint.SaveAsync(_options.CheckpointScopeKey, new SyncCheckpoint
+            {
+                EntraDeltaLink = existing?.EntraDeltaLink,
+                SaltoSnapshotHash = snapshotHash,
+            }, ct).ConfigureAwait(false);
         }
 
         return report;
@@ -256,6 +283,7 @@ public sealed class SyncEngine
         SyncReport report,
         CanonicalUser saltoUser,
         bool dryRun,
+        SyncRunLedger? ledger,
         CancellationToken ct)
     {
         switch (_options.OrphanPolicy)
@@ -275,6 +303,18 @@ public sealed class SyncEngine
                 break;
 
             case OrphanPolicy.ImportToEntra:
+                if (saltoUser.SaltoKey is not null && ledger is not null
+                    && !ledger.TryAcquireSalto(saltoUser.SaltoKey, SyncMutationAction.OrphanImport))
+                {
+                    report.Add(new SyncEntryDetail
+                    {
+                        SaltoKey = saltoUser.SaltoKey,
+                        Outcome = SyncActionOutcome.Skipped,
+                        Message = "Idempotent skip: OrphanImport.",
+                    });
+                    break;
+                }
+
                 var upn = saltoUser.Profile.Email
                     ?? _options.OrphanImportUserPrincipalNameFactory?.Invoke(saltoUser)
                     ?? (saltoUser.SaltoKey is not null
@@ -341,8 +381,14 @@ public sealed class SyncEngine
         IReadOnlyList<Guid> groupIds,
         ProfileMergePlan mergePlan,
         bool dryRun,
+        SyncRunLedger? ledger,
         CancellationToken ct)
     {
+        if (!TryAcquireMutation(report, ledger, entra.ObjectId, SyncMutationAction.SaltoUpsert, saltoKey))
+        {
+            return;
+        }
+
         var desired = existingSalto ?? new CanonicalUser
         {
             EntraObjectId = entra.ObjectId,
@@ -386,12 +432,14 @@ public sealed class SyncEngine
             new SaltoUpsertOptions { IsCreate = existingSalto is null },
             ct).ConfigureAwait(false);
 
-        if (_options.SyncAccess && desired.Access.Count > 0)
+        if (_options.SyncAccess && desired.Access.Count > 0
+            && TryAcquireMutation(report, ledger, entra.ObjectId, SyncMutationAction.AccessApply, write.SaltoKey))
         {
             await _salto.ApplyAccessAsync(write.SaltoKey, desired.Access.ToList(), ct).ConfigureAwait(false);
         }
 
-        if (_options.SyncPhotos && _salto.Product == SaltoProduct.Nebula)
+        if (_options.SyncPhotos && _salto.Product == SaltoProduct.Nebula
+            && TryAcquireMutation(report, ledger, entra.ObjectId, SyncMutationAction.PhotoSync, write.SaltoKey))
         {
             await SyncPhotoAsync(entra, write.SaltoKey, dryRun: false, ct).ConfigureAwait(false);
         }
@@ -410,12 +458,18 @@ public sealed class SyncEngine
         CanonicalUser salto,
         ProfileMergePlan mergePlan,
         bool dryRun,
+        SyncRunLedger? ledger,
         CancellationToken ct)
     {
         var entraPatch = ProfileMergeEngine.BuildEntraPatch(mergePlan, entra.Profile);
         var changed = !ProfilesEqual(entra.Profile, entraPatch);
 
         if (!changed)
+        {
+            return;
+        }
+
+        if (!TryAcquireMutation(report, ledger, entra.ObjectId, SyncMutationAction.EntraProfilePatch, salto.SaltoKey))
         {
             return;
         }
@@ -457,10 +511,16 @@ public sealed class SyncEngine
         string saltoKey,
         bool deleted,
         bool dryRun,
+        SyncRunLedger? ledger,
         CancellationToken ct)
     {
         var action = deleted ? _options.Lifecycle.WhenEntraDeleted : _options.Lifecycle.WhenEntraDisabled;
         if (action == LifecycleAction.NoOp)
+        {
+            return;
+        }
+
+        if (!TryAcquireMutation(report, ledger, entra.ObjectId, SyncMutationAction.LifecycleSalto, saltoKey))
         {
             return;
         }
@@ -556,6 +616,85 @@ public sealed class SyncEngine
     private string ResolveSaltoKey(Guid entraObjectId) =>
         _options.SaltoKeyFactory?.Invoke(entraObjectId)
         ?? (_options.CorrelateByEntraObjectIdAsSaltoKey ? $"entra:{entraObjectId:D}" : entraObjectId.ToString("D"));
+
+    private async Task ApplyWhenSaltoBlockedAsync(
+        SyncReport report,
+        EntraUserSnapshot entra,
+        string? saltoKey,
+        bool dryRun,
+        SyncRunLedger? ledger,
+        CancellationToken ct)
+    {
+        var action = _options.Lifecycle.WhenSaltoBlocked;
+        if (action == LifecycleAction.NoOp)
+        {
+            return;
+        }
+
+        if (!TryAcquireMutation(report, ledger, entra.ObjectId, SyncMutationAction.LifecycleEntra, saltoKey))
+        {
+            return;
+        }
+
+        if (dryRun)
+        {
+            report.Add(new SyncEntryDetail
+            {
+                EntraObjectId = entra.ObjectId,
+                SaltoKey = saltoKey,
+                Outcome = SyncActionOutcome.Skipped,
+                Message = $"Dry-run: Salto blocked → Entra lifecycle {action}.",
+            });
+            return;
+        }
+
+        switch (action)
+        {
+            case LifecycleAction.Delete:
+                await _entra.DeleteUserAsync(entra.ObjectId, ct).ConfigureAwait(false);
+                break;
+            case LifecycleAction.Ban:
+            case LifecycleAction.Block:
+                await _entra.SetAccountEnabledAsync(entra.ObjectId, enabled: false, ct).ConfigureAwait(false);
+                break;
+        }
+
+        report.Add(new SyncEntryDetail
+        {
+            EntraObjectId = entra.ObjectId,
+            SaltoKey = saltoKey,
+            Outcome = SyncActionOutcome.Updated,
+            Message = $"Salto blocked → Entra lifecycle {action}.",
+        });
+    }
+
+    private static bool TryAcquireMutation(
+        SyncReport report,
+        SyncRunLedger? ledger,
+        Guid entraObjectId,
+        SyncMutationAction action,
+        string? saltoKey)
+    {
+        if (ledger is null || ledger.TryAcquire(entraObjectId, action))
+        {
+            return true;
+        }
+
+        report.Add(new SyncEntryDetail
+        {
+            EntraObjectId = entraObjectId,
+            SaltoKey = saltoKey,
+            Outcome = SyncActionOutcome.Skipped,
+            Message = $"Idempotent skip: {action}.",
+        });
+        return false;
+    }
+
+    private static string ComputeSaltoSnapshotHash(IEnumerable<string> saltoKeys)
+    {
+        var payload = string.Join('\n', saltoKeys.OrderBy(k => k, StringComparer.Ordinal));
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(payload)));
+    }
 
     private static void MergeReports(SyncReport target, SyncReport source)
     {

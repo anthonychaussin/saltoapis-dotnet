@@ -146,6 +146,12 @@ public sealed class GraphEntraDirectory : IEntraDirectory
         await _graph.Users[objectId.ToString()].PatchAsync(patch, cancellationToken: ct).ConfigureAwait(false);
     }
 
+    public Task SetAccountEnabledAsync(Guid objectId, bool enabled, CancellationToken ct) =>
+        _graph.Users[objectId.ToString()].PatchAsync(new User { AccountEnabled = enabled }, cancellationToken: ct);
+
+    public Task DeleteUserAsync(Guid objectId, CancellationToken ct) =>
+        _graph.Users[objectId.ToString()].DeleteAsync(cancellationToken: ct);
+
     public async Task<Guid> ImportUserAsync(UserProfile profile, string userPrincipalName, CancellationToken ct)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userPrincipalName);
